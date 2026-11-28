@@ -119,7 +119,7 @@ REPL = [
      'بالربطة الكاملة · توصيل مجاني داخل الرياض · شامل الشحن والتخليص والضريبة'),
     ('<p class="bulkn" id="bulkNote" hidden></p>', '<p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>حجز مسبق</b> · الحجز يُقفل الأحد 5 العصر · إذا اكتملت الشحنة نوصلها الأربعاء · توصيل مجاني</p>' + '<p class="bulkn" id="bulkNote" hidden></p>'),   # the shipment date sits right under the page title
     ('<p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية.</p>',
-     '<p class="hint" style="margin:0">نستورد كل أسبوع، والكميات الكبيرة ننسقها معك خلال يومين. احجز بدون دفع وادفع بعد التأكيد، أو ادفع الحين. والطلب ما يتلغى بعد الدفع.</p>'
+     '<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع ويُقفل الأحد 5 العصر. إذا ما اكتملت الشحنة، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</p>'
      '<p id="toBn" hidden style="margin:4px 0 0;font-size:13px"><a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a></p>'),
     (re.compile(r'\n\s*<a class="nl" href="holland\.html".*?<!--/nl-->', re.S), ''),   # the Holland banner links here, so drop it
     # consulting-style section for florists and buyers: the supply problems, then how the weekly shared shipment solves them

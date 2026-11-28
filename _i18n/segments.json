@@ -32812,5 +32812,47 @@
 "ar": "هولندا بالحجز المسبق. نجمع الحجوزات لين الأحد 5 العصر، وإذا اكتملت الشحنة توصل الرياض الثلاثاء ونوصلها لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.",
 "file": "holland.html",
 "ctx": "pre-order pooling (28 Nov 2026)"
+},
+{
+"id": 5540,
+"ar": "أسعار خاصة",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5541,
+"ar": "أسعار خاصة للمحلات وطرق دفع مرنة. سجّل بياناتك تحت، ونتواصل معك ونشرح لك كل المزايا.",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5542,
+"ar": "افتح حساب لمحلك:",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5543,
+"ar": "للمحلات والكوفيهات والفنادق ومنظمي الفعاليات اللي يشترون منا الورد بالجملة.",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5544,
+"ar": "مزايا حساب المحل",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5545,
+"ar": "ومزايا للمحلات. سجّل ونتواصل معك.",
+"file": "business.html",
+"ctx": "shop account simplified (28 Nov 2026)"
+},
+{
+"id": 5546,
+"ar": "حجز مسبق: الحجز يثبت بالدفع ويُقفل الأحد 5 العصر. إذا ما اكتملت الشحنة، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.",
+"file": "holland.html",
+"ctx": "pre-order note (28 Nov 2026)"
 }
 ]

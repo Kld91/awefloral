@@ -84,16 +84,16 @@ _BADGE = '<div style="background:#fff;border:1px solid #E4E1DA;border-radius:10p
 def _trust(about, badges, more, href):
     return ('<div class="rb-trust" style="margin:6px 0 10px"><p style="margin:0 0 8px;color:#4A4F57;line-height:1.75">%s <a href="%s" style="color:inherit">%s</a></p>' % (about, href, more)
             + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' + ''.join(_BADGE % b for b in badges) + '</div></div>')
-TRUST_AR = _trust('روع النباتات شركة سعودية في الرياض، نستورد الورد بأنفسنا كل أسبوع ونبيعه بالجملة للمحلات والفنادق ومنظمي المناسبات. نورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.',
-    [('سجل تجاري ورقم ضريبي', 'شركة روع النباتات للتجارة · س.ت 7030369826'), ('استيراد أسبوعي', 'اطلب قبل الأحد 5 العصر، ويوصلك الأربعاء'),
+TRUST_AR = _trust('روع النباتات شركة سعودية في الرياض، نستورد الورد بأنفسنا ونبيعه بالجملة للمحلات والفنادق ومنظمي المناسبات. نورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.',
+    [('سجل تجاري ورقم ضريبي', 'شركة روع النباتات للتجارة · س.ت 7030369826'), ('حجز مسبق', 'الحجز يُقفل الأحد 5 العصر، والتوصيل الأربعاء إذا اكتملت الشحنة'),
      ('ضمان الكمية', 'إذا نقص صنف نرجع قيمته كاملة أو بديل توافق عليه'), ('دفع آمن', 'مدى والبطاقات عبر Tap، أو تمارا')], 'من نحن ←', '/about.html')
-TRUST_EN = _trust('Rawnbatat is a Saudi company in Riyadh. We import our own flowers every week and sell them wholesale to florists, hotels and event planners. We supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.',
-    [('Registered company', 'Raw Alnabatat Trading Co. · CR 7030369826'), ('Weekly import', 'Order by Sunday 5 pm, delivered Wednesday'),
+TRUST_EN = _trust('Rawnbatat is a Saudi company in Riyadh. We import our own flowers and sell them wholesale to florists, hotels and event planners. We supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.',
+    [('Registered company', 'Raw Alnabatat Trading Co. · CR 7030369826'), ('Pre-order', 'Booking closes Sunday 5 pm; delivered Wednesday if the shipment fills'),
      ('Quantity guarantee', 'A missing variety is refunded in full, or a substitute you approve'), ('Secure payment', 'mada and cards via Tap, or Tamara')], 'About us →', '/en/about.html')
-FAQ_AR = ("  ['مين روع النباتات؟', 'شركة روع النباتات للتجارة في الرياض (سجل تجاري 7030369826، رقم ضريبي 311382735100003). نستورد الورد بأنفسنا كل أسبوع، ونورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.'],\n"
-          "  ['فيه حساب للمحلات والمنشآت؟', 'نعم. من صفحة «حساب المحل» تشحن رصيد مسبق وتطلب منه، أو تطلب حساب آجل للمنشآت بعد التحقق من السجل التجاري.'],\n")
-FAQ_EN = ("  ['Who is Rawnbatat?', 'Raw Alnabatat Trading Co., Riyadh (CR 7030369826, VAT 311382735100003). We import our own flowers every week, supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.'],\n"
-          "  ['Is there an account for shops and companies?', 'Yes. From Shop account you can top up a prepaid balance and order from it, or apply for credit after we check your commercial registration.'],\n")
+FAQ_AR = ("  ['مين روع النباتات؟', 'شركة روع النباتات للتجارة في الرياض (سجل تجاري 7030369826، رقم ضريبي 311382735100003). نستورد الورد بأنفسنا، ونورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.'],\n"
+          "  ['فيه حساب للمحلات والمنشآت؟', 'نعم. سجّل من صفحة «حساب المحل»، ونتواصل معك ونشرح لك كل المزايا.'],\n")
+FAQ_EN = ("  ['Who is Rawnbatat?', 'Raw Alnabatat Trading Co., Riyadh (CR 7030369826, VAT 311382735100003). We import our own flowers, supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.'],\n"
+          "  ['Is there an account for shops and companies?', 'Yes. Sign up on the Shop account page, and we will contact you and explain all the benefits.'],\n")
 
 def rebrand(h, rel):
     en = rel.startswith('en/')
@@ -169,7 +169,8 @@ def rebrand(h, rel):
     # who we are, in one line under the home page title
     if base == 'holland.html':
         who = TRUST_EN if en else TRUST_AR
-        h = h.replace('<h1>' + ('Imported flowers wholesale' if en else 'ورد مستورد بالجملة') + '</h1>', '<h1>' + ('Imported flowers wholesale' if en else 'ورد مستورد بالجملة') + '</h1>' + who, 1)
+        h = h.replace('<div class="types" id="types"></div>', '<div class="types" id="types"></div>' + who, 1)   # who we are under the categories: the flowers come first (Khalid, 28 Nov)
+        h = h.replace('</head>', '<style>.hero-ad .adx-ph{max-height:150px;width:100%;object-fit:cover}.rb-trust{margin-top:18px!important}</style></head>', 1)
     if base == 'holland-small.html':
         h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>الحد الأدنى للسلة 150 ر.س شامل الضريبة</b> · ', 1)
     # nothing on this site points at the gift shop: its assets come from here, its pages and Instagram are not linked
