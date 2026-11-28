@@ -1273,14 +1273,18 @@ function filtered(){
   const by = { feat:(x,y) => typeRank(typeKey(x)) - typeRank(typeKey(y)) || packP(x)-packP(y) || x.p1-y.p1, soon:(x,y) => (x.x === y.x ? 0 : x.x ? -1 : 1) || (x.d||'').localeCompare(y.d||'') || x.p1-y.p1, cheap:(x,y) => x.p1-y.p1 || x.n.localeCompare(y.n), pack:(x,y) => packP(x)-packP(y) || x.p1-y.p1, stock:(x,y) => y.st-x.st, az:(x,y) => typeKey(x).localeCompare(typeKey(y), 'ar') || colorName(x.c).localeCompare(colorName(y.c), 'ar') || x.p1-y.p1 }[state.sort];
   return a.sort(by);
 }
+// a grower photo that is missing: a tile in the item colour, or the type photo when the item has no colour
+function imgFb(el){ if(el.dataset.fb) return; el.dataset.fb = 1; const c = el.dataset.c, t = TYPE_IMG[el.dataset.t];
+  if(c){ el.setAttribute('style', dotStyle(c) + ';opacity:.45'); el.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; }   // a photo of another colour would mislead: a tile in the item's colour
+  else if(t) el.src = SM(t); else el.style.opacity = 0; }
 function rowHTML(it){
-  const img = it.i ? `<img data-src="${esc(SM(it.i))}" alt="" decoding="async" onerror="this.style.opacity=0">` : `<span class="ph"></span>`;
+  const img = it.i ? `<img data-src="${esc(SM(it.i))}" alt="" decoding="async" data-t="${esc(it.ca||it.ga||'')}" data-c="${esc(it.c||'')}" onerror="imgFb(this)">` : `<span class="ph" style="${it.c ? dotStyle(it.c) + ';opacity:.45' : ''}"></span>`;
   return `<div class="row" data-id="${it.id}" role="button" tabindex="0" aria-label="${esc((it.ca||it.ga) + ' ' + it.n)}">
     ${img}
     <div class="t">
       <span class="nm">${esc(itName(it))}</span>
       <span class="en">${esc(it.n)}</span>
-      <span class="sp">${[it.l ? esc(it.l) : '', headSize(it) ? 'Head size ' + headSize(it).txt.replace(' About', '') : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>${it.gr ? `<span class="gr">${esc(it.gr)}</span>` : ''}
+      <span class="sp">${[it.l ? esc(it.l) : '', headSize(it) ? 'Head size ' + headSize(it).txt.replace(' About', '') : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : '', it.pi ? 'Illustrative photo' : ''].filter(Boolean).join(' · ')}</span>${it.gr ? `<span class="gr">${esc(it.gr)}</span>` : ''}
       <div class="tags"><span class="tag${it.x ? ' ex' : ''}">${esc(nlTag())}</span>${it.dl ? '<span class="tag deal">Deal</span>' : ''}</div>
       ${minQ(it) > 1 ? `<span class="pr num bqt"><b>${minQ(it) > it.s ? 'Min order ' : ''}${minQ(it)} ${uPlural(it, minQ(it))} · ${moneyH(packP(it))}</b> <small>${priceH(it.p1)} ${('per ' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small></span>` : `<span class="pr num">${priceH(it.p1)} <small>${('per ' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small></span>`}
     </div>
