@@ -27,11 +27,11 @@ function paintEta(){
   const ce = $('#cEta'); if(ce){ ce.hidden = false; ce.innerHTML = '<b>' + esc(nlWhen()) + '</b> · ' + esc(when) + ' · ' + esc('شحنة الثلاثاء'); }   // the same cut-off, next to the cart total
 }"""
 FAQ = """const FAQ = [
-  ['متى يوصل الطلب؟', 'شحنة هولندا توصل الرياض كل ثلاثاء. الطلبات اللي توصلنا قبل الأحد الساعة 5 العصر تلحق شحنة الثلاثاء، ونوصلها لك الأربعاء، ونأكد لك الوقت على الواتساب. الكميات الكبيرة ننسقها معك خلال يومين.'],
+  ['متى يوصل الطلب؟', 'هولندا بالحجز المسبق. نجمع الحجوزات لين الأحد 5 العصر، وإذا اكتملت الشحنة توصل الرياض الثلاثاء ونوصلها لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'],
   ['ليش الكمية بالربطة الكاملة؟', 'نطلب لك من المزارع والمزادات في هولندا بنفس الكمية اللي تنباع فيها هناك، والطلب هناك ما يتلغى. عشان كذا البيع بالربطة الكاملة.'],
   ['السعر يشمل إيش؟', 'سعر الغصن شامل الشحن من هولندا والتخليص والضريبة. أسعار هولندا تتغير كل يوم، والسعر اللي تدفعه هو المكتوب لحظة الدفع.'],
   ['لو ما توفر الصنف؟', 'السعر يثبت لك لحظة الدفع. وإذا ما توفر صنف من طلبك في هولندا، نرجع لك قيمته كاملة أو نعطيك بديل توافق عليه.'],
-  ['كيف أدفع؟', 'لك خيارين: تدفع الحين من الموقع (مدى أو Apple Pay أو بطاقة أو تمارا)، أو تحجز بدون دفع ونرسل لك رابط الدفع على الواتساب بعد ما نأكد الكميات والسعر. ادفع قبل الأحد 5 العصر عشان يلحق شحنة الثلاثاء. نطلب من هولندا بعد الدفع، وبعدها الطلب ما يتلغى.'],
+  ['كيف أدفع؟', 'تدفع من الموقع (مدى أو Apple Pay أو بطاقة أو تمارا)، والحجز يثبت بالدفع، وآخر موعد الأحد 5 العصر. إذا اكتملت الشحنة نطلبها من هولندا، وبعدها الطلب ما يتلغى. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'],
   ['لو ما وصلت الشحنة؟', 'لو تأخرت الشحنة أو ما وصلت لأي سبب، نرجع لك المبلغ كامل أو نوصل طلبك مع الشحنة اللي بعدها، والخيار لك.'],
   ['كم رسوم التوصيل؟', 'التوصيل مجاني داخل الرياض.'],
   ['اللون بيكون نفس الصورة؟', 'الورد طبيعي، فاللون والشكل ممكن يختلف شوي حسب الموسم والشحنة. الصورة توضح الصنف.'],
@@ -109,7 +109,7 @@ REPL = [
     (SITE + '/en/bunches.html', SITE + '/en/holland.html'),               # hreflang="en" points at the English Holland page
     ('<p>بنشات الورد بالجملة</p>', '<p>استيراد من هولندا بالجملة</p>'),
     ('<div class="announce" id="announce">جملة · بدون حد أدنى · توصيل مجاني داخل الرياض</div>',
-     '<div class="announce" id="announce">يوصلك كل أربعاء · اطلب قبل الأحد 5 العصر</div>'),
+     '<div class="announce" id="announce">حجز مسبق · الحجز يُقفل الأحد 5 العصر · نأكد الشحنة بعدها</div>'),
     ('<span>بنشات الورد</span></a>', '<span>استيراد هولندا</span></a>'),
     ('<a href="holland.html">هولندا</a></nav>', '<a href="holland.html" aria-current="page">هولندا</a></nav>'),
     ('placeholder="ابحث: هدرنجا، توليب، Avalanche…"', 'placeholder="ابحث: رانونكولس، كالا، توليب…"'),
@@ -117,7 +117,7 @@ REPL = [
     ('صنف من هولندا وكينيا وكولومبيا والسعودية</p>', 'صنف من مزارع ومزادات هولندا</p>'),
     ('بالربطة الكاملة · توصيل مجاني · بدون سجل تجاري · شامل الضريبة',
      'بالربطة الكاملة · توصيل مجاني داخل الرياض · شامل الشحن والتخليص والضريبة'),
-    ('<p class="bulkn" id="bulkNote" hidden></p>', '<p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>يوصلك كل أربعاء</b> · اطلب قبل الأحد 5 العصر · شحنة هولندا تصل الرياض الثلاثاء · توصيل مجاني</p>' + '<p class="bulkn" id="bulkNote" hidden></p>'),   # the shipment date sits right under the page title
+    ('<p class="bulkn" id="bulkNote" hidden></p>', '<p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>حجز مسبق</b> · الحجز يُقفل الأحد 5 العصر · إذا اكتملت الشحنة نوصلها الأربعاء · توصيل مجاني</p>' + '<p class="bulkn" id="bulkNote" hidden></p>'),   # the shipment date sits right under the page title
     ('<p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية.</p>',
      '<p class="hint" style="margin:0">نستورد كل أسبوع، والكميات الكبيرة ننسقها معك خلال يومين. احجز بدون دفع وادفع بعد التأكيد، أو ادفع الحين. والطلب ما يتلغى بعد الدفع.</p>'
      '<p id="toBn" hidden style="margin:4px 0 0;font-size:13px"><a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a></p>'),
@@ -132,8 +132,8 @@ REPL = [
     ('<b>ادفع من الموقع</b><span>مدى أو Apple Pay أو بطاقة، من الموقع مباشرة.</span>',
      '<b>احجز أو ادفع</b><span>احجز بدون دفع ونرسل لك رابط الدفع بعد التأكيد، أو ادفع الحين بمدى أو Apple Pay أو بطاقة أو تمارا. نطلب من هولندا بعد الدفع، وبعدها الطلب ما يتلغى.</span>'),
     ('<b>نجهّز طلبك ونوصله</b><span>داخل الرياض، والتوصيل مجاني.</span>',
-     '<b>التسليم يوم الأربعاء</b><span>الطلبات قبل الأحد الساعة 5 مساءً تُشحن يوم الثلاثاء، والتوصيل مجاني داخل الرياض.</span>'),
-    ("const PAY_OK_NOTE = '", "const PAY_OK_NOTE = 'نطلبه مع شحنة الثلاثاء، ونوصله لك الأربعاء، ونأكد لك الوقت على الواتساب.'; const PAY_OK_NOTE_RIYADH = '"),
+     '<b>حجز مسبق وشحنة مجمّعة</b><span>الحجز يُقفل الأحد 5 مساءً. إذا اكتملت الشحنة نوصلها الأربعاء مجاناً داخل الرياض. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</span>'),
+    ("const PAY_OK_NOTE = '", "const PAY_OK_NOTE = 'حجزك ثابت. نقفل الحجز الأحد 5 العصر، وإذا اكتملت الشحنة نوصله لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'; const PAY_OK_NOTE_RIYADH = '"),
     ("const PEND_KEY = 'awe_bpending';", "const PEND_KEY = 'awe_hpending';"),
     # «تبي أقل من …؟ سجّل الكمية» is off (Khalid, 8 Nov)
     ("const SHUT_KEY = 'bn';", "const SHUT_KEY = '';"),   # the Riyadh pause switch does not apply to the Holland page   # «أقل من كرتون»: interest that we put together into one box
@@ -143,21 +143,21 @@ REPL = [
     ("fetch('catalog.json'", "fetch('holland.json'"),
     ("const newOrderId = () => { const d = new Date(); return 'BN-'", "const newOrderId = () => { const d = new Date(); return 'NL-'"),   # NL orders: no online payment, price confirmed first
     ("const PAGE_KEY = 'bunches';", "const PAGE_KEY = 'holland';"),
-    ("const MIN_ORDER = 0;", "const MIN_ORDER = 300;"),   # Holland orders: at least 300 SAR incl. VAT (Khalid, 8 Nov)
+    ("const MIN_ORDER = 0;", "const MIN_ORDER = 1000;"),   # Holland pre-orders: at least 1,000 SAR incl. VAT (Khalid, 28 Nov; was 300)
     # reserve-now-pay-later is off (Khalid, 8 Nov): Holland orders pay online at checkout
     ('🔒 دفع آمن · لو نقص صنف من طلبك نرجع قيمته كاملة · تحتاج مساعدة؟', '🔒 دفع آمن · لو ما وصلت الشحنة أو نقص صنف نرجع قيمته كاملة · تحتاج مساعدة؟'),   # book now, pay from the link once confirmed (Khalid, 2026-10-27)
     ("kind:'bunch'", "kind:'holland'"),
     ("'awe_bcart'", "'awe_hcart'"),
     (re.compile(r'function deliverDate\(it\)\{.*?\n  return dt;\n\}', re.S), lambda m: NL_JS),   # weekly import: the Tuesday shipment
     ("function paintPromise(){\n  if(!SAME_DAY) return;", "function paintPromise(){\n  if(!SAME_DAY) return paintEta();"),
-    ('<li>نوصل داخل الرياض كل أيام الأسبوع، حتى الجمعة.</li>', '<li>الطلبات قبل الأحد 5 العصر تلحق شحنة الثلاثاء، ونوصلها داخل الرياض الأربعاء.</li>'),   # weekly import: no 1 pm rule
+    ('<li>نوصل داخل الرياض كل أيام الأسبوع، حتى الجمعة.</li>', '<li>الحجز يُقفل الأحد 5 العصر، وإذا اكتملت الشحنة نوصلها داخل الرياض الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</li>'),   # weekly import: no 1 pm rule
     ("const SAME_DAY = true;", "const SAME_DAY = false;"),   # same-day rule is for Riyadh stock only
     ('`<button class="chip" type="button" data-f="express" aria-pressed="${state.express}">${esc(dayLabel(iso(deliverDate({ x:true }))))}</button>`', "''"),
     ('${esc(dayLabel(iso(deliverDate(it))))}', '${esc(nlWhen())}'),
     ('<span>شامل الضريبة · التوصيل مجاني داخل الرياض</span>', '<span>شامل الشحن من هولندا والتخليص والضريبة · التوصيل مجاني داخل الرياض</span>'),
     ('`السلام عليكم، طلب بنشات من موقع ${STORE.name}`', '`السلام عليكم، طلب جملة استيراد من هولندا من موقع ${STORE.name}`, \'الطلب ما يتلغى بعد الدفع\''),
     ('<label for="fDate">يوم التوصيل</label>', '<label for="fDate">التاريخ المناسب لك</label>'),
-    ('<span class="hint">نوصل كل أيام الأسبوع، حتى الجمعة</span>', '<span class="hint">نوصله الأربعاء بعد شحنة الثلاثاء، ونأكد لك الوقت على الواتساب</span>'),
+    ('<span class="hint">نوصل كل أيام الأسبوع، حتى الجمعة</span>', '<span class="hint">نأكد لك موعد التوصيل على الواتساب بعد ما تكتمل الشحنة</span>'),
     ('<p class="hint" style="margin:0">نستورد كل أسبوع،',      # prices move every day: say so up front
      '<p style="margin:2px 0 0;padding:8px 10px;border-radius:8px;background:#FFF6EC;color:#8A5A1F;font-size:13px">'
      'الأسعار تتغير يومياً حسب سوق هولندا والموسم والكميات، والسعر اللي تدفعه هو المكتوب لحظة الدفع.</p>'
@@ -194,7 +194,7 @@ S = 'https://www.awefloral.com'
 k = s
 SMALL = [
     ("const SMALL_MAX = 0;", "const SMALL_MAX = 20;"),
-    ("const MIN_ORDER = 300;", "const MIN_ORDER = 150;"),   # small-orders page: 150 SAR minimum (Khalid, 9 Nov)
+    ("const MIN_ORDER = 1000;", "const MIN_ORDER = 150;"),   # small-orders page: 150 SAR minimum (Khalid, 9 Nov)
     (S + '/holland.html', S + '/holland-small.html'),
     (S + '/en/holland.html', S + '/en/holland-small.html'),
     ('href="/en/holland.html"', 'href="/en/holland-small.html"'),

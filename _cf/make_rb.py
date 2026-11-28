@@ -143,12 +143,12 @@ def rebrand(h, rel):
     base = rel[3:] if en else rel
     ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
            ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى، تقدر تطلب ربطة وحدة · يوصلك نفس اليوم',
-           ('holland.html', 0): 'مستورد · الحد الأدنى 300 ر.س · اطلب قبل الأحد 5 العصر ويوصلك الأربعاء',
-           ('holland-small.html', 0): 'كميات صغيرة · الحد الأدنى 150 ر.س · اطلب قبل الأحد 5 العصر ويوصلك الأربعاء',
+           ('holland.html', 0): 'مستورد · حجز مسبق · الحد الأدنى 1,000 ر.س · الحجز يُقفل الأحد 5 العصر',
+           ('holland-small.html', 0): 'كميات صغيرة · حجز مسبق · الحد الأدنى 150 ر.س · الحجز يُقفل الأحد 5 العصر',
            ('bunches.html', 1): 'Wholesale · No minimum, one bunch is fine · Free delivery in Riyadh, same day for morning orders',
            ('stock.html', 1): 'From our Riyadh stock · No minimum, one bunch is fine · Delivered the same day',
-           ('holland.html', 1): 'Imported · Minimum order 300 SAR · Order by Sunday 5 pm, delivered Wednesday',
-           ('holland-small.html', 1): 'Small boxes · Minimum order 150 SAR · Order by Sunday 5 pm, delivered Wednesday'}.get((base, int(en)))
+           ('holland.html', 1): 'Imported · Pre-order · Minimum order 1,000 SAR · Booking closes Sunday 5 pm',
+           ('holland-small.html', 1): 'Small boxes · Pre-order · Minimum order 150 SAR · Booking closes Sunday 5 pm'}.get((base, int(en)))
     if ann: h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ann + m.group(2), h, count=1)
     h = re.sub(r'(<a class="logo"[^>]*><b>[^<]*</b><span>)[^<]*(</span>)', lambda m: m.group(1) + ('Wholesale' if en else 'جملة') + m.group(2), h)
     # no «install Awe Floral» prompt on the wholesale site
@@ -202,7 +202,7 @@ def rebrand(h, rel):
         h = h.replace('hreflang="en" href="' + RB + '/en/holland.html"', 'hreflang="en" href="' + RB + '/en/accessories.html"').replace('data-lang="en" href="/en/holland.html"', 'data-lang="en" href="/en/accessories.html"')
     if base == 'holland-small.html':   # the server checks this page's basket minimum (150 SAR) and sends the payer back here
         h = h.replace('JSON.stringify(Object.assign({ vid: VID, src: SRC,', "JSON.stringify(Object.assign({ vid: VID, pg: 'small', src: SRC,")
-    mn = {'holland.html': 300, 'holland-small.html': 150}.get(base)
+    mn = {'holland.html': 1000, 'holland-small.html': 150}.get(base)
     if mn:
         # right under the page title, in the line about full bunches and prices
         lead = ('<p>Full bunches · ', '<p>Basket minimum %d SAR incl. VAT, mix any varieties · Full bunches · ' % mn) if en else ('<p>بالربطة الكاملة · ', '<p><b>الحد الأدنى للسلة %d ر.س شامل الضريبة، وتقدر تجمع أكثر من صنف</b> · بالربطة الكاملة · ' % mn)

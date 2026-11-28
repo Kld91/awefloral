@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </aside>
 
 <div class="app">
-  <div class="announce" id="announce">يوصلك كل أربعاء · اطلب قبل الأحد 5 العصر</div>
+  <div class="announce" id="announce">حجز مسبق · الحجز يُقفل الأحد 5 العصر · نأكد الشحنة بعدها</div>
   <div class="sadu" aria-hidden="true"></div>
   <header class="top">
     <div class="bar">
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <img class="adx-ph" src="/img/ws/gerbera-box.webp" alt="كرتون جربيرا من شحنة هولندا" width="960" height="540" fetchpriority="high" decoding="async">
       <div class="adx2"><span id="heroCount" hidden></span><h1>ورد هولندي بكميات صغيرة</h1><p>كرتون 20 غصن أو أقل · السعر شامل الشحن والتخليص والضريبة · توصيل مجاني · <a href="holland.html">كل الأصناف</a></p>
       <button class="adx-re" type="button" id="reLast" hidden></button></div>
-      <p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>يوصلك كل أربعاء</b> · اطلب قبل الأحد 5 العصر · شحنة هولندا تصل الرياض الثلاثاء · توصيل مجاني</p><p class="bulkn" id="shopNote" hidden></p>
+      <p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>حجز مسبق</b> · الحجز يُقفل الأحد 5 العصر · إذا اكتملت الشحنة نوصلها الأربعاء · توصيل مجاني</p><p class="bulkn" id="shopNote" hidden></p>
       <div id="shopMore"><button class="btn xall" type="button" id="xBtn" hidden></button><p id="toBn" hidden style="margin:4px 0 0;font-size:13px"><a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a></p><p class="bulkn" id="bulkNote" hidden></p>
       <details class="adx-more"><summary>للمحلات والشركات · الأسعار · طريقة الطلب</summary>
       <a class="bizc" id="bizCard" href="/business.html#apply">
@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <ol class="steps">
         <li><div><b>اختر أصنافك</b><span>تُباع بالربطة الكاملة كما تُشحن من هولندا، والسعر المعروض للساق الواحدة.</span></div></li>
         <li><div><b>احجز أو ادفع</b><span>احجز بدون دفع ونرسل لك رابط الدفع بعد التأكيد، أو ادفع الحين بمدى أو Apple Pay أو بطاقة أو تمارا. نطلب من هولندا بعد الدفع، وبعدها الطلب ما يتلغى.</span></div></li>
-        <li><div><b>التسليم يوم الأربعاء</b><span>الطلبات قبل الأحد الساعة 5 مساءً تُشحن يوم الثلاثاء، والتوصيل مجاني داخل الرياض.</span></div></li>
+        <li><div><b>حجز مسبق وشحنة مجمّعة</b><span>الحجز يُقفل الأحد 5 مساءً. إذا اكتملت الشحنة نوصلها الأربعاء مجاناً داخل الرياض. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</span></div></li>
       </ol>
     </section>
     <section><style>.tlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}.tlinks a{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:#fff}.tlinks a:hover{border-color:var(--ink)}.tlinks-h{font-size:15px;margin:0 0 10px}</style>
@@ -593,7 +593,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
         <div class="two">
           <div class="field"><label for="fDist">الحي</label><input type="text" id="fDist" placeholder="اسم الحي"></div>
-          <div class="field"><label for="fDate">التاريخ المناسب لك</label><input type="date" id="fDate"><span class="hint">نوصله الأربعاء بعد شحنة الثلاثاء، ونأكد لك الوقت على الواتساب</span><span class="err" id="eDate" hidden></span></div>
+          <div class="field"><label for="fDate">التاريخ المناسب لك</label><input type="date" id="fDate"><span class="hint">نأكد لك موعد التوصيل على الواتساب بعد ما تكتمل الشحنة</span><span class="err" id="eDate" hidden></span></div>
         </div>
         <div class="field"><button type="button" class="btn" id="mapBtn" hidden></button><span id="mapOut" hidden></span></div>
         <div class="field">
@@ -667,7 +667,7 @@ const SMALL_MAX = 20;   // small-orders page (holland-small.html): only flowers 
 const RESERVE_ON = false;   // Holland page: book now, pay once confirmed (make_holland.py switches it on)
 const LEAD_ON = false;   // Holland page: «أبي كمية أقل من كرتون» (make_holland.py switches it on)   // رابط لوحة التحكم (Cloudflare Worker). فاضي = ما يسجل شي
 const PAY_ONLINE = true;    // online payment at checkout (Tap: mada, Apple Pay, cards). Before switching on, test with ?paytest=1
-const PAY_OK_NOTE = 'نطلبه مع شحنة الثلاثاء، ونوصله لك الأربعاء، ونأكد لك الوقت على الواتساب.'; const PAY_OK_NOTE_RIYADH = 'نجهّزه ونوصله في الموعد، ولو احتجنا شي نتواصل معك على الواتساب.';
+const PAY_OK_NOTE = 'حجزك ثابت. نقفل الحجز الأحد 5 العصر، وإذا اكتملت الشحنة نوصله لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'; const PAY_OK_NOTE_RIYADH = 'نجهّزه ونوصله في الموعد، ولو احتجنا شي نتواصل معك على الواتساب.';
 const CUTOFF = 13;         // Riyadh stock: ordered before 1 pm Riyadh time → same day, after → next day
 const SAME_DAY = false;     // Riyadh stock: same-day delivery promise with a countdown to the cutoff
 const IMG = '';   // holland.json carries /img/f|b/<code> paths
@@ -943,11 +943,11 @@ const GUIDE = {
     care:['كيس لكل لتر ماء تقريباً، وغيّره مع كل تغيير للماء.'] }
 };
 const FAQ = [
-  ['متى يوصل الطلب؟', 'شحنة هولندا توصل الرياض كل ثلاثاء. الطلبات اللي توصلنا قبل الأحد الساعة 5 العصر تلحق شحنة الثلاثاء، ونوصلها لك الأربعاء، ونأكد لك الوقت على الواتساب. الكميات الكبيرة ننسقها معك خلال يومين.'],
+  ['متى يوصل الطلب؟', 'هولندا بالحجز المسبق. نجمع الحجوزات لين الأحد 5 العصر، وإذا اكتملت الشحنة توصل الرياض الثلاثاء ونوصلها لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'],
   ['ليش الكمية بالربطة الكاملة؟', 'نطلب لك من المزارع والمزادات في هولندا بنفس الكمية اللي تنباع فيها هناك، والطلب هناك ما يتلغى. عشان كذا البيع بالربطة الكاملة.'],
   ['السعر يشمل إيش؟', 'سعر الغصن شامل الشحن من هولندا والتخليص والضريبة. أسعار هولندا تتغير كل يوم، والسعر اللي تدفعه هو المكتوب لحظة الدفع.'],
   ['لو ما توفر الصنف؟', 'السعر يثبت لك لحظة الدفع. وإذا ما توفر صنف من طلبك في هولندا، نرجع لك قيمته كاملة أو نعطيك بديل توافق عليه.'],
-  ['كيف أدفع؟', 'لك خيارين: تدفع الحين من الموقع (مدى أو Apple Pay أو بطاقة أو تمارا)، أو تحجز بدون دفع ونرسل لك رابط الدفع على الواتساب بعد ما نأكد الكميات والسعر. ادفع قبل الأحد 5 العصر عشان يلحق شحنة الثلاثاء. نطلب من هولندا بعد الدفع، وبعدها الطلب ما يتلغى.'],
+  ['كيف أدفع؟', 'تدفع من الموقع (مدى أو Apple Pay أو بطاقة أو تمارا)، والحجز يثبت بالدفع، وآخر موعد الأحد 5 العصر. إذا اكتملت الشحنة نطلبها من هولندا، وبعدها الطلب ما يتلغى. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'],
   ['لو ما وصلت الشحنة؟', 'لو تأخرت الشحنة أو ما وصلت لأي سبب، نرجع لك المبلغ كامل أو نوصل طلبك مع الشحنة اللي بعدها، والخيار لك.'],
   ['كم رسوم التوصيل؟', 'التوصيل مجاني داخل الرياض.'],
   ['اللون بيكون نفس الصورة؟', 'الورد طبيعي، فاللون والشكل ممكن يختلف شوي حسب الموسم والشحنة. الصورة توضح الصنف.'],
@@ -1543,7 +1543,7 @@ function openProduct(id, opts){
       <h4>التوصيل والاستبدال</h4>
       <ul class="pv-list">
         ${SAME_DAY ? '<li>اطلب الصبح ويوصلك نفس اليوم، والطلبات بعد الظهر توصلك بكرة.</li>' : ''}
-        <li>الطلبات قبل الأحد 5 العصر تلحق شحنة الثلاثاء، ونوصلها داخل الرياض الأربعاء.</li>
+        <li>الحجز يُقفل الأحد 5 العصر، وإذا اكتملت الشحنة نوصلها داخل الرياض الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</li>
         <li>التوصيل مجاني، بدون رسوم إضافية.</li>
         <li>إذا وصلك الطلب ${kind === 'supply' ? 'تالف' : 'مكسور أو ذابل'} أو غير اللي طلبته، صوّره وأرسله لنا خلال 6 ساعات من الاستلام، ونبدله أو نرجع لك المبلغ.</li>
         ${kind === 'supply' ? '' : '<li>الاختلاف البسيط في اللون أو الفتحة طبيعي في الورد، وما يعتبر عيب.</li>'}
