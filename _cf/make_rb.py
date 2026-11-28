@@ -173,6 +173,7 @@ def rebrand(h, rel):
         h = h.replace('</head>', '<style>.hero-ad .adx-ph{max-height:150px;width:100%;object-fit:cover}.rb-trust{margin-top:18px!important}</style></head>', 1)
     if base == 'holland-small.html':
         h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>الحد الأدنى للسلة 150 ر.س شامل الضريبة</b> · ', 1)
+        h = h.replace('<h1>Imported flowers in small quantities</h1><p>', '<h1>Imported flowers in small quantities</h1><p><b>Basket minimum 150 SAR incl. VAT</b> · ', 1)
     # nothing on this site points at the gift shop: its assets come from here, its pages and Instagram are not linked
     h = re.sub(re.escape(AWE) + r'/(img/|icon-|favicon|apple-touch|og\.jpg)', RB + r'/\1', h)
     h = h.replace('href="' + AWE + '/en/track.html', 'href="/en/track.html').replace('href="' + AWE + '/track.html', 'href="/track.html')
