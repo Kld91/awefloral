@@ -17,14 +17,15 @@ NL_JS = r"""function nlShip(){   // the next Tuesday shipment: orders in by Sund
 }
 function deliverDate(it){ return nlShip().recv; }
 function nlDay(dt){ try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday:'long', day:'numeric', month:'long' }).format(dt); } catch(e){ return iso(dt); } }
-function nlWhen(){ return 'يوصلك ' + nlDay(nlShip().recv); }
+function nlWhen(){ return 'التوصيل المتوقع ' + nlDay(nlShip().recv) + ' إذا اكتملت الشحنة'; }
+function nlTag(){ return 'حجز مسبق · ' + nlDay(nlShip().recv); }
 function paintEta(){
   const el = $('#nlEta'); if(!el) return;
   const s = nlShip(), h = Math.floor(s.left / 60), m = s.left % 60;
-  const when = s.left <= 24 * 60 ? 'آخر طلب بعد ' + [h ? h + ' س' : '', m ? m + ' د' : ''].filter(Boolean).join(' ') : 'اطلب قبل الأحد 5 العصر';
-  el.innerHTML = '<b>' + esc(nlWhen()) + '</b> · ' + esc(when) + ' · ' + esc('شحنة هولندا تصل الرياض الثلاثاء') + ' · ' + esc('توصيل مجاني');
+  const when = s.left <= 24 * 60 ? 'الحجز يُقفل بعد ' + [h ? h + ' س' : '', m ? m + ' د' : ''].filter(Boolean).join(' ') : 'الحجز يُقفل الأحد 5 العصر';
+  el.innerHTML = '<b>' + esc(nlWhen()) + '</b> · ' + esc(when) + ' · ' + esc('توصيل مجاني');
   const an = $('#announce'); if(an) an.textContent = nlWhen() + ' · ' + when;   // the dark top bar: the date and the countdown, first thing on the page
-  const ce = $('#cEta'); if(ce){ ce.hidden = false; ce.innerHTML = '<b>' + esc(nlWhen()) + '</b> · ' + esc(when) + ' · ' + esc('شحنة الثلاثاء'); }   // the same cut-off, next to the cart total
+  const ce = $('#cEta'); if(ce){ ce.hidden = false; ce.innerHTML = '<b>' + esc(nlWhen()) + '</b> · ' + esc(when); }   // the same cut-off, next to the cart total
 }"""
 FAQ = """const FAQ = [
   ['متى يوصل الطلب؟', 'هولندا بالحجز المسبق. نجمع الحجوزات لين الأحد 5 العصر، وإذا اكتملت الشحنة توصل الرياض الثلاثاء ونوصلها لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.'],
@@ -154,9 +155,12 @@ REPL = [
     ("const SAME_DAY = true;", "const SAME_DAY = false;"),   # same-day rule is for Riyadh stock only
     ('`<button class="chip" type="button" data-f="express" aria-pressed="${state.express}">${esc(dayLabel(iso(deliverDate({ x:true }))))}</button>`', "''"),
     ('${esc(dayLabel(iso(deliverDate(it))))}', '${esc(nlWhen())}'),
+    ('<span class="tag${it.x ? \' ex\' : \'\'}">${esc(nlWhen())}</span>', '<span class="tag${it.x ? \' ex\' : \'\'}">${esc(nlTag())}</span>'),   # short pre-order tag on the cards
+    ('<span class="pv-badge${it.x ? \' ex\' : \'\'}">${esc(nlWhen())}</span>', '<span class="pv-badge${it.x ? \' ex\' : \'\'}">${esc(nlTag())}</span>'),
     ('<span>شامل الضريبة · التوصيل مجاني داخل الرياض</span>', '<span>شامل الشحن من هولندا والتخليص والضريبة · التوصيل مجاني داخل الرياض</span>'),
     ('`السلام عليكم، طلب بنشات من موقع ${STORE.name}`', '`السلام عليكم، طلب جملة استيراد من هولندا من موقع ${STORE.name}`, \'الطلب ما يتلغى بعد الدفع\''),
     ('<label for="fDate">يوم التوصيل</label>', '<label for="fDate">التاريخ المناسب لك</label>'),
+    ('<div class="field"><label for="fDate">التاريخ المناسب لك</label>', '<div class="field" hidden><label for="fDate">التاريخ المناسب لك</label>'),   # pre-order: no date to pick (Khalid, 28 Nov)
     ('<span class="hint">نوصل كل أيام الأسبوع، حتى الجمعة</span>', '<span class="hint">نأكد لك موعد التوصيل على الواتساب بعد ما تكتمل الشحنة</span>'),
     ('<p class="hint" style="margin:0">نستورد كل أسبوع،',      # prices move every day: say so up front
      '<p style="margin:2px 0 0;padding:8px 10px;border-radius:8px;background:#FFF6EC;color:#8A5A1F;font-size:13px">'
@@ -365,7 +369,7 @@ PRO_JS = r"""<script>
 PRO_JS_SUB = [
     # best sellers first, then the old order (featured, then the biggest)
     ("return [...m.values()].sort((a, b) => (a.r < b.r ? -1 : a.r > b.r ? 1 : 0) || b.n - a.n || a.k.localeCompare(b.k, 'ar'));",
-     "const PRI = ['قراند روز', 'قراند بيبي روز', 'كريز سبراي', 'قرنفل', 'جبسوفيلا', 'ليسيانثوس', 'هدرنجا', 'ليليوم', 'توليب'], pri = k => { const i = PRI.indexOf(k); return i < 0 ? 99 : i; };\n  return [...m.values()].sort((a, b) => pri(a.k) - pri(b.k) || (a.r < b.r ? -1 : a.r > b.r ? 1 : 0) || b.n - a.n || a.k.localeCompare(b.k, 'ar'));"),
+     "const PRI = ['قراند روز', 'هدرنجا', 'رانونكولس', 'توليب', 'ليسيانثوس', 'أنيمون', 'دلفينيوم', 'أوركيد فاندا', 'قراند بيبي روز', 'أماريليس', 'كريز سبراي', 'قرنفل', 'جبسوفيلا', 'ليليوم'], LAST = /مجفف|محفوظ|أوراق|أغصان|عشب|صنوبر|هليون/, pri = k => { const i = PRI.indexOf(k); return i >= 0 ? i : LAST.test(k) ? 999 : 99; };   // Holland specials first, then the basics, dried and greenery last (Khalid, 28 Nov)\n  return [...m.values()].sort((a, b) => pri(a.k) - pri(b.k) || (a.r < b.r ? -1 : a.r > b.r ? 1 : 0) || b.n - a.n || a.k.localeCompare(b.k, 'ar'));"),
     # the farm, on the card and in the details table
     ("it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>",
      "it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>${it.gr ? `<span class=\"gr\">${esc(it.gr)}</span>` : ''}"),

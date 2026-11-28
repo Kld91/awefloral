@@ -171,6 +171,8 @@ def rebrand(h, rel):
         who = TRUST_EN if en else TRUST_AR
         h = h.replace('<div class="types" id="types"></div>', '<div class="types" id="types"></div>' + who, 1)   # who we are under the categories: the flowers come first (Khalid, 28 Nov)
         h = h.replace('</head>', '<style>.hero-ad .adx-ph{max-height:150px;width:100%;object-fit:cover}.rb-trust{margin-top:18px!important}</style></head>', 1)
+    if base in ('holland.html', 'holland-small.html'):   # no dark top bar on the import pages: the pre-order note under the title says it (Khalid, 28 Nov)
+        h = h.replace('</head>', '<style>#announce{display:none!important}</style></head>', 1)
     if base == 'holland-small.html':
         h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>الحد الأدنى للسلة 150 ر.س شامل الضريبة</b> · ', 1)
         h = h.replace('<h1>Imported flowers in small quantities</h1><p>', '<h1>Imported flowers in small quantities</h1><p><b>Basket minimum 150 SAR incl. VAT</b> · ', 1)

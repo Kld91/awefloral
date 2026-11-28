@@ -32854,5 +32854,77 @@
 "ar": "حجز مسبق: الحجز يثبت بالدفع ويُقفل الأحد 5 العصر. إذا ما اكتملت الشحنة، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.",
 "file": "holland.html",
 "ctx": "pre-order note (28 Nov 2026)"
+},
+{
+"id": 5547,
+"ar": "إذا اكتملت الشحنة",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5548,
+"ar": "التوصيل المتوقع",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5549,
+"ar": "الحجز يُقفل الأحد 5 العصر",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5550,
+"ar": "الحجز يُقفل بعد",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5551,
+"ar": "حجز مسبق ·",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5552,
+"ar": "مجفف",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5553,
+"ar": "محفوظ",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5554,
+"ar": "أوراق",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5555,
+"ar": "عشب",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5556,
+"ar": "صنوبر",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5557,
+"ar": "هليون/",
+"file": "holland.html",
+"ctx": "pre-order + type order (28 Nov 2026)"
+},
+{
+"id": 5558,
+"ar": "المميز أولاً",
+"file": "holland.html",
+"ctx": "sort option (28 Nov 2026)"
 }
 ]
