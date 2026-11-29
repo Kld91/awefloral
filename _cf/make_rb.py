@@ -6,7 +6,7 @@ Run on dist/ after cf-build.sh copies the site:
   - Awe Floral pages link to the wholesale pages on the new domain;
   - each domain gets its own sitemap and robots.txt.
 Data files (catalog.json, holland.json, ...) stay where they are: the pages and the payment worker read them from either host."""
-import os, re, sys, glob, urllib.parse
+import os, re, sys, glob, shutil, urllib.parse
 
 D = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 AWE, RB = 'https://www.awefloral.com', 'https://www.rawnbatat.com'
@@ -98,6 +98,8 @@ FAQ_EN = ("  ['Who is Rawnbatat?', 'Raw Alnabatat Trading Co., Riyadh (CR 703036
 # the catalogue's type names (it.ca) in English, for the type pages' «see all varieties» link (en/holland.json, 29 Nov)
 TYPE_EN = {'توليب': 'Tulips', 'كالا': 'Calla lily', 'جبسوفيلا': 'Gypsophila', 'ليليوم': 'Lilies', 'ليسيانثوس': 'Lisianthus', 'بروتيا': 'Protea',
            'قراند بيبي روز': 'Garden spray roses', 'قراند روز': 'Garden roses', 'هدرنجا': 'Hydrangea', 'رانونكولس': 'Ranunculus', 'فاوانيا': 'Peony'}
+
+GR = re.compile(r',"gr":"(?:[^"\\]|\\.)*"')   # the grower field in the item data
 
 def rebrand(h, rel):
     en = rel.startswith('en/')
@@ -222,6 +224,12 @@ def rebrand(h, rel):
         h = h.replace('holland.html?t=' + q('أوركيد') + '"', 'holland.html?g=' + q('Orchids & tropicals' if en else 'أوركيد واستوائي') + '"')
         if en:
             for ar, nm in TYPE_EN.items(): h = h.replace('holland.html?t=' + q(ar) + '"', 'holland.html?t=' + q(nm) + '"')
+    # no grower / exporter names on the wholesale site: some «farm» names are importers (approval 24, Khalid 29 Nov)
+    h = h.replace("${it.gr ? `<span class=\"gr\">${esc(it.gr)}</span>` : ''}", '')
+    h = h.replace(", ['المزرعة', it.gr || '']", '').replace(", ['Farm', it.gr || '']", '')
+    # shop account line: the «and» belongs to the hidden «special prices», or the line reads «حساب لمحلك: ومزايا» (29 Nov)
+    h = h.replace('<span id="bizP" hidden>أسعار خاصة </span>ومزايا للمحلات', '<span id="bizP" hidden>أسعار خاصة و</span>مزايا للمحلات')
+    h = h.replace('<span id="bizP" hidden>Special prices </span>and shop benefits', '<span id="bizP" hidden>Special prices and </span>shop benefits')
     # the shared CSS draws the Awe Floral wordmark (SVG) as the English header and footer logo, and under the footer logo:
     # on this site the logo is the text «Rawnbatat» / «روع النباتات», never the gift shop's wordmark (29 Nov)
     h = h.replace('</head>', '<style>html[lang="en"] .logo,html[lang="en"] .logo b{background:none!important;width:auto!important;height:auto!important;'
@@ -291,7 +299,10 @@ def main():
             out = os.path.join(D, 'rb', rel); os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, 'w', encoding='utf-8').write(rebrand(open(f, encoding='utf-8').read(), rel))
     for f in [os.path.join(D, 'holland.json'), os.path.join(D, 'en', 'holland.json')] + glob.glob(os.path.join(D, 'holland-all', '*.json')) + glob.glob(os.path.join(D, 'en', 'holland-all', '*.json')):
-        if os.path.exists(f): x = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(world(x))
+        if os.path.exists(f): x = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(GR.sub('', world(x)))   # no grower names in the public data (approval 24)
+    # this site's own icons (favicon, home-screen): not the gift shop's (29 Nov). The worker serves dist/rb/<file> first on this host
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rb_brand', '*')):
+        shutil.copy(f, os.path.join(D, 'rb', os.path.basename(f)))
     # Awe Floral pages: wholesale links go to the new domain
     rx = re.compile(r'href="(https://www\.awefloral\.com/|/|\./)?(' + PATH + r')([?#][^"]*)?"')
     for f, rel in pages():
