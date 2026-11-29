@@ -6,7 +6,7 @@ Run on dist/ after cf-build.sh copies the site:
   - Awe Floral pages link to the wholesale pages on the new domain;
   - each domain gets its own sitemap and robots.txt.
 Data files (catalog.json, holland.json, ...) stay where they are: the pages and the payment worker read them from either host."""
-import os, re, sys, glob
+import os, re, sys, glob, urllib.parse
 
 D = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 AWE, RB = 'https://www.awefloral.com', 'https://www.rawnbatat.com'
@@ -94,6 +94,10 @@ FAQ_AR = ("  ['مين روع النباتات؟', 'شركة روع النبات�
           "  ['فيه حساب للمحلات والمنشآت؟', 'نعم. سجّل من صفحة «حساب المحل»، ونتواصل معك ونشرح لك كل المزايا.'],\n")
 FAQ_EN = ("  ['Who is Rawnbatat?', 'Raw Alnabatat Trading Co., Riyadh (CR 7030369826, VAT 311382735100003). We import our own flowers, supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.'],\n"
           "  ['Is there an account for shops and companies?', 'Yes. Sign up on the Shop account page, and we will contact you and explain all the benefits.'],\n")
+
+# the catalogue's type names (it.ca) in English, for the type pages' «see all varieties» link (en/holland.json, 29 Nov)
+TYPE_EN = {'توليب': 'Tulips', 'كالا': 'Calla lily', 'جبسوفيلا': 'Gypsophila', 'ليليوم': 'Lilies', 'ليسيانثوس': 'Lisianthus', 'بروتيا': 'Protea',
+           'قراند بيبي روز': 'Garden spray roses', 'قراند روز': 'Garden roses', 'هدرنجا': 'Hydrangea', 'رانونكولس': 'Ranunculus', 'فاوانيا': 'Peony'}
 
 def rebrand(h, rel):
     en = rel.startswith('en/')
@@ -211,6 +215,13 @@ def rebrand(h, rel):
         # right under the page title, in the line about full bunches and prices
         lead = ('<p>Full bunches · ', '<p>Basket minimum %d SAR incl. VAT, mix any varieties · Full bunches · ' % mn) if en else ('<p>بالربطة الكاملة · ', '<p><b>الحد الأدنى للسلة %d ر.س شامل الضريبة، وتقدر تجمع أكثر من صنف</b> · بالربطة الكاملة · ' % mn)
         h = h.replace(lead[0], lead[1], 1)
+    # «see all varieties» on the type pages: ?t= must be the catalogue's own type name in that language, or the
+    # catalogue opens on all types. The English pages kept the Arabic name; orchids have no single type (4 kinds): their group (29 Nov)
+    if base.startswith('holland/'):
+        q = urllib.parse.quote
+        h = h.replace('holland.html?t=' + q('أوركيد') + '"', 'holland.html?g=' + q('Orchids & tropicals' if en else 'أوركيد واستوائي') + '"')
+        if en:
+            for ar, nm in TYPE_EN.items(): h = h.replace('holland.html?t=' + q(ar) + '"', 'holland.html?t=' + q(nm) + '"')
     # the shared CSS draws the Awe Floral wordmark (SVG) as the English header and footer logo, and under the footer logo:
     # on this site the logo is the text «Rawnbatat» / «روع النباتات», never the gift shop's wordmark (29 Nov)
     h = h.replace('</head>', '<style>html[lang="en"] .logo,html[lang="en"] .logo b{background:none!important;width:auto!important;height:auto!important;'
