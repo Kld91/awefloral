@@ -211,6 +211,12 @@ def rebrand(h, rel):
         # right under the page title, in the line about full bunches and prices
         lead = ('<p>Full bunches · ', '<p>Basket minimum %d SAR incl. VAT, mix any varieties · Full bunches · ' % mn) if en else ('<p>بالربطة الكاملة · ', '<p><b>الحد الأدنى للسلة %d ر.س شامل الضريبة، وتقدر تجمع أكثر من صنف</b> · بالربطة الكاملة · ' % mn)
         h = h.replace(lead[0], lead[1], 1)
+    # the shared CSS draws the Awe Floral wordmark (SVG) as the English header and footer logo, and under the footer logo:
+    # on this site the logo is the text «Rawnbatat» / «روع النباتات», never the gift shop's wordmark (29 Nov)
+    h = h.replace('</head>', '<style>html[lang="en"] .logo,html[lang="en"] .logo b{background:none!important;width:auto!important;height:auto!important;'
+                  'font-size:24px!important;color:#4A5069!important;line-height:1!important;overflow:visible!important}'
+                  'html[lang="en"] .ft-logo{background:none!important;width:auto!important;height:auto!important;font-size:26px!important;'
+                  'color:#fff!important;line-height:1.2!important;overflow:visible!important}.ft-logo::after{display:none!important}</style></head>', 1)
     return h
 
 ORD = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rb_orders.html'), encoding='utf-8').read()
