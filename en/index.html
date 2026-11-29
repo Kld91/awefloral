@@ -2972,7 +2972,7 @@ function payFail(code, j){
   toast(m2 || 'We couldn’t open the payment page right now. Try again in a few seconds.', 4200);
   gev('pay_error', { reason: String(code || '') });
 }
-window.addEventListener('pageshow', e => { if(e.persisted) payReset(); });
+window.addEventListener('pageshow', e => { if(e.persisted){ payReset(); pendCheck(); } });
 // «more products for my paid order» (from the order page): a normal new order that the team sends out with the first one
 function withOrder(){ let W = null; try { W = JSON.parse(localStorage.getItem('awe_with') || 'null'); } catch(e){} if(!W || !W.id || !/^AW-\d{4}-\d{4}$/.test(W.id) || Date.now() - (W.at || 0) > 12 * 3600e3){ try { localStorage.removeItem('awe_with'); } catch(e){} return null; } return W; }
 (function(){
@@ -3005,8 +3005,8 @@ function showPay(kind, d){
     <p>Your order <b class="latin num">${esc(d.id)}</b> is with us. We’re reviewing it and will contact you on WhatsApp.</p>
     <div class="btns">${waBtn('Contact us on WhatsApp', true)}<button class="btn" type="button" data-close>Close</button></div>`;
   if(kind === 'fail'){ PAY_FAILED = true; beacon('pay_cancel', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); try { refresh(); } catch(e){} }   // back from a failed payment: WhatsApp in the cart again
-  if(kind === 'fail') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>Payment not completed</h3>
-    <p>${d.tok ? `Your order is saved. Pay now for the same order, or send it on WhatsApp with its payment link.` : `الطلب ما انؤكد. تقدر تجرّب مرة ثانية، أو ترسل الطلب على الواتساب ونرسل لك رابط دفع.`}</p>
+  if(kind === 'fail') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>Payment not completed</h3>${d.lead ? `<p><b>${esc(d.lead)}</b></p>` : ''}
+    <p>${d.tok ? `Your order is saved. Pay now for the same order, or send it on WhatsApp with its payment link.` : (document.documentElement.lang === 'en' ? `Your order isn’t confirmed yet. Try again, or send your order on WhatsApp and we’ll send you a payment link.` : `الطلب ما انؤكد. تقدر تجرّب مرة ثانية، أو ترسل الطلب على الواتساب ونرسل لك رابط دفع.`)}</p>
     <div class="btns">${d.tok ? `<button class="btn primary" type="button" data-paynow="${esc(d.tok)}">Pay now</button>` : ''}<button class="btn ${d.tok ? '' : 'primary'}" type="button" data-payretry>${d.tok ? `Edit the order` : `Try paying again`}</button>${waBtn('Send your order on WhatsApp', false)}</div>
     <span class="ref latin">${esc(d.why || '')}</span>`;
   if(kind === 'unknown') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>We couldn’t confirm your payment right now</h3>
@@ -3043,6 +3043,22 @@ function paidOk(j, chg, pend){
   $('#fCard').value = '';
   try { localStorage.removeItem('awe_with'); } catch(e){}
   showPay('ok', { id, total, msg, ref: j.via === 'tamara' ? 'Tamara · ' + (j.ref || '') : chg, track: trackLink(pend.id === id && pend.tok ? pend.tok : j.tok), gift: !!(pend.id === id && pend.rec && (pend.rec.rname || pend.rec.rphone)) });   // j.tok: the order system's own link, when this browser lost the pending order
+}
+// back from the payment page without finishing (the back button, not Tap's own return): ask once if something went wrong and offer WhatsApp (30 Nov 2026)
+async function pendCheck(){
+  if(/[?&]paid=/.test(location.href) || !API) return;
+  let pend = {}; try { pend = JSON.parse(store.get('awe_pending') || '{}') || {}; } catch(e){}
+  if(!pend.id || !pend.at || Date.now() - pend.at > 45 * 60e3 || Date.now() - pend.at < 4000 || store.get('awe_pend_seen') === pend.id) return;
+  try {
+    const r = await fetch(apiURL('/pay/status?oid=' + encodeURIComponent(pend.id) + '&vid=' + encodeURIComponent(VID)), { cache:'no-store', signal: tsig(8000) });
+    const j = await r.json(); if(j.paid) return paidOk(j, '', pend);
+    if(j.status === 'CAPTURED') return;
+  } catch(e){ return; }
+  store.set('awe_pend_seen', pend.id);
+  if(pend.tok){ ORDER_ID = pend.id; ORDER_TOK = pend.tok; }
+  gev('pay_back', { value: pend.total || 0 });
+  const en = document.documentElement.lang === 'en';
+  showPay('fail', { id: pend.id, msg: pend.msg, tok: pend.tok, lead: en ? 'Did something go wrong with the payment? Message us on WhatsApp and we will help you finish your order.' : 'واجهتك مشكلة بالدفع؟ كلمنا على الواتساب ونساعدك تكمّل طلبك.' });
 }
 function payReturn(){
   const href = location.href, m = href.match(/[?&]paid=(AW-\d{4}-\d{4})/), t = href.match(/(chg_[A-Za-z0-9]+)/), back = (href.match(/[?&]r=(fail|cancel)/) || [])[1];
@@ -3585,6 +3601,7 @@ syncBadges();
 syncMine();
 if(store.get('awe_acct')) setTimeout(() => fbLoad().catch(() => {}), 2500);
 payReturn();
+pendCheck();
 document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
   if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
