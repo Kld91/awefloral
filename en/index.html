@@ -3488,7 +3488,8 @@ let AWD = 0;   // how many steps inside the site this history entry is (0 = wher
 function route(){
   try { if(!history.state || history.state.aw == null) history.replaceState({ aw: baseHash === null ? 0 : AWD + 1 }, '', location.href); AWD = history.state.aw; } catch(e){}
   route.at = location.href;
-  const qp = new URLSearchParams(location.search).get('p');
+  let qp = new URLSearchParams(location.search).get('p');
+  if(qp && !PRODUCTS[qp] && PRODUCTS['g' + qp]) qp = 'g' + qp;   // a link built with the bare gift code (?p=12617111) still opens the product
   // only on the first load: a link with ?p= opens that product; afterwards ?p= must not pull the visitor back into it
   if(baseHash === null && (!location.hash || location.hash === '#' || location.hash === '#/') && qp && PRODUCTS[qp]){ try { history.replaceState(history.state, '', location.pathname + location.search + '#/p/' + qp); } catch(e){} }
   const h = location.hash && location.hash.startsWith('#/') ? location.hash : '#/';
