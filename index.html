@@ -265,7 +265,7 @@ textarea{resize:vertical;min-height:76px}
 .xpc:has(input:disabled){cursor:default;background:#FAFAF7;border-color:#E2E2E2}.xpc:has(input:disabled) .xpt b,.xpc:has(input:disabled) .xpf{color:#8A8A8A}
 .xpt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.xpt b{font-size:15px}.xpt small{color:#5F5F5F;font-size:12.5px;line-height:1.5}
 .xpf{font-weight:700;white-space:nowrap;font-size:14px}.xpf .fr{color:#1D7A4B}
-.xps{font-size:13px;line-height:1.6;margin-top:8px;color:#5F5F5F}.xps.ok{color:#1D7A4B;font-weight:600}.xps button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.xps{font-size:13px;line-height:1.6;margin-top:8px;color:#5F5F5F}.xps.ok{color:#1D7A4B;font-weight:600}.xps button{display:inline-block;background:var(--paper,#fff);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;margin:6px 0 0 6px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none}
 .xpask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:min(calc(var(--col) - 32px),calc(100% - 32px));z-index:95;background:#FFF4C2;border:1px solid #E8C547;border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.14);animation:rise .22s ease-out}
 .xpask[hidden]{display:none}.xpq{display:flex;flex-direction:column;gap:4px}.xpq b{font-size:15px}.xpq small{font-size:12.5px;color:#5F5F5F}.xpb{display:flex;gap:8px;margin-top:10px}.xpb .btn{flex:1;min-height:42px}.xpa .xpl{margin:0;font-size:14px}
 .dlv{margin:14px var(--gut) 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
@@ -800,7 +800,7 @@ html[lang="en"] .ft-logo::after{display:none}
             <label><input type="radio" name="addr" id="addrKnown" value="known" checked> أعرف العنوان</label>
             <label><input type="radio" name="addr" id="addrUnknown" value="unknown"> نتواصل مع المستلم</label>
           </div>
-          <span class="hint" id="unknownHint" hidden>نتواصل مع المستلم ونأخذ موقعه.</span>
+          <span class="hint" id="unknownHint" hidden>نتواصل مع المستلم ونأخذ موقعه. التوصيل داخل الرياض بس.</span>
         </div>
         <div class="field" id="whenField">
           <span class="lbl">متى يوصل؟</span>
@@ -2003,14 +2003,15 @@ function expKm(g){ const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); 
   return est; }
 // why express is or isn't open for this cart: show = the box appears, ok = it can be ticked, msg = the line under it
 function expState(){ const h = ryNow().hour, g = expGeo(), today = ryToday();
-  if(!(EXP_LIVE || PAY_TEST) || (who() === 'gift' && !addrKnown()) || cart.some(i => /^gsub/.test(i.pid))) return { show: false, ok: false, msg: '' };
+  if(!(EXP_LIVE || PAY_TEST) || cart.some(i => /^gsub/.test(i.pid))) return { show: false, ok: false, msg: '' };
   if(SLOTCAP.closed.includes(today) || (SLOT_STOP[today] || []).length >= SLOTS.length) return { show: true, ok: false, msg: 'الطلبات اليوم مكتملة. اختر موعد بكرة.' };
   if(h < EXP.from) return { show: true, ok: false, msg: 'يبدأ الساعة 9 الصبح. تقدر تختار موعد اليوم أو بكرة.' };
   if(h >= EXP.to) return { show: true, ok: false, msg: 'انتهى لليوم، آخر طلب الساعة 11 الليل. اختر موعد بكرة.' };
-  if(!g && NEAR && who() !== 'gift'){ const nk = expKm(NEAR); return { show: true, ok: false, msg: 'موقعك الحالي على بعد ' + (nk < 1 ? 'أقل من 1' : Math.round(nk * 10) / 10) + ' كم: <button type="button" data-xpuse>وصّلوه هنا</button> · <button type="button" data-xpmap>حدّد مكان ثاني على الخريطة</button>' }; }
-  if(!g) return { show: true, ok: false, msg: who() === 'gift' ? '<button type="button" data-xpmap>حدّد موقع المستلم على الخريطة</button> عشان نعرف إذا يوصله التوصيل السريع.' : (navigator.geolocation ? '<button type="button" data-xpgeo>📍 استخدم موقعي الحالي</button> · ' : '') + '<button type="button" data-xpmap>حدّد موقعك على الخريطة</button> عشان نعرف إذا يوصلك.' };
+  if(who() === 'gift' && !addrKnown()) return { show: true, ok: true, pend: true, msg: '' };   // the recipient pins the spot after payment: the hour starts then (Khalid, 30 Nov 2026)
+  if(!g && NEAR && who() !== 'gift'){ const nk = expKm(NEAR); return { show: true, ok: false, need: 'use', msg: 'موقعك الحالي على بعد ' + (nk < 1 ? 'أقل من 1' : Math.round(nk * 10) / 10) + ' كم:<br><button type="button" data-xpuse>📍 وصّلوه هنا</button><button type="button" data-xpmap>🗺 حدد مكان ثاني</button>' }; }
+  if(!g) return { show: true, ok: false, need: who() !== 'gift' && navigator.geolocation ? 'geo' : 'map', msg: who() === 'gift' ? 'حدد موقع المستلم عشان نعرف إذا يوصله السريع:<br><button type="button" data-xpmap>📍 حدد موقع المستلم</button><button type="button" data-xpunk>ما أعرف عنوانه، تواصلوا معه</button>' : 'حدد موقعك عشان نعرف إذا يوصلك السريع:<br>' + (navigator.geolocation ? '<button type="button" data-xpgeo>📍 حدد موقعي الحين</button>' : '') + '<button type="button" data-xpmap>🗺 حدد على الخريطة</button>' };
   const km = expKm(g), k = km < 1 ? 'أقل من 1' : String(Math.round(km * 10) / 10);
-  if(km > EXP.km) return { show: true, ok: false, msg: 'موقعك على بعد ' + k + ' كم، أبعد من ' + EXP.km + ' كم. يوصلك بالتوصيل العادي المجاني في الموعد اللي تختاره.' };
+  if(km > EXP.km) return { show: true, ok: false, msg: 'الموقع اللي حددته خارج الرياض، وتوصيلنا داخل الرياض بس.' };
   return { show: true, ok: true, km: k, msg: '' }; }
 function expMins(k){ const km = Math.max(1, parseFloat(k) || 1), r = m => Math.max(10, Math.round(m / 5) * 5); return r(km / 45 * 60) + '–' + r(km / 40 * 60); }   // drive time from road km: 40–45 km/h in Riyadh (to calibrate with logged trips)
 function expAvail(){ return expState().ok; }
@@ -2096,6 +2097,11 @@ document.addEventListener('change', e => {
   if(t.id === 'dlvDay'){ DLV.date = t.value; DLV.slot = null; DLV.edit = true; paintDlv(); const s = $('#dlvSlot'); if(s && !s.disabled) s.focus(); return; }
   if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
   // the cart's own controls update the same choice
+  if(t.id === 'fExp' && t.checked && !expAvail()){ t.checked = false; const s0 = expState(); DLV.m = 'exp'; dlvSave();   // no location yet: the tap asks for it, and express turns on once it is in range
+    if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+    else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'نحدد موقعك…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); }
+    else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
+    return; }
   if(t.id === 'fExp'){ if(t.checked) DLV.m = 'exp'; else { DLV.m = $('#fDate').dataset.touched ? 'sched' : ''; DLV.date = $('#fDate').value; DLV.slot = $('#fSlot').selectedIndex; } dlvSave(); paintDlv(); return; }
   if(t.id === 'fDate' || t.id === 'fSlot'){ if(t.id === 'fSlot') $('#fDate').dataset.touched = '1'; DLV = { m: 'sched', date: $('#fDate').value, slot: $('#fSlot').selectedIndex, edit: false }; dlvSave(); paintDlv(); }
 });
@@ -2276,6 +2282,7 @@ function validate(show){
   }
   if(who() === 'gift' && !phoneOk(val('fRPhone'))) errs.eRPhone = 'جوال المستلم لازم سعودي يبدأ بـ 05، عشان المندوب يتواصل معه';
   if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'اكتب الحي والشارع، أو حدّد الموقع على الخريطة.';
+  else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km) errs.eAddr = 'نوصل داخل الرياض بس، والموقع اللي حددته خارج الرياض.'; }
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
   if(show && errs.eBv){ const x = $('#xtras'); if(x) x.open = true; }   // the company-invoice fields sit under «إضافات»
   return errs;
@@ -2290,10 +2297,10 @@ function refresh(){
   if(!xa) $('#fExp').checked = false;
   else if(DLV.m === 'exp' && !$('#fExp').checked) $('#fExp').checked = true;   // chosen on the home page: on as soon as the address allows it
   const xo = expOn();
-  $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa;
+  $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
   $('#expFeeL').innerHTML = expFree() ? '<span class="fr">مجاني لطلبك</span>' : '+ ' + moneyH(EXP.fee);
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xo ? '✓ نجهز طلبك الحين ويطلع مع المندوب خلال ساعة من الدفع، والطريق لموقعك ' + xs.km + ' كم (حوالي ' + expMins(xs.km) + ' دقيقة).' : '✓ موقعك على بعد ' + xs.km + ' كم، والتوصيل السريع متاح لك' + (expFree() ? '، ومجاني لطلبك.' : EXP.free > 0 ? '. ومجاني لو طلبك ' + EXP.free + ' ر.س أو أكثر.' : '، والرسوم ' + moneyH(EXP.fee) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'نرسل للمستلم رابط يحدد فيه موقعه، والساعة تبدأ من لما يحدده. التوصيل داخل الرياض بس.' : xo ? '✓ نجهز طلبك الحين ويطلع مع المندوب خلال ساعة من الدفع، والطريق لموقعك ' + xs.km + ' كم (حوالي ' + expMins(xs.km) + ' دقيقة).' : '✓ موقعك على بعد ' + xs.km + ' كم، والتوصيل السريع متاح لك' + (expFree() ? '، ومجاني لطلبك.' : EXP.free > 0 ? '. ومجاني لو طلبك ' + EXP.free + ' ر.س أو أكثر.' : '، والرسوم ' + moneyH(EXP.fee) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
@@ -2966,7 +2973,7 @@ function payFail(code, j){
   const m = Object.assign({ price:'تغيّرت الأسعار، نحدّث السلة الحين وتقدر تدفع.', min:'الإجمالي بعد الخصم أقل من المسموح للدفع. أضف منتج أو كمّل بدون الكود.', cancelled:'هذا الطلب انلغى. حدّث الصفحة وسوّ طلب جديد.', item:'فيه منتج في السلة ما عاد متوفر، احذفه وجرّب.',
               already_paid:'هذا الطلب مدفوع من قبل.', contact:'تأكد من اسمك ورقم جوالك.', slot_full:'هالوقت امتلى، اختر وقت ثاني أو يوم ثاني.', stock:'الكمية المطلوبة أكثر من الباقي من المنتج. قلّلها وجرّب.' }, { tamara_email:'تمارا تطلب إيميلك. اكتبه وجرّب مرة ثانية.', tamara_amount:'المبلغ خارج حدود تمارا. اختر Apple Pay أو مدى.', tamara_phone:'تمارا تحتاج جوال سعودي. اختر Apple Pay أو مدى أو البطاقة.',
               coupon:'كود الخصم ما عاد صالح. راجع الإجمالي واضغط ادفع مرة ثانية.', gc:'رصيد بطاقة الهدية تغيّر. راجع الإجمالي واضغط ادفع مرة ثانية.', tamara_phone:'تمارا ما قبلت رقم الجوال. تأكد منه وجرّب.', tamara:'تمارا ما فتحت الحين. جرّب Apple Pay أو مدى، أو أرسل الطلب على الواتساب.' })[code];
-  const m2 = m || ({ exp:'التوصيل السريع ما عاد متاح لطلبك. اختر يوم ووقت التوصيل واضغط ادفع.', net:'ما قدرنا نوصل لصفحة الدفع. تأكد من الإنترنت وجرّب بعد ثواني.', busy:'محاولات كثيرة، جرّب بعد دقيقة.', prices:'جرّب بعد دقيقة.', not_ready:'جرّب بعد دقيقة.', empty:'السلة فاضية.',
+  const m2 = m || ({ exp:'التوصيل السريع ما عاد متاح لطلبك. اختر يوم ووقت التوصيل واضغط ادفع.', city:'نوصل داخل الرياض بس، والموقع اللي حددته خارج الرياض.', net:'ما قدرنا نوصل لصفحة الدفع. تأكد من الإنترنت وجرّب بعد ثواني.', busy:'محاولات كثيرة، جرّب بعد دقيقة.', prices:'جرّب بعد دقيقة.', not_ready:'جرّب بعد دقيقة.', empty:'السلة فاضية.',
     tap:'صفحة الدفع ما قبلت الطلب. تأكد من رقم الجوال وجرّب مرة ثانية.' })[code];
   if(code === 'item' && j.addon) { toast('إضافة في السلة ما عادت متوفرة، شلناها. راجع الإجمالي واضغط ادفع.', 4200); return; }
   toast(m2 || 'ما قدرنا نفتح صفحة الدفع الحين. جرّب مرة ثانية بعد ثواني.', 4200);
@@ -3603,6 +3610,7 @@ if(store.get('awe_acct')) setTimeout(() => fbLoad().catch(() => {}), 2500);
 payReturn();
 pendCheck();
 document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ $('#expMsg').innerHTML = 'نحدد موقعك…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
+  if(e.target.closest('[data-xpunk]')){ const u = $('#addrUnknown'); if(u){ u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true })); } return; }
   if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
 document.addEventListener('DOMContentLoaded', () => { { const g = $('#iabGo'); if(g) g.addEventListener('click', iabGo); } iabBack(); });

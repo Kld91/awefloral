@@ -265,7 +265,7 @@ textarea{resize:vertical;min-height:76px}
 .xpc:has(input:disabled){cursor:default;background:#FAFAF7;border-color:#E2E2E2}.xpc:has(input:disabled) .xpt b,.xpc:has(input:disabled) .xpf{color:#8A8A8A}
 .xpt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.xpt b{font-size:15px}.xpt small{color:#5F5F5F;font-size:12.5px;line-height:1.5}
 .xpf{font-weight:700;white-space:nowrap;font-size:14px}.xpf .fr{color:#1D7A4B}
-.xps{font-size:13px;line-height:1.6;margin-top:8px;color:#5F5F5F}.xps.ok{color:#1D7A4B;font-weight:600}.xps button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.xps{font-size:13px;line-height:1.6;margin-top:8px;color:#5F5F5F}.xps.ok{color:#1D7A4B;font-weight:600}.xps button{display:inline-block;background:var(--paper,#fff);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;margin:6px 0 0 6px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none}
 .xpask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:min(calc(var(--col) - 32px),calc(100% - 32px));z-index:95;background:#FFF4C2;border:1px solid #E8C547;border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.14);animation:rise .22s ease-out}
 .xpask[hidden]{display:none}.xpq{display:flex;flex-direction:column;gap:4px}.xpq b{font-size:15px}.xpq small{font-size:12.5px;color:#5F5F5F}.xpb{display:flex;gap:8px;margin-top:10px}.xpb .btn{flex:1;min-height:42px}.xpa .xpl{margin:0;font-size:14px}
 .dlv{margin:14px var(--gut) 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
@@ -800,7 +800,7 @@ html[lang="en"] .ft-logo::after{display:none}
             <label><input type="radio" name="addr" id="addrKnown" value="known" checked> I know the address</label>
             <label><input type="radio" name="addr" id="addrUnknown" value="unknown"> We'll contact the recipient</label>
           </div>
-          <span class="hint" id="unknownHint" hidden>We’ll contact the recipient for their location.</span>
+          <span class="hint" id="unknownHint" hidden>We’ll contact the recipient for their location. We deliver inside Riyadh only.</span>
         </div>
         <div class="field" id="whenField">
           <span class="lbl">When should it arrive?</span>
@@ -2003,14 +2003,15 @@ function expKm(g){ const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); 
   return est; }
 // why express is or isn't open for this cart: show = the box appears, ok = it can be ticked, msg = the line under it
 function expState(){ const h = ryNow().hour, g = expGeo(), today = ryToday();
-  if(!(EXP_LIVE || PAY_TEST) || (who() === 'gift' && !addrKnown()) || cart.some(i => /^gsub/.test(i.pid))) return { show: false, ok: false, msg: '' };
+  if(!(EXP_LIVE || PAY_TEST) || cart.some(i => /^gsub/.test(i.pid))) return { show: false, ok: false, msg: '' };
   if(SLOTCAP.closed.includes(today) || (SLOT_STOP[today] || []).length >= SLOTS.length) return { show: true, ok: false, msg: 'Today is fully booked. Pick a time tomorrow.' };
   if(h < EXP.from) return { show: true, ok: false, msg: 'Starts at 9 am. You can pick a time today or tomorrow.' };
   if(h >= EXP.to) return { show: true, ok: false, msg: 'Closed for today (last order 11 pm). Pick a time tomorrow.' };
-  if(!g && NEAR && who() !== 'gift'){ const nk = expKm(NEAR); return { show: true, ok: false, msg: 'Your current location is ' + (nk < 1 ? 'under 1' : Math.round(nk * 10) / 10) + ' km away: <button type="button" data-xpuse>Deliver here</button> · <button type="button" data-xpmap>Pin another place on the map</button>' }; }
-  if(!g) return { show: true, ok: false, msg: who() === 'gift' ? '<button type="button" data-xpmap>Pin the recipient’s location on the map</button> so we can check express delivery reaches them.' : (navigator.geolocation ? '<button type="button" data-xpgeo>📍 Use my current location</button> · ' : '') + '<button type="button" data-xpmap>Pin your location on the map</button> so we can check it reaches you.' };
+  if(who() === 'gift' && !addrKnown()) return { show: true, ok: true, pend: true, msg: '' };   // the recipient pins the spot after payment: the hour starts then (Khalid, 30 Nov 2026)
+  if(!g && NEAR && who() !== 'gift'){ const nk = expKm(NEAR); return { show: true, ok: false, need: 'use', msg: 'Your current location is ' + (nk < 1 ? 'under 1' : Math.round(nk * 10) / 10) + ' km away:<br><button type="button" data-xpuse>📍 Deliver here</button><button type="button" data-xpmap>🗺 Pin another place</button>' }; }
+  if(!g) return { show: true, ok: false, need: who() !== 'gift' && navigator.geolocation ? 'geo' : 'map', msg: who() === 'gift' ? 'Pin the recipient’s location so we can check express reaches them:<br><button type="button" data-xpmap>📍 Pin the recipient’s location</button><button type="button" data-xpunk>I don’t know the address, contact them</button>' : 'Pin your location so we can check express reaches you:<br>' + (navigator.geolocation ? '<button type="button" data-xpgeo>📍 Use my location now</button>' : '') + '<button type="button" data-xpmap>🗺 Pin on the map</button>' };
   const km = expKm(g), k = km < 1 ? 'under 1' : String(Math.round(km * 10) / 10);
-  if(km > EXP.km) return { show: true, ok: false, msg: 'Your location is ' + k + ' km away, beyond ' + EXP.km + ' km. It comes with our free standard delivery at the time you pick.' };
+  if(km > EXP.km) return { show: true, ok: false, msg: 'The spot you pinned is outside Riyadh, and we deliver inside Riyadh only.' };
   return { show: true, ok: true, km: k, msg: '' }; }
 function expMins(k){ const km = Math.max(1, parseFloat(k) || 1), r = m => Math.max(10, Math.round(m / 5) * 5); return r(km / 45 * 60) + '–' + r(km / 40 * 60); }   // drive time from road km: 40–45 km/h in Riyadh (to calibrate with logged trips)
 function expAvail(){ return expState().ok; }
@@ -2096,6 +2097,11 @@ document.addEventListener('change', e => {
   if(t.id === 'dlvDay'){ DLV.date = t.value; DLV.slot = null; DLV.edit = true; paintDlv(); const s = $('#dlvSlot'); if(s && !s.disabled) s.focus(); return; }
   if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
   // the cart's own controls update the same choice
+  if(t.id === 'fExp' && t.checked && !expAvail()){ t.checked = false; const s0 = expState(); DLV.m = 'exp'; dlvSave();   // no location yet: the tap asks for it, and express turns on once it is in range
+    if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+    else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); }
+    else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
+    return; }
   if(t.id === 'fExp'){ if(t.checked) DLV.m = 'exp'; else { DLV.m = $('#fDate').dataset.touched ? 'sched' : ''; DLV.date = $('#fDate').value; DLV.slot = $('#fSlot').selectedIndex; } dlvSave(); paintDlv(); return; }
   if(t.id === 'fDate' || t.id === 'fSlot'){ if(t.id === 'fSlot') $('#fDate').dataset.touched = '1'; DLV = { m: 'sched', date: $('#fDate').value, slot: $('#fSlot').selectedIndex, edit: false }; dlvSave(); paintDlv(); }
 });
@@ -2276,6 +2282,7 @@ function validate(show){
   }
   if(who() === 'gift' && !phoneOk(val('fRPhone'))) errs.eRPhone = 'The recipient’s mobile must be Saudi (05…) so the driver can reach them';
   if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
+  else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km) errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; }
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
   if(show && errs.eBv){ const x = $('#xtras'); if(x) x.open = true; }   // the company-invoice fields sit under «إضافات»
   return errs;
@@ -2290,10 +2297,10 @@ function refresh(){
   if(!xa) $('#fExp').checked = false;
   else if(DLV.m === 'exp' && !$('#fExp').checked) $('#fExp').checked = true;   // chosen on the home page: on as soon as the address allows it
   const xo = expOn();
-  $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa;
+  $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
   $('#expFeeL').innerHTML = expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(EXP.fee);
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xo ? '✓ We prepare it now and it leaves with the driver within an hour of payment; the road to your location is ' + xs.km + ' km (about ' + expMins(xs.km) + ' minutes).' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(EXP.fee) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only.' : xo ? '✓ We prepare it now and it leaves with the driver within an hour of payment; the road to your location is ' + xs.km + ' km (about ' + expMins(xs.km) + ' minutes).' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(EXP.fee) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
@@ -2966,7 +2973,7 @@ function payFail(code, j){
   const m = Object.assign({ price:'Prices changed. We’re refreshing your basket, then you can pay.', min:'The total after the discount is below the payment minimum. Add a product or continue without the code.', cancelled:'This order was cancelled. Refresh the page and place a new order.', item:'An item in your basket is no longer available. Remove it and try again.',
               already_paid:'This order has already been paid.', contact:'Check your name and mobile number.', slot_full:'This time is fully booked. Please pick another time or day.', stock:'You asked for more than we have left of this product. Lower the quantity and try again.' }, { tamara_email:'Tamara needs your email. Enter it and try again.', tamara_amount:'This amount is outside Tamara’s limits. Choose Apple Pay or mada.', tamara_phone:'Tamara needs a Saudi mobile. Choose Apple Pay, mada or card.',
               coupon:'The discount code is no longer valid. Check the total and press pay again.', gc:'The gift card balance changed. Check the total and press pay again.', tamara_phone:'Tamara didn’t accept the mobile number. Check it and try again.', tamara:'Tamara didn’t open right now. Try Apple Pay or mada, or send the order on WhatsApp.' })[code];
-  const m2 = m || ({ exp:'Express delivery is no longer available for your order. Choose a delivery day and time, then tap Pay.', net:'We couldn’t reach the payment page. Check your connection and try again in a few seconds.', busy:'Too many attempts, try again in a minute.', prices:'Try again in a minute.', not_ready:'Try again in a minute.', empty:'Your basket is empty.',
+  const m2 = m || ({ exp:'Express delivery is no longer available for your order. Choose a delivery day and time, then tap Pay.', city:'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.', net:'We couldn’t reach the payment page. Check your connection and try again in a few seconds.', busy:'Too many attempts, try again in a minute.', prices:'Try again in a minute.', not_ready:'Try again in a minute.', empty:'Your basket is empty.',
     tap:'The payment page didn’t accept the order. Check your phone number and try again.' })[code];
   if(code === 'item' && j.addon) { toast('An add-on in your basket is no longer offered, so we removed it. Check the total and tap Pay.', 4200); return; }
   toast(m2 || 'We couldn’t open the payment page right now. Try again in a few seconds.', 4200);
@@ -3603,6 +3610,7 @@ if(store.get('awe_acct')) setTimeout(() => fbLoad().catch(() => {}), 2500);
 payReturn();
 pendCheck();
 document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
+  if(e.target.closest('[data-xpunk]')){ const u = $('#addrUnknown'); if(u){ u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true })); } return; }
   if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
 document.addEventListener('DOMContentLoaded', () => { { const g = $('#iabGo'); if(g) g.addEventListener('click', iabGo); } iabBack(); });

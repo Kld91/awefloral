@@ -176,7 +176,7 @@
         .then(function(r){ return r.json(); }).then(function(j){
           if(j && j.ok){ thanks(j); return; }
           busy = false; b.disabled = false; b.textContent = L('أرسل', 'Send');
-          er.textContent = j && j.error === 'closed' ? L('هالطلب طلع للتوصيل، كلّمنا على الواتساب.', 'This order is out for delivery, message us on WhatsApp.') : j && j.error === 'slot' ? L('هالوقت ما عاد متاح، اختر وقت ثاني.', 'That time is no longer available, choose another.') : L('ما وصل، جرّب مرة ثانية.', 'Not sent, please try again.'); er.hidden = false;
+          er.textContent = j && j.error === 'far' ? L('نوصل داخل الرياض بس، والموقع هذا خارج الرياض. حدد موقع داخل الرياض أو كلّمنا على الواتساب.', 'We deliver inside Riyadh only, and this spot is outside Riyadh. Pick a spot in Riyadh or message us on WhatsApp.') : j && j.error === 'closed' ? L('هالطلب طلع للتوصيل، كلّمنا على الواتساب.', 'This order is out for delivery, message us on WhatsApp.') : j && j.error === 'slot' ? L('هالوقت ما عاد متاح، اختر وقت ثاني.', 'That time is no longer available, choose another.') : L('ما وصل، جرّب مرة ثانية.', 'Not sent, please try again.'); er.hidden = false;
         }).catch(function(){ busy = false; b.disabled = false; b.textContent = L('أرسل', 'Send'); er.textContent = L('ما وصل، تأكد من الإنترنت وجرّب مرة ثانية.', 'Not sent. Check your connection and try again.'); er.hidden = false; });
     });
   }).catch(function(){ fail(L('ما قدرنا نفتح الصفحة الحين.', 'We could not open the page right now.')); });
