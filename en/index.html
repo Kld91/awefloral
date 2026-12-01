@@ -2119,7 +2119,7 @@ function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month 
 const SLOT_STOP = {};   // e.g. { '2026-12-01': [0, 1, 2] } shuts 9–10, 10–11 and 11–12 that day
 const slotFull = (i, date) => (SLOTCAP.full[date] || []).includes(i) || (SLOT_STOP[date] || []).includes(i);
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
-var DAY_GATE_H = 7, DAY_GATE_I = 9;
+var DAY_GATE_H = 7, DAY_GATE_I = 11;
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
 function slotOpen(i, date){ return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
