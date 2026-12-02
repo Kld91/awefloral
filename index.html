@@ -1395,12 +1395,12 @@ const ptext = p => p.name + ' ' + (p.en || '') + ' ' + (p.spec || '') + ' ' + (p
 const matches = (p, q) => norm(q).split(/\s+/).filter(Boolean).every(w => norm(ptext(p)).includes(w));
 function inShade(p, k){ const sh = SHADES.find(x => x.k === k); return !k || !sh || (p.colors ? !!sh[p.id] : sh.kw.test(ptext(p))); }
 const rank = p => p.id === 'baby' ? 1 : (CAT_RANK[p.cat] ?? 9);
-// «مختاراتنا» opens with what customers order most, at mixed prices (a 74 vase next to the 267 bouquet), then new items
+// «مختاراتنا» (Khalid, 3 Dec 2026): the Awe Floral signature collection first, then by kind; best sellers lead inside each kind. Was: opens with what customers order most, at mixed prices (a 74 vase next to the 267 bouquet), then new items
 const HOT = ['g22347285', 'g13172017', 'lily', 'g22347332', 'g12617755', 'g7480697', 'g93735293', 'g7480694'];
 const hot = p => { const i = HOT.indexOf(p.id); return i < 0 ? 99 : i; };
 function sortList(a, how){
   const pos = new Map(ALL().map((p,i) => [p.id, i]));
-  const by = { pick:(x,y) => hot(x) - hot(y) || isNew(y) - isNew(x) || rank(x) - rank(y) || pos.get(x.id) - pos.get(y.id), low:(x,y) => x.price - y.price || rank(x) - rank(y), high:(x,y) => y.price - x.price || rank(x) - rank(y) }[how] || (() => 0);
+  const by = { pick:(x,y) => rank(x) - rank(y) || hot(x) - hot(y) || isNew(y) - isNew(x) || pos.get(x.id) - pos.get(y.id), low:(x,y) => x.price - y.price || rank(x) - rank(y), high:(x,y) => y.price - x.price || rank(x) - rank(y) }[how] || (() => 0);
   return a.slice().sort(by);
 }
 function shortSpec(p){
