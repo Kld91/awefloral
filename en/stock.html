@@ -558,9 +558,9 @@ const PAY_ONLINE = true;    // online payment at checkout (Tap: mada, Apple Pay,
 const PAY_OK_NOTE = 'We will prepare it and deliver it on the day you chose, and we will message you on WhatsApp if we need anything.';
 const CUTOFF = 13;         // (kept for the Holland pages' code; Riyadh stock now always arrives the next day, see deliverDate)
 const SAME_DAY = true;     // Riyadh stock: show the delivery promise (next day 9 am – 10 pm, free; urgent in 3–4 hours for a fee)
-// urgent delivery (Express only, Khaled 2 Dec 2026): 30 SAR incl. VAT, out within 3–4 hours. Ordered from 9 am to 6 pm Riyadh time so it arrives by 10 pm.
+// urgent delivery (Express only, Khaled 2 Dec 2026): 30 SAR incl. VAT, out within 3–4 hours. Ordered from 9 am to 7 pm Riyadh time; after 7 pm it waits for tomorrow (Khaled 3 Dec 2026).
 // The fee is a catalog item (fee: 1) added as one more order line, so the payment worker prices it like any item.
-const URG_FROM = 9, URG_TO = 18;
+const URG_FROM = 9, URG_TO = 19;
 let URGENT = false;
 const feeItem = () => OWN_ONLY && typeof DATA !== 'undefined' && DATA && DATA.items ? DATA.items.find(it => it.fee) || null : null;
 function urgOpen(){ const h = ryNow().hour; return h >= URG_FROM && h < URG_TO; }
@@ -839,7 +839,7 @@ const GUIDE = {
 const FAQ = [
   ['Is there a minimum order?', 'There is no minimum order value. Each item is sold by the full bunch, and the number of stems in it is shown on the item.'],
   ['When will my order arrive?', 'Arrives the next day from 9 am to 10 pm, with no set time. We deliver every day of the week, Friday included.'],
-  ['Need it urgently?', 'Choose “Urgent” at checkout and your order goes out within 3 to 4 hours for a 30 SAR fee. Available for orders from 9 am to 6 pm.'],
+  ['Need it urgently?', 'Choose “Urgent” at checkout and your order goes out within 3 to 4 hours for a 30 SAR fee. Available for orders from 9 am to 7 pm.'],
   ['How much is delivery?', 'Next-day delivery is free inside Riyadh; urgent delivery is 30 SAR.'],
   ['How do I pay?', 'You pay on the site when you order: mada, Apple Pay or card, or split it with Tamara.'],
   ['Will the color match the photo?', 'These are natural flowers, so color and shape can vary a little with the season and the shipment. The photo shows the variety.'],
@@ -1287,7 +1287,7 @@ function openProduct(id, opts){
         ${SAME_DAY ? '<li>Arrives the next day from 9 am to 10 pm, with no set time.</li>' : ''}
         <li>We deliver within Riyadh every day of the week, Friday included.</li>
         <li>Delivery is free, with no extra fees.</li>
-        ${OWN_ONLY ? '<li>Need it urgently? It goes out within 3 to 4 hours for a 30 SAR fee, for orders from 9 am to 6 pm.</li>' : ''}
+        ${OWN_ONLY ? '<li>Need it urgently? It goes out within 3 to 4 hours for a 30 SAR fee, for orders from 9 am to 7 pm.</li>' : ''}
         <li>If your order arrives ${kind === 'supply' ? 'damaged' : 'broken or wilted'} or not what you ordered, send us a photo within 6 hours of delivery and we’ll replace it or refund you.</li>
         ${kind === 'supply' ? '' : '<li>Slight differences in color or openness are normal for flowers and don’t count as a defect.</li>'}
       </ul>
@@ -1439,7 +1439,7 @@ function paintCartAcct(){
 function paintUrg(){   // Express: next day (free, no time slot) or urgent within 3–4 hours for the fee
   const f = $('#urgF'); if(!f) return; const fee = feeItem(); f.hidden = !fee; if(!fee) return;
   const open = urgOpen(); $('#dlvUrg').disabled = !open; if(!open && URGENT){ URGENT = false; $('#dlvStd').checked = true; }
-  $('#urgHint').textContent = !open ? 'Urgent delivery is available for orders from 9 am to 6 pm.' : URGENT ? 'Your order goes out within 3 to 4 hours of payment.' : 'Arrives the next day from 9 am to 10 pm, with no set time.';
+  $('#urgHint').textContent = !open ? 'Urgent delivery is for orders from 9 am to 7 pm; after that your order arrives tomorrow.' : URGENT ? 'Your order goes out within 3 to 4 hours of payment.' : 'Arrives the next day from 9 am to 10 pm, with no set time.';
   $('#dateF').hidden = urgOn();
   const dh = $('#dateHint'); if(dh) dh.textContent = 'From 9 am to 10 pm, every day of the week';
 }
