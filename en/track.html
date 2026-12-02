@@ -287,7 +287,7 @@ function dailyHtml(j, slotTx){
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${x.pic ? `<img src="${API}${esc(x.pic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px;border:1px solid #eee;background:#fff">` : ''}
           <label class="btn" style="padding:8px 14px;cursor:pointer;margin:0">${x.pic ? '🖼 Change the card picture' : '🖼 Add a picture to the card'}<input type="file" accept="image/*" data-dlp="${x.k}" hidden></label>
           ${x.pic ? `<button class="btn" type="button" data-dlx="${x.k}" style="padding:8px 14px">Remove the photo</button>` : ''}</div>
-        <span class="sub" style="margin:0">Like a Spotify song code or a photo. It is printed on the card with your message. <span id="dlq${x.k}"></span></span></div>`
+        <span class="sub" style="margin:0">Like a Spotify song code or a photo. It is printed on the card with your message. If you paste a Spotify song link in the message, we print its Spotify Code on the card automatically. <span id="dlq${x.k}"></span></span></div>`
       : (x.fl || x.pic) ? `<div style="display:flex;align-items:center;gap:10px;margin-top:8px">${x.pic ? `<img src="${API}${esc(x.pic)}" alt="" style="width:56px;height:56px;object-fit:contain;border-radius:10px;border:1px solid #eee;background:#fff">` : ''}${x.fl ? `<span class="sub" style="margin:0">🌻 ${esc(x.fl)}</span>` : ''}</div>` : ''}
       ${ph}</div>`;
   }
