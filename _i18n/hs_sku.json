@@ -1,0 +1,1211 @@
+{
+ "note": "HungerStation catalog SKUs (assigned by HungerStation, Dec 2026). Fixed: never change. Images: img/hs/<sku>-1.jpg (front), -2.jpg (second).",
+ "items": [
+  {
+   "sku": "OVB8WX",
+   "hs_id": "113569201",
+   "en": "Lavender Pink Bouquet 1 bouquet",
+   "ar": "باقة لافندر الوردية 1 بوكيه"
+  },
+  {
+   "sku": "2XQZTI",
+   "hs_id": "113568653",
+   "en": "Yellow & White Bouquet 1 bouquet",
+   "ar": "باقة الأصفر والأبيض 1 بوكيه"
+  },
+  {
+   "sku": "PS8R7R",
+   "hs_id": "113569412",
+   "en": "White Lily Bouquet 1 bouquet",
+   "ar": "باقة الليليوم الأبيض 1 بوكيه"
+  },
+  {
+   "sku": "JCOP8I",
+   "hs_id": "113569626",
+   "en": "Soft Pink Bouquet 1 bouquet",
+   "ar": "باقة الوردي الناعمة 1 بوكيه"
+  },
+  {
+   "sku": "7Y858Q",
+   "hs_id": "115092079",
+   "en": "Rosa Lily Bouquet 1 bouquet",
+   "ar": "باقة الليليوم الوردية 1 بوكيه"
+  },
+  {
+   "sku": "ET4Z1G",
+   "hs_id": "137814215",
+   "en": "Pink Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل وردي 1 بوكيه"
+  },
+  {
+   "sku": "2ETDFN",
+   "hs_id": "113569714",
+   "en": "Pink & Red Bouquet 1 bouquet",
+   "ar": "باقة الوردي والأحمر 1 بوكيه"
+  },
+  {
+   "sku": "PTS8J1",
+   "hs_id": "113564923",
+   "en": "Pink Bouquet 1 bouquet",
+   "ar": "باقة وردي 1 بوكيه"
+  },
+  {
+   "sku": "EDCUZ4",
+   "hs_id": "113565513",
+   "en": "Yellow Bouquet 1 bouquet",
+   "ar": "باقة أصفر 1 بوكيه"
+  },
+  {
+   "sku": "R1UC2B",
+   "hs_id": "113565141",
+   "en": "Elegant White Bouquet 1 bouquet",
+   "ar": "باقة الأبيض الأنيقة 1 بوكيه"
+  },
+  {
+   "sku": "7TMHZC",
+   "hs_id": "113565944",
+   "en": "Red Bouquet 1 bouquet",
+   "ar": "باقة أحمر 1 بوكيه"
+  },
+  {
+   "sku": "9FAHC7",
+   "hs_id": "116373538",
+   "en": "Blush Bouquet 1 bouquet",
+   "ar": "باقة بلش 1 بوكيه"
+  },
+  {
+   "sku": "2TK3QN",
+   "hs_id": "114042141",
+   "en": "Sunflower & Pink Rose Bouquet 1 bouquet",
+   "ar": "باقة دوار الشمس والورد الوردي 1 بوكيه"
+  },
+  {
+   "sku": "JC543R",
+   "hs_id": "114042181",
+   "en": "Lavender Sunshine Bouquet 1 bouquet",
+   "ar": "باقة شمس اللافندر 1 بوكيه"
+  },
+  {
+   "sku": "1GAE3U",
+   "hs_id": "144244506",
+   "en": "Red & Pink Rose Bouquet 1 bouquet",
+   "ar": "باقة جوري أحمر ووردي 1 بوكيه"
+  },
+  {
+   "sku": "IN0I77",
+   "hs_id": "147499416",
+   "en": "Lilac Dream Bouquet 1 bouquet",
+   "ar": "باقة ليلك دريم 1 بوكيه"
+  },
+  {
+   "sku": "K7I11C",
+   "hs_id": "147499417",
+   "en": "Vintage White & Nude Bouquet 1 bouquet",
+   "ar": "باقة فينتج الأبيض والنود 1 بوكيه"
+  },
+  {
+   "sku": "C2PL4F",
+   "hs_id": "147499418",
+   "en": "Sunlit Navy Bouquet 1 bouquet",
+   "ar": "باقة صنلت نيفي 1 بوكيه"
+  },
+  {
+   "sku": "XZGLHH",
+   "hs_id": "147499419",
+   "en": "Meadow Yellow Bouquet 1 bouquet",
+   "ar": "باقة ميدو الصفراء 1 بوكيه"
+  },
+  {
+   "sku": "7D3634",
+   "hs_id": "132364760",
+   "en": "Rosalia Pink Bouquet 1 bouquet",
+   "ar": "باقة روزاليا الوردية 1 بوكيه"
+  },
+  {
+   "sku": "VWEQMG",
+   "hs_id": "135278225",
+   "en": "Rubra Luxe Bouquet 1 bouquet",
+   "ar": "باقة روبرا الفاخرة 1 بوكيه"
+  },
+  {
+   "sku": "WCTOYE",
+   "hs_id": "132365077",
+   "en": "Solara Yellow Bouquet 1 bouquet",
+   "ar": "باقة سولارا الصفراء 1 بوكيه"
+  },
+  {
+   "sku": "5M1GV6",
+   "hs_id": "132394140",
+   "en": "Florina Colorful Bouquet 1 bouquet",
+   "ar": "باقة فلورينا الملونة 1 بوكيه"
+  },
+  {
+   "sku": "363RIR",
+   "hs_id": "132365927",
+   "en": "Viola Mauve Bouquet 1 bouquet",
+   "ar": "باقة فيولا الموف 1 بوكيه"
+  },
+  {
+   "sku": "E23LKS",
+   "hs_id": "132365037",
+   "en": "Rubra Red Bouquet 1 bouquet",
+   "ar": "باقة روبرا الحمراء 1 بوكيه"
+  },
+  {
+   "sku": "61Z2CU",
+   "hs_id": "132365932",
+   "en": "Citra Orange And Green Bouquet 1 bouquet",
+   "ar": "باقة سيترا البرتقالية والخضراء 1 بوكيه"
+  },
+  {
+   "sku": "SORAZS",
+   "hs_id": "141710068",
+   "en": "Aurelia Bouquet 1 bouquet",
+   "ar": "باقة أوريليا 1 بوكيه"
+  },
+  {
+   "sku": "JPPUSV",
+   "hs_id": "151885238",
+   "en": "Delia Pink Bouquet 1 bouquet",
+   "ar": "باقة ديليا الوردية 1 بوكيه"
+  },
+  {
+   "sku": "0SEK9N",
+   "hs_id": "151885245",
+   "en": "Carmina Red Bouquet 1 bouquet",
+   "ar": "باقة كارمينا الحمراء 1 بوكيه"
+  },
+  {
+   "sku": "E0U203",
+   "hs_id": "151885250",
+   "en": "Amara Peach Bouquet 1 bouquet",
+   "ar": "باقة أمارا الخوخية 1 بوكيه"
+  },
+  {
+   "sku": "094H10",
+   "hs_id": "AWF-1888754A",
+   "en": "Delia Pink Bouquet 1 bouquet",
+   "ar": "باقة ديليا الوردية 1 بوكيه"
+  },
+  {
+   "sku": "U85RWJ",
+   "hs_id": "AWF-26692176",
+   "en": "Amara Peach Bouquet 1 bouquet",
+   "ar": "باقة أمارا الخوخية 1 بوكيه"
+  },
+  {
+   "sku": "MF0RCP",
+   "hs_id": "AWF-87AFA31F",
+   "en": "Carmina Red Bouquet 1 bouquet",
+   "ar": "باقة كارمينا الحمراء 1 بوكيه"
+  },
+  {
+   "sku": "IL1SVP",
+   "hs_id": "118872068",
+   "en": "Flower Food 1 piece",
+   "ar": "مغذي زهور 1 قطعة"
+  },
+  {
+   "sku": "IO8576",
+   "hs_id": "113449294",
+   "en": "10 Copper Pompon Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان بومبون نحاسي"
+  },
+  {
+   "sku": "YD79TW",
+   "hs_id": "113449287",
+   "en": "10 Mauve Spray Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان سبراي موف"
+  },
+  {
+   "sku": "RI1M0O",
+   "hs_id": "113449292",
+   "en": "10 Light Pink Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان وردي فاتح"
+  },
+  {
+   "sku": "28QCS2",
+   "hs_id": "113449293",
+   "en": "10 Pink & Yellow Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان وردي وأصفر"
+  },
+  {
+   "sku": "ZYRP1L",
+   "hs_id": "113449288",
+   "en": "10 White Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان أبيض"
+  },
+  {
+   "sku": "GNSERS",
+   "hs_id": "113449290",
+   "en": "10 Yellow Spray Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان سبراي أصفر"
+  },
+  {
+   "sku": "RQXDZ0",
+   "hs_id": "113449289",
+   "en": "10 Cream Spray Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان سبراي كريمي"
+  },
+  {
+   "sku": "LSKOGK",
+   "hs_id": "141707652",
+   "en": "Wahaj Flower Vase 1 bouquet",
+   "ar": "فازة وهج 1 بوكيه"
+  },
+  {
+   "sku": "3VXFRU",
+   "hs_id": "141707813",
+   "en": "Ishraqa Sunflower Vase 1 bouquet",
+   "ar": "فازة إشراقة 1 بوكيه"
+  },
+  {
+   "sku": "CPVLP5",
+   "hs_id": "135858532",
+   "en": "Pink Dream Vase 1 bouquet",
+   "ar": "فازة حلم وردي 1 بوكيه"
+  },
+  {
+   "sku": "HBXMJ9",
+   "hs_id": "137813925",
+   "en": "Pink Carnation Vase 1 bouquet",
+   "ar": "فازة قرنفل وردي 1 بوكيه"
+  },
+  {
+   "sku": "T68A3F",
+   "hs_id": "115545899",
+   "en": "Golden Sunshine Vase 1 bouquet",
+   "ar": "فازة الشمس الذهبية 1 بوكيه"
+  },
+  {
+   "sku": "E9RM3P",
+   "hs_id": "124888863",
+   "en": "Romia Vase 1 bouquet",
+   "ar": "فازة روميا 1 بوكيه"
+  },
+  {
+   "sku": "NKPBEE",
+   "hs_id": "116812697",
+   "en": "Luxury White Rose Vase 1 bouquet",
+   "ar": "فازة ورد أبيض فاخر 1 بوكيه"
+  },
+  {
+   "sku": "RR7UMD",
+   "hs_id": "116814706",
+   "en": "Elegant Red Rose Vase 1 bouquet",
+   "ar": "فازة ورد أحمر فاخر 1 بوكيه"
+  },
+  {
+   "sku": "WNKU3K",
+   "hs_id": "124889651",
+   "en": "Lumi Vase 1 bouquet",
+   "ar": "فازة لومي 1 بوكيه"
+  },
+  {
+   "sku": "86EC41",
+   "hs_id": "116816697",
+   "en": "Soft Cream Rose Vase 1 bouquet",
+   "ar": "فازة ورد كريمي ناعم 1 بوكيه"
+  },
+  {
+   "sku": "IF4S86",
+   "hs_id": "113577668",
+   "en": "Yellow Roses & White Flowers Vase 1 bouquet",
+   "ar": "فازة ورود صفراء وزهور بيضاء 1 بوكيه"
+  },
+  {
+   "sku": "ROJ4MQ",
+   "hs_id": "116814973",
+   "en": "Pink Rose Vase 1 bouquet",
+   "ar": "فازة ورد وردي 1 بوكيه"
+  },
+  {
+   "sku": "TS42WI",
+   "hs_id": "113577046",
+   "en": "Red Roses & White Lily Vase 1 bouquet",
+   "ar": "فازة ورد أحمر وليليوم أبيض 1 بوكيه"
+  },
+  {
+   "sku": "0YJZS2",
+   "hs_id": "113578261",
+   "en": "Yellow Roses Vase 1 bouquet",
+   "ar": "فازة ورود صفراء 1 بوكيه"
+  },
+  {
+   "sku": "3VFNBY",
+   "hs_id": "113576374",
+   "en": "Luxury Red & White Rose Vase 1 bouquet",
+   "ar": "فازة ورد أحمر وأبيض فاخر 1 بوكيه"
+  },
+  {
+   "sku": "INX7P9",
+   "hs_id": "115545893",
+   "en": "Blush Rose Vase 1 bouquet",
+   "ar": "فازة بلش روز 1 بوكيه"
+  },
+  {
+   "sku": "2MVAL8",
+   "hs_id": "113577774",
+   "en": "Soft Pink Roses Vase 1 bouquet",
+   "ar": "فازة ورد وردي ناعم 1 بوكيه"
+  },
+  {
+   "sku": "P1M39R",
+   "hs_id": "124888955",
+   "en": "Rosa Vase 1 bouquet",
+   "ar": "فازة روزا 1 بوكيه"
+  },
+  {
+   "sku": "EVF0YG",
+   "hs_id": "115480231",
+   "en": "White Vase 1 bouquet",
+   "ar": "فازة بيضاء 1 بوكيه"
+  },
+  {
+   "sku": "8VGZ4Y",
+   "hs_id": "151706857",
+   "en": "Amara Peach Vase 1 bouquet",
+   "ar": "فازة أمارا الخوخية 1 بوكيه"
+  },
+  {
+   "sku": "KV1D6V",
+   "hs_id": "151706858",
+   "en": "Carmina Red Vase 1 bouquet",
+   "ar": "فازة كارمينا الحمراء 1 بوكيه"
+  },
+  {
+   "sku": "Z2ANGA",
+   "hs_id": "151706859",
+   "en": "Delia Pink Vase 1 bouquet",
+   "ar": "فازة ديليا الوردية 1 بوكيه"
+  },
+  {
+   "sku": "6W2T6Y",
+   "hs_id": "143615131",
+   "en": "Gift Card - Choose from 14 Designs 1 piece",
+   "ar": "بطاقة إهداء - اختر من ١٤ تصميم 1 قطعة"
+  },
+  {
+   "sku": "RKSW8F",
+   "hs_id": "137813928",
+   "en": "Pink and White Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل وردي وأبيض 1 بوكيه"
+  },
+  {
+   "sku": "SHYXUZ",
+   "hs_id": "116835980",
+   "en": "Luxury Red Rose Bouquet 1 bouquet",
+   "ar": "باقة ورد أحمر فاخرة 1 بوكيه"
+  },
+  {
+   "sku": "C97EX8",
+   "hs_id": "137814123",
+   "en": "Peach Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل خوخي 1 بوكيه"
+  },
+  {
+   "sku": "53DAOG",
+   "hs_id": "137814193",
+   "en": "Burgundy Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل عنابي 1 بوكيه"
+  },
+  {
+   "sku": "CMUK88",
+   "hs_id": "115481449",
+   "en": "Red & Cream Bouquet 1 bouquet",
+   "ar": "باقة أحمر كريمي 1 بوكيه"
+  },
+  {
+   "sku": "0JE3VP",
+   "hs_id": "137814188",
+   "en": "White Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل أبيض 1 بوكيه"
+  },
+  {
+   "sku": "UEOTCR",
+   "hs_id": "115478068",
+   "en": "Laura Bouquet 1 bouquet",
+   "ar": "باقة لورا 1 بوكيه"
+  },
+  {
+   "sku": "YVQ65N",
+   "hs_id": "122150369",
+   "en": "Fiora Bouquet 1 bouquet",
+   "ar": "باقة فيورا 1 بوكيه"
+  },
+  {
+   "sku": "FPGJOE",
+   "hs_id": "122151269",
+   "en": "Rosa Bouquet 1 bouquet",
+   "ar": "باقة روزا 1 بوكيه"
+  },
+  {
+   "sku": "DMWGWB",
+   "hs_id": "122153653",
+   "en": "Lumi Bouquet 1 bouquet",
+   "ar": "باقة لومي 1 بوكيه"
+  },
+  {
+   "sku": "3MYD3D",
+   "hs_id": "141873852",
+   "en": "Luxury Yellow Rose Bouquet 1 bouquet",
+   "ar": "باقة ورد أصفر فاخرة 1 بوكيه"
+  },
+  {
+   "sku": "LX82AI",
+   "hs_id": "141873897",
+   "en": "Luxury White Rose Bouquet 1 bouquet",
+   "ar": "باقة ورد أبيض فاخرة 1 بوكيه"
+  },
+  {
+   "sku": "YHCCDJ",
+   "hs_id": "141873898",
+   "en": "Luxury Mauve Rose Bouquet 1 bouquet",
+   "ar": "باقة ورد موف فاخرة 1 بوكيه"
+  },
+  {
+   "sku": "YUMSVO",
+   "hs_id": "141874135",
+   "en": "Luxury Pink Rose Bouquet 1 bouquet",
+   "ar": "باقة ورد وردي فاخرة 1 بوكيه"
+  },
+  {
+   "sku": "HEMNW9",
+   "hs_id": "143620233",
+   "en": "Green Carnation Bouquet 1 bouquet",
+   "ar": "باقة قرنفل أخضر 1 بوكيه"
+  },
+  {
+   "sku": "S5KZYV",
+   "hs_id": "135860565",
+   "en": "Lavender Elegance Bouquet 1 bouquet",
+   "ar": "باقة أناقة اللافندر 1 بوكيه"
+  },
+  {
+   "sku": "001R7J",
+   "hs_id": "130266133",
+   "en": "Alba Green Bouquet 1 bouquet",
+   "ar": "باقة ألبا الخضراء 1 بوكيه"
+  },
+  {
+   "sku": "PABSWY",
+   "hs_id": "135858909",
+   "en": "Lovely Peach Bouquet 1 bouquet",
+   "ar": "باقة لوفلي بيتش 1 بوكيه"
+  },
+  {
+   "sku": "OFVK92",
+   "hs_id": "113449267",
+   "en": "Vase White Casablanca Lily 1 bouquet",
+   "ar": "فازة ليليوم كازابلانكا أبيض 1 بوكيه"
+  },
+  {
+   "sku": "463BS6",
+   "hs_id": "113449268",
+   "en": "Vase Oriental with Soft Pink Blush 1 bouquet",
+   "ar": "فازة أورينتال أبيض بلمسة وردية 1 بوكيه"
+  },
+  {
+   "sku": "A9JF3P",
+   "hs_id": "113562390",
+   "en": "White Lily Vase 1 bouquet",
+   "ar": "فازة الليليوم الأبيض 1 بوكيه"
+  },
+  {
+   "sku": "J7XYAW",
+   "hs_id": "126071112",
+   "en": "Pink Lily Vase 1 bouquet",
+   "ar": "فازة زهور الليليوم الوردي 1 بوكيه"
+  },
+  {
+   "sku": "A2HIT6",
+   "hs_id": "135965401",
+   "en": "Orange Lily Vase 1 bouquet",
+   "ar": "فازة ليليوم برتقالي 1 بوكيه"
+  },
+  {
+   "sku": "04WE7B",
+   "hs_id": "142700694",
+   "en": "Red Lily Vase 1 bouquet",
+   "ar": "فازة ليليوم أحمر 1 بوكيه"
+  },
+  {
+   "sku": "JMQ7AB",
+   "hs_id": "128862578",
+   "en": "Luna White Glass Vase 1 bouquet",
+   "ar": "فازة لونا البيضاء 1 بوكيه"
+  },
+  {
+   "sku": "XVS6ZG",
+   "hs_id": "128864541",
+   "en": "Alba White Centerpiece 1 bouquet",
+   "ar": "سنتر بيس ألبا الأبيض 1 بوكيه"
+  },
+  {
+   "sku": "AJ125S",
+   "hs_id": "113449270",
+   "en": "Charming Touch Table Arrangement 1 bouquet",
+   "ar": "لمسة ساحرة 1 بوكيه"
+  },
+  {
+   "sku": "IOHHZO",
+   "hs_id": "113449269",
+   "en": "Perfect Harmony Table Arrangement 1 bouquet",
+   "ar": "تناغم مثالي 1 بوكيه"
+  },
+  {
+   "sku": "M9SNBE",
+   "hs_id": "113449273",
+   "en": "10 Cream Roses with Pink Edges",
+   "ar": "10 ورود جوري كريمي بأطراف وردية"
+  },
+  {
+   "sku": "1ED2KC",
+   "hs_id": "113449272",
+   "en": "10 Red Roses",
+   "ar": "10 ورود جوري أحمر"
+  },
+  {
+   "sku": "P84PUI",
+   "hs_id": "116394654",
+   "en": "10 Mauve Pink Roses",
+   "ar": "10 ورود موف وردي"
+  },
+  {
+   "sku": "X38G1J",
+   "hs_id": "113449275",
+   "en": "10 Yellow Roses",
+   "ar": "10 ورود جوري أصفر"
+  },
+  {
+   "sku": "O1K27T",
+   "hs_id": "113449274",
+   "en": "10 Pink Roses",
+   "ar": "10 ورود جوري وردي"
+  },
+  {
+   "sku": "VZE3AQ",
+   "hs_id": "113449271",
+   "en": "10 Fuchsia Roses",
+   "ar": "10 ورود جوري فوشي"
+  },
+  {
+   "sku": "5FFOZZ",
+   "hs_id": "130284298",
+   "en": "Candy Expression Grand Rose Bouquet 1 bouquet",
+   "ar": "باقة كاندي إكس-بريشن قراند روز 1 بوكيه"
+  },
+  {
+   "sku": "O0WMPV",
+   "hs_id": "130285019",
+   "en": "Country Blues Grand Rose Bouquet 1 bouquet",
+   "ar": "باقة كانتري بلوز قراند روز 1 بوكيه"
+  },
+  {
+   "sku": "9J027D",
+   "hs_id": "113449276",
+   "en": "10 White Roses",
+   "ar": "10 ورود جوري أبيض"
+  },
+  {
+   "sku": "CQZQ9N",
+   "hs_id": "116394664",
+   "en": "10 Light Pink Spray Rose Stems (Prana)",
+   "ar": "10 أغصان سبراي روز وردي فاتح"
+  },
+  {
+   "sku": "JED7KZ",
+   "hs_id": "113449278",
+   "en": "10 Red Spray Rose Stems (Mirabel)",
+   "ar": "10 أغصان سبراي روز أحمر"
+  },
+  {
+   "sku": "KDL0EC",
+   "hs_id": "132477815",
+   "en": "Orange Spray Roses 1 bouquet",
+   "ar": "بيبي روز برتقالي 1 بوكيه"
+  },
+  {
+   "sku": "ET9ED5",
+   "hs_id": "113449280",
+   "en": "10 White Spray Rose Stems (Snowflake)",
+   "ar": "10 أغصان سبراي روز أبيض"
+  },
+  {
+   "sku": "I8YOH6",
+   "hs_id": "113449279",
+   "en": "10 Orange & Cream Spray Rose Stems (Summer Dance)",
+   "ar": "10 أغصان سبراي روز برتقالي وكريمي"
+  },
+  {
+   "sku": "712TF4",
+   "hs_id": "113449277",
+   "en": "10 Cream Spray Rose Stems (Prana)",
+   "ar": "10 أغصان سبراي روز كريمي"
+  },
+  {
+   "sku": "8J3A3Z",
+   "hs_id": "113449282",
+   "en": "10 Yellow Spray Rose Stems (Yellow Babe)",
+   "ar": "10 أغصان سبراي روز أصفر"
+  },
+  {
+   "sku": "484GBS",
+   "hs_id": "113449281",
+   "en": "10 Pink Spray Rose Stems (Eileen)",
+   "ar": "10 أغصان سبراي روز وردي"
+  },
+  {
+   "sku": "AG732M",
+   "hs_id": "116371078",
+   "en": "10 Fuchsia Spray Rose Stems (Fiction)",
+   "ar": "10 أغصان سبراي روز فوشي"
+  },
+  {
+   "sku": "KEW85J",
+   "hs_id": "142700087",
+   "en": "Red Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز أحمر 1 بوكيه"
+  },
+  {
+   "sku": "QDRJTY",
+   "hs_id": "142700316",
+   "en": "Yellow Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز أصفر 1 بوكيه"
+  },
+  {
+   "sku": "8KPK6G",
+   "hs_id": "142700317",
+   "en": "Pink Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز وردي 1 بوكيه"
+  },
+  {
+   "sku": "670PW9",
+   "hs_id": "142700318",
+   "en": "Light Pink Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز وردي فاتح 1 بوكيه"
+  },
+  {
+   "sku": "GCCOPR",
+   "hs_id": "142700319",
+   "en": "Fuchsia Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز فوشي 1 بوكيه"
+  },
+  {
+   "sku": "Q7FR9Z",
+   "hs_id": "142700320",
+   "en": "Orange Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز برتقالي 1 بوكيه"
+  },
+  {
+   "sku": "O0MCB8",
+   "hs_id": "142700321",
+   "en": "Bicolor Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز ثنائي اللون 1 بوكيه"
+  },
+  {
+   "sku": "P32XMA",
+   "hs_id": "142700323",
+   "en": "Cream Spray Rose Bouquet 1 bouquet",
+   "ar": "باقة بيبي روز كريمي 1 بوكيه"
+  },
+  {
+   "sku": "FY4RQ8",
+   "hs_id": "119339831",
+   "en": "10 Pink & Green Spray Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان سبراي وردي وأخضر"
+  },
+  {
+   "sku": "ZME6ZU",
+   "hs_id": "121775216",
+   "en": "Purple Chrysanthemum Bouquet 1 bouquet",
+   "ar": "باقة أقحوان بنفسجي 1 بوكيه"
+  },
+  {
+   "sku": "AHHZEW",
+   "hs_id": "113449291",
+   "en": "10 Orange Spray Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان سبراي برتقالي"
+  },
+  {
+   "sku": "RSY458",
+   "hs_id": "113449296",
+   "en": "10 Green-Center White Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان أبيض بقلب أخضر"
+  },
+  {
+   "sku": "09ENT7",
+   "hs_id": "113449297",
+   "en": "10 Large Yellow Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان أصفر بزهرة كبيرة"
+  },
+  {
+   "sku": "EUTWYK",
+   "hs_id": "113449298",
+   "en": "10 Large Burgundy Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان برغندي بزهرة كبيرة"
+  },
+  {
+   "sku": "NT45KQ",
+   "hs_id": "119339829",
+   "en": "10 Pink Pompon Chrysanthemum Stems",
+   "ar": "10 أغصان أقحوان بومبون وردي"
+  },
+  {
+   "sku": "30JYAK",
+   "hs_id": "121775243",
+   "en": "Burgundy Red Chrysanthemum Bouquet 1 bouquet",
+   "ar": "باقة أقحوان أحمر عنابي 1 بوكيه"
+  },
+  {
+   "sku": "HTOE5V",
+   "hs_id": "137813616",
+   "en": "Pink and White Carnation Vase 1 bouquet",
+   "ar": "فازة قرنفل وردي وأبيض 1 بوكيه"
+  },
+  {
+   "sku": "BF2N0M",
+   "hs_id": "137813680",
+   "en": "Red Carnation Vase 1 bouquet",
+   "ar": "فازة قرنفل أحمر 1 بوكيه"
+  },
+  {
+   "sku": "KMITP6",
+   "hs_id": "113577042",
+   "en": "Elegant White Flower Vase 1 bouquet",
+   "ar": "فازة زهور بيضاء أنيقة 1 بوكيه"
+  },
+  {
+   "sku": "V2R8E9",
+   "hs_id": "137813920",
+   "en": "White Carnation Arrangement 1 bouquet",
+   "ar": "تنسيق قرنفل أبيض 1 بوكيه"
+  },
+  {
+   "sku": "GRTRF3",
+   "hs_id": "135857580",
+   "en": "Peach Harmony Vase 1 bouquet",
+   "ar": "فازة بيتش هارموني 1 بوكيه"
+  },
+  {
+   "sku": "8KAII9",
+   "hs_id": "124888868",
+   "en": "Fiora Vase 1 bouquet",
+   "ar": "فازة فيورا 1 بوكيه"
+  },
+  {
+   "sku": "346GVS",
+   "hs_id": "115546355",
+   "en": "Pink Rose & Chrysanthemum Vase 1 bouquet",
+   "ar": "فازة روز وأقحوان وردية 1 بوكيه"
+  },
+  {
+   "sku": "IHY12J",
+   "hs_id": "113577173",
+   "en": "Red Roses & White Flowers Vase 1 bouquet",
+   "ar": "فازة ورود حمراء وزهور بيضاء 1 بوكيه"
+  },
+  {
+   "sku": "N4RGD0",
+   "hs_id": "115478917",
+   "en": "Spring Vase 1 bouquet",
+   "ar": "فازة الربيع 1 بوكيه"
+  },
+  {
+   "sku": "1PVCQW",
+   "hs_id": "115545902",
+   "en": "Rose & Yellow Gerbera Vase 1 bouquet",
+   "ar": "فازة روز وجربيرا صفراء 1 بوكيه"
+  },
+  {
+   "sku": "SGJMK7",
+   "hs_id": "137839217",
+   "en": "Peach Carnation Vase 1 bouquet",
+   "ar": "فازة قرنفل خوخي 1 بوكيه"
+  },
+  {
+   "sku": "OW5OX9",
+   "hs_id": "143621445",
+   "en": "Green Carnation Vase 1 bouquet",
+   "ar": "فازة قرنفل أخضر 1 بوكيه"
+  },
+  {
+   "sku": "2XVJY5",
+   "hs_id": "113558551",
+   "en": "White Flowers Graduation Arrangement 1 bouquet",
+   "ar": "تنسيق تخرج بالزهور البيضاء 1 بوكيه"
+  },
+  {
+   "sku": "BOE5T2",
+   "hs_id": "113560073",
+   "en": "White Roses Graduation Arrangement 1 bouquet",
+   "ar": "تنسيق تخرج ورد أبيض 1 بوكيه"
+  },
+  {
+   "sku": "BDCF9X",
+   "hs_id": "113558102",
+   "en": "White Wooden Frame Arrangement 1 bouquet",
+   "ar": "إطار خشبي أبيض 1 بوكيه"
+  },
+  {
+   "sku": "AY9JZW",
+   "hs_id": "113556781",
+   "en": "Wooden Graduation Frame Arrangement 1 bouquet",
+   "ar": "إطار خشبي للتخرج 1 بوكيه"
+  },
+  {
+   "sku": "8UAXV5",
+   "hs_id": "113573496",
+   "en": "Lavender Hyacinth Vase 1 bouquet",
+   "ar": "فازة هايسنث لافندر 1 بوكيه"
+  },
+  {
+   "sku": "GM4UP2",
+   "hs_id": "113573778",
+   "en": "Pink Hyacinth Vase 1 bouquet",
+   "ar": "فازة هايسنث وردي 1 بوكيه"
+  },
+  {
+   "sku": "RURA92",
+   "hs_id": "113573779",
+   "en": "Purple Tulip Vase 1 bouquet",
+   "ar": "فازة توليب بنفسجي 1 بوكيه"
+  },
+  {
+   "sku": "FPPDIE",
+   "hs_id": "113573782",
+   "en": "Dark Purple Tulip Vase 1 bouquet",
+   "ar": "فازة توليب بنفسجي داكن 1 بوكيه"
+  },
+  {
+   "sku": "C6H0LK",
+   "hs_id": "113867808",
+   "en": "Sunflower Vase 1 bouquet",
+   "ar": "فازة دوار الشمس 1 بوكيه"
+  },
+  {
+   "sku": "PGYPJJ",
+   "hs_id": "140986738",
+   "en": "Natural White Lilies 1 bouquet",
+   "ar": "زنابق بيضاء طبيعية 1 بوكيه"
+  },
+  {
+   "sku": "CVREVK",
+   "hs_id": "115157411",
+   "en": "Red Anthurium 1 piece",
+   "ar": "أنتوريوم أحمر 1 قطعة"
+  },
+  {
+   "sku": "1TOKK7",
+   "hs_id": "128703167",
+   "en": "Pink Anthurium Plant 1 piece",
+   "ar": "نبات أنثوريوم وردي 1 قطعة"
+  },
+  {
+   "sku": "V56CKG",
+   "hs_id": "128711727",
+   "en": "Philodendron Gloriosum 1 piece",
+   "ar": "جلوريوسوم فيلودندرون 1 قطعة"
+  },
+  {
+   "sku": "I028OY",
+   "hs_id": "115302124",
+   "en": "Ficus Ginseng Bonsai 1 piece",
+   "ar": "بونساي فيكس جينسنغ 1 قطعة"
+  },
+  {
+   "sku": "NOBMWU",
+   "hs_id": "121754663",
+   "en": "Monstera Deliciosa 1 piece",
+   "ar": "مونستيرا ديليسيوسا 1 قطعة"
+  },
+  {
+   "sku": "41KMH5",
+   "hs_id": "132445851",
+   "en": "Red Aglaonema Plant 1 piece",
+   "ar": "نبات أجلونيما أحمر 1 قطعة"
+  },
+  {
+   "sku": "LNX569",
+   "hs_id": "128703320",
+   "en": "Pink Syngonium 1 piece",
+   "ar": "سنجونيوم وردي 1 قطعة"
+  },
+  {
+   "sku": "FQUW4Q",
+   "hs_id": "115156476",
+   "en": "Snake Plant (Sansevieria) 1 piece",
+   "ar": "سانسيفيريا جلد النمر 1 قطعة"
+  },
+  {
+   "sku": "1IK8U7",
+   "hs_id": "115900539",
+   "en": "White Cactus Arrangement 1 piece",
+   "ar": "تنسيق صبار أبيض 1 قطعة"
+  },
+  {
+   "sku": "4RO84L",
+   "hs_id": "115899006",
+   "en": "Cactus & Haworthia in Grey Pot 1 piece",
+   "ar": "صبار وهاورثيا بمركن رمادي 1 قطعة"
+  },
+  {
+   "sku": "2GCO7Q",
+   "hs_id": "128701103",
+   "en": "Green Anthurium Plant 1 piece",
+   "ar": "نبات أنثوريوم أخضر 1 قطعة"
+  },
+  {
+   "sku": "U4D73Q",
+   "hs_id": "115094514",
+   "en": "Philodendron Prince of Orange 1 piece",
+   "ar": "فيلوديندرون برنس أوف أورنج 1 قطعة"
+  },
+  {
+   "sku": "JYQ1KX",
+   "hs_id": "115299343",
+   "en": "ZZ Plant (Zamia) 1 piece",
+   "ar": "زاميا 1 قطعة"
+  },
+  {
+   "sku": "1ZA08K",
+   "hs_id": "115301789",
+   "en": "Peace Lily 1 piece",
+   "ar": "زنبق السلام 1 قطعة"
+  },
+  {
+   "sku": "VJ17J8",
+   "hs_id": "121750882",
+   "en": "Philodendron Rojo Congo 1 piece",
+   "ar": "فيلوديندرون روجو كونغو 1 قطعة"
+  },
+  {
+   "sku": "FB7N23",
+   "hs_id": "121753939",
+   "en": "Schefflera Melanie Lime 1 piece",
+   "ar": "شيفليرا ميلاني لايم 1 قطعة"
+  },
+  {
+   "sku": "9USOSI",
+   "hs_id": "121754728",
+   "en": "Calathea 1 piece",
+   "ar": "كالاثيا 1 قطعة"
+  },
+  {
+   "sku": "Y465Z8",
+   "hs_id": "128704483",
+   "en": "Green Syngonium 1 piece",
+   "ar": "سنجونيوم أخضر 1 قطعة"
+  },
+  {
+   "sku": "D62F22",
+   "hs_id": "128704766",
+   "en": "Syngonium Confetti 1 piece",
+   "ar": "سنجونيوم كونفيتي 1 قطعة"
+  },
+  {
+   "sku": "KCPCJG",
+   "hs_id": "128705808",
+   "en": "Lemon Cypress 1 piece",
+   "ar": "السرو الليموني 1 قطعة"
+  },
+  {
+   "sku": "GGIS3Z",
+   "hs_id": "128705811",
+   "en": "Dracaena Marginata 1 piece",
+   "ar": "دراسينا مارجيناتا 1 قطعة"
+  },
+  {
+   "sku": "GH5T6T",
+   "hs_id": "128705359",
+   "en": "Dracaena Compacta 1 piece",
+   "ar": "دراسينا كومباكتا 1 قطعة"
+  },
+  {
+   "sku": "U8JMNE",
+   "hs_id": "128701871",
+   "en": "Trailing Philodendron Plant 1 piece",
+   "ar": "نبات فيلودندرون متدلي 1 قطعة"
+  },
+  {
+   "sku": "I0A2WI",
+   "hs_id": "115865891",
+   "en": "Glass Cactus Terrarium 1 piece",
+   "ar": "تراريوم صباريات زجاجي 1 قطعة"
+  },
+  {
+   "sku": "3TXDPN",
+   "hs_id": "115548153",
+   "en": "Tall Lotus Bamboo in Glass Bottle 1 piece",
+   "ar": "لوتس الطويلة في زجاجة 1 قطعة"
+  },
+  {
+   "sku": "3PBY0S",
+   "hs_id": "115548150",
+   "en": "Lucky Bamboo in Glass Bottle 1 piece",
+   "ar": "بامبو الحظ في زجاجة 1 قطعة"
+  },
+  {
+   "sku": "49QRNW",
+   "hs_id": "115548155",
+   "en": "Purple Orchid in White Pot 1 piece",
+   "ar": "أوركيد بنفسجي بمركن أبيض 1 قطعة"
+  },
+  {
+   "sku": "9KNDEM",
+   "hs_id": "115548156",
+   "en": "Luxury Pink Orchid in White Pot 1 piece",
+   "ar": "أوركيد وردي فاخر بمركن أبيض 1 قطعة"
+  },
+  {
+   "sku": "JL1MMM",
+   "hs_id": "115548159",
+   "en": "Yellow Orchid in White Pot 1 piece",
+   "ar": "أوركيد أصفر بمركن أبيض 1 قطعة"
+  },
+  {
+   "sku": "XOT9JC",
+   "hs_id": "115548162",
+   "en": "White Orchid 1 piece",
+   "ar": "أوركيد أبيض 1 قطعة"
+  },
+  {
+   "sku": "KI1FXB",
+   "hs_id": "115882386",
+   "en": "Purple Cactus 1 piece",
+   "ar": "صبار بنفسجي 1 قطعة"
+  },
+  {
+   "sku": "K6VUJB",
+   "hs_id": "115872857",
+   "en": "Luxury Pink Cactus 1 piece",
+   "ar": "صبار وردي فاخر 1 قطعة"
+  },
+  {
+   "sku": "XLYRD8",
+   "hs_id": "115901250",
+   "en": "Columnar Cactus 1 piece",
+   "ar": "صبار عمودي 1 قطعة"
+  },
+  {
+   "sku": "S1QF1D",
+   "hs_id": "115877407",
+   "en": "Dense Golden Cactus 1 piece",
+   "ar": "صبار ذهبي كثيف 1 قطعة"
+  },
+  {
+   "sku": "3Y4GFZ",
+   "hs_id": "115897512",
+   "en": "Soft Cactus Garden 1 piece",
+   "ar": "حديقة صباريات ناعمة 1 قطعة"
+  },
+  {
+   "sku": "VP0S1I",
+   "hs_id": "115868182",
+   "en": "Cactus Garden 1 piece",
+   "ar": "حديقة صباريات 1 قطعة"
+  },
+  {
+   "sku": "P7LEH3",
+   "hs_id": "115899483",
+   "en": "Round Glass Succulents 1 piece",
+   "ar": "صباريات زجاجية دائرية 1 قطعة"
+  },
+  {
+   "sku": "INTZNS",
+   "hs_id": "115898451",
+   "en": "White Succulent 1 piece",
+   "ar": "سكولنت أبيض 1 قطعة"
+  },
+  {
+   "sku": "IJFTXU",
+   "hs_id": "115889693",
+   "en": "Glass Succulent 1 piece",
+   "ar": "سكولنت زجاجي 1 قطعة"
+  },
+  {
+   "sku": "DNYHMG",
+   "hs_id": "136471891",
+   "en": "Peach Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا الخوخي الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "JPZ6YM",
+   "hs_id": "130266995",
+   "en": "Natural Pink Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا وردي 1 بوكيه"
+  },
+  {
+   "sku": "URRM4K",
+   "hs_id": "136482245",
+   "en": "Burgundy Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا بورغندي الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "PSR2V5",
+   "hs_id": "132378418",
+   "en": "Lavender Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا لافندر الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "5DERNJ",
+   "hs_id": "136283569",
+   "en": "White Hydrangea Vase 1 bouquet",
+   "ar": "فازة الهدرنجا البيضاء 1 بوكيه"
+  },
+  {
+   "sku": "SNJEM6",
+   "hs_id": "132374990",
+   "en": "Blush Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا بلش الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "VVSURJ",
+   "hs_id": "130268235",
+   "en": "White Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا أبيض 1 بوكيه"
+  },
+  {
+   "sku": "IEYM9S",
+   "hs_id": "136481997",
+   "en": "Purple Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا بنفسجي الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "0J1H0C",
+   "hs_id": "132473434",
+   "en": "Green & White Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا أخضر وأبيض الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "QHLHUF",
+   "hs_id": "132473432",
+   "en": "White & Burgundy Hydrangea Glass Arrangement 1 bouquet",
+   "ar": "تنسيق هدرنجا أبيض وبورغندي الزجاجي 1 بوكيه"
+  },
+  {
+   "sku": "X6YZO1",
+   "hs_id": "130267733",
+   "en": "Lavender Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا لافندر 1 بوكيه"
+  },
+  {
+   "sku": "SNUKUM",
+   "hs_id": "130269324",
+   "en": "Burgundy Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا بورغندي 1 بوكيه"
+  },
+  {
+   "sku": "O3JKW6",
+   "hs_id": "130269798",
+   "en": "Fuchsia Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا فيوشا 1 بوكيه"
+  },
+  {
+   "sku": "IDU24Q",
+   "hs_id": "130269365",
+   "en": "Red Hydrangea Bouquet 1 bouquet",
+   "ar": "باقة هدرنجا حمراء 1 بوكيه"
+  }
+ ]
+}
