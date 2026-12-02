@@ -272,7 +272,7 @@ function dailyHtml(j, slotTx){
       <select id="dlSlot" style="width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ddd"></select>
       <div class="acts" style="margin-top:12px"><button class="btn primary" type="button" id="dlStart">ابدأ الاشتراك</button></div><p class="sub" id="dlMsg" style="margin:8px 0 0"></p></div>`;
   }
-  h += `<p class="sub" style="margin:0 0 10px">من ${esc(fmtDay(D.start))} · ${esc(slotTx(D.slot))}. اكتب رسالة كرت كل يوم قبل الساعة 8 الصبح من نفس اليوم.</p>`;
+  h += `<p class="sub" style="margin:0 0 10px">من ${esc(fmtDay(D.start))} · ${esc(slotTx(D.slot))}. اكتب رسالة كرت كل يوم قبل الساعة 8 الصبح من نفس اليوم، وتقدر تختار وردة اليوم وتضيف صورة على الكرت.</p>`;
   for(const x of D.days){
     const draft = DDR[x.k] != null ? DDR[x.k] : (x.text || '');
     const ph = x.photo && x.t ? `<img src="${API}/track/photo?t=${encodeURIComponent(x.t)}${x.photo === 'p' ? '&k=prep' : ''}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin:8px 0 0;display:block">` : '';
@@ -281,6 +281,14 @@ function dailyHtml(j, slotTx){
       ${x.edit ? `<textarea id="dlt${x.k}" data-dlt="${x.k}" maxlength="200" rows="2" dir="auto" placeholder="رسالة كرت هذا اليوم" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(draft)}</textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub"><span class="num" id="dlc${x.k}">${draft.length}</span>/200 <span id="dlm${x.k}"></span></span><button class="btn" type="button" data-dls="${x.k}" style="padding:8px 14px">احفظ</button></div>`
       : x.text ? `<p dir="auto" style="white-space:pre-wrap;margin:8px 0 0;padding:8px 12px;background:#f6f5f2;border-radius:12px">«${esc(x.text)}»</p>` : ''}
+      ${x.edit ? `<div style="display:grid;gap:8px;margin-top:10px">
+        ${(D.fls || []).length ? `<label class="sub" for="dlf${x.k}" style="margin:0">وردة هذا اليوم</label><select id="dlf${x.k}" data-dlf="${x.k}" style="width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ddd">
+          <option value="">اختيار الفلورست</option>${D.fls.map(f => `<option value="${esc(f.id)}"${f.id === x.fid ? ' selected' : ''}>${esc(document.documentElement.lang === 'en' && f.ne ? f.ne : f.n)}</option>`).join('')}${x.fid && !D.fls.some(f => f.id === x.fid) ? `<option value="${esc(x.fid)}" selected>${esc(x.fl)}</option>` : ''}</select>` : ''}
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${x.pic ? `<img src="${API}${esc(x.pic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px;border:1px solid #eee;background:#fff">` : ''}
+          <label class="btn" style="padding:8px 14px;cursor:pointer;margin:0">${x.pic ? '🖼 غيّر صورة الكرت' : '🖼 أضف صورة على الكرت'}<input type="file" accept="image/*" data-dlp="${x.k}" hidden></label>
+          ${x.pic ? `<button class="btn" type="button" data-dlx="${x.k}" style="padding:8px 14px">شيل الصورة</button>` : ''}</div>
+        <span class="sub" style="margin:0">مثل كود أغنية من سبوتيفاي أو صورة، تنطبع على الكرت مع الرسالة. <span id="dlq${x.k}"></span></span></div>`
+      : (x.fl || x.pic) ? `<div style="display:flex;align-items:center;gap:10px;margin-top:8px">${x.pic ? `<img src="${API}${esc(x.pic)}" alt="" style="width:56px;height:56px;object-fit:contain;border-radius:10px;border:1px solid #eee;background:#fff">` : ''}${x.fl ? `<span class="sub" style="margin:0">🌻 ${esc(x.fl)}</span>` : ''}</div>` : ''}
       ${ph}</div>`;
   }
   return h + '</div>';
@@ -435,6 +443,19 @@ function render(j){
         if(x.ok){ delete DDR[k]; m.style.color = '#2E7D32'; m.textContent = 'انحفظت ✓'; t.blur(); setTimeout(load, 900); }
         else { m.style.color = '#C0392B'; m.textContent = x.error === 'locked' ? 'وردة هذا اليوم بدأ تجهيزها، ما عاد ينعدّل الكرت.' : 'ما قدرنا نحفظ، جرّب مرة ثانية.'; } }
       catch(err){ m.style.color = '#C0392B'; m.textContent = 'تأكد من الإنترنت وجرّب مرة ثانية.'; } b.disabled = false; }); }
+  { const dpost = async (k, body) => { const m = $('#dlq' + k); if(m){ m.style.color = '#8a8f88'; m.textContent = 'نحفظ…'; }
+      try { const r = await tfetch(API + '/track/daily', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(Object.assign({ t: tok, k: +k }, body)) }); const x = await r.json().catch(() => ({}));
+        if(x.ok){ if(m){ m.style.color = '#2E7D32'; m.textContent = 'انحفظت ✓'; } setTimeout(load, 700); return; }
+        if(m){ m.style.color = '#C0392B'; m.textContent = x.error === 'locked' ? 'وردة هذا اليوم بدأ تجهيزها، ما عاد تنعدّل.' : x.error === 'gone' ? 'هذي الوردة خلصت اليوم، اختر غيرها.' : 'ما قدرنا نحفظ، جرّب مرة ثانية.'; } }
+      catch(err){ if(m){ m.style.color = '#C0392B'; m.textContent = 'تأكد من الإنترنت وجرّب مرة ثانية.'; } } };
+    document.querySelectorAll('[data-dlf]').forEach(sel => sel.onchange = () => dpost(sel.dataset.dlf, { fl: sel.value }));
+    document.querySelectorAll('[data-dlx]').forEach(b => b.onclick = () => dpost(b.dataset.dlx, { img: '' }));
+    document.querySelectorAll('[data-dlp]').forEach(f => f.onchange = async () => { const k = f.dataset.dlp, m = $('#dlq' + k); if(!f.files || !f.files[0]) return;
+      if(m){ m.style.color = '#8a8f88'; m.textContent = 'نرفع الصورة…'; }
+      try { const blob = await rvShrink(f.files[0]); const r = await fetch(API + '/card/upload', { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); const j2 = await r.json().catch(() => ({}));
+        if(!r.ok || !j2.id) throw new Error(j2.error || r.status); await dpost(k, { img: j2.id }); }
+      catch(err){ if(m){ m.style.color = '#C0392B'; m.textContent = String(err.message) === 'busy' ? 'محاولات كثيرة، جرّب بعد شوي.' : 'ما قدرنا نرفع الصورة. جرّب صورة ثانية.'; } }
+      f.value = ''; }); }
   const ndD = $('#ndDay'), ndS = $('#ndSlot');
   if(ndD && ndS){ const fill = () => { const x = j.ndays[+ndD.value] || { ok: [] }; ndS.innerHTML = x.ok.map(i => `<option value="${i}">${esc(slotTx((j.wslots || [])[i] || ''))}</option>`).join(''); }; fill(); ndD.onchange = fill;
     $('#ndSave').onclick = async e => { const b = e.target, m = $('#ndMsg'), x = j.ndays[+ndD.value]; if(!x) return; b.disabled = true; m.textContent = '';
