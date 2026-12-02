@@ -908,6 +908,7 @@ const HEAD_TYP = {'Baby roses':[3,4],'Gerberas':[10,12],'Mini gerberas':[6,8],'D
   'Iris':[8,10],'Anthurium':[10,14],'Astrantia':[3,5],'Celosia':[6,10]};
 const ROSE_HEAD = {KE:[4,5],ET:[4,5],TZ:[4,5],UG:[4,5],RW:[4,5],ZM:[4,5],ZW:[4,5],CO:[5,6],EC:[6,7],NL:[4.5,5.5],BE:[4.5,5.5],DE:[4.5,5.5],IT:[4.5,5.5],ES:[4.5,5.5]};
 function headSize(it){
+  if(it.sb === 'own' && !it.dm) return null;   // our own stock: only a measured size, never the typical one (Khalid, 3 Dec 2026)
   if(it.dm) return { v: +it.dm, txt: it.dm + ' cm' };
   const r = it.ca === 'Roses' ? (ROSE_HEAD[String(it.o || '').toUpperCase()] || [5, 6]) : HEAD_TYP[it.ca];
   return r ? { v: r[1], txt: r[0] + '–' + r[1] + ' cm approx.' } : null;
