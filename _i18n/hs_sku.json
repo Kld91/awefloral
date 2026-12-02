@@ -1206,6 +1206,138 @@
    "hs_id": "130269365",
    "en": "Red Hydrangea Bouquet 1 bouquet",
    "ar": "باقة هدرنجا حمراء 1 بوكيه"
+  },
+  {
+   "sku": "FKHHPW",
+   "hs_id": "",
+   "en": "White Roses & Green Mums Vase 1 bouquet",
+   "ar": "فازة جوري أبيض وكريز أخضر"
+  },
+  {
+   "sku": "EHFOAH",
+   "hs_id": "",
+   "en": "Yellow Spray Rose Vase 1 bouquet",
+   "ar": "فازة سبراي روز أصفر"
+  },
+  {
+   "sku": "LG7V1C",
+   "hs_id": "154129270",
+   "en": "Light Red Anthurium 1 piece",
+   "ar": "أنثوريوم أحمر فاتح"
+  }
+ ],
+ "pending": [
+  {
+   "sku": "",
+   "hs_id": "154129271",
+   "web_id": "94310385",
+   "ar": "أنثوريوم أحمر صغير",
+   "en": "Small Red Anthurium",
+   "price": "99.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129274",
+   "web_id": "92930429",
+   "ar": "زنبق السلام صغير",
+   "en": "Small Peace Lily",
+   "price": "69.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129275",
+   "web_id": "93471089",
+   "ar": "مونستيرا كبيرة",
+   "en": "Large Monstera",
+   "price": "189.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129272",
+   "web_id": "91465441",
+   "ar": "حوض صبار أحمر",
+   "en": "Red Cactus Bowl",
+   "price": "139.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129273",
+   "web_id": "97099680",
+   "ar": "حوض صبار بنفسجي",
+   "en": "Purple Cactus Bowl",
+   "price": "139.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129276",
+   "web_id": "98205889",
+   "ar": "حوض صبار أصفر",
+   "en": "Yellow Cactus Bowl",
+   "price": "139.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129277",
+   "web_id": "92804808",
+   "ar": "صبار العيون",
+   "en": "Googly-Eyes Cactus Bowl",
+   "price": "139.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129278",
+   "web_id": "94692623",
+   "ar": "حوض صبار وردي",
+   "en": "Pink Cactus Bowl",
+   "price": "139.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129279",
+   "web_id": "91561001",
+   "ar": "أقحوان أحمر وأصفر",
+   "en": "Red & Yellow Mums",
+   "price": "49.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129280",
+   "web_id": "94038167",
+   "ar": "أقحوان أبيض ووردي",
+   "en": "White & Pink Mums",
+   "price": "49.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129281",
+   "web_id": "94435026",
+   "ar": "أقحوان أصفر وأبيض بأصيص مضلّع",
+   "en": "Yellow & White Mums, Ribbed Pot",
+   "price": "49.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "",
+   "web_id": "95427150",
+   "ar": "أقحوان أبيض وأحمر",
+   "en": "White & Red Mums",
+   "price": "49.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129283",
+   "web_id": "91815965",
+   "ar": "أقحوان أحمر وعنابي",
+   "en": "Red & Burgundy Mums",
+   "price": "49.95"
+  },
+  {
+   "sku": "",
+   "hs_id": "154129284",
+   "web_id": "92673862",
+   "ar": "أقحوان أصفر وأبيض بأصيص رمادي",
+   "en": "Yellow & White Mums, Classic Pot",
+   "price": "49.95"
   }
  ]
 }
