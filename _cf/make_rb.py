@@ -20,8 +20,8 @@ def pages():
         r = os.path.relpath(f, D).replace(os.sep, '/')
         if not r.startswith('rb/'): yield f, r
 
-NAV_AR = [('/', 'الرئيسية'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
-NAV_EN = [('/en/', 'Home'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
+NAV_AR = [('/', 'الرئيسية'), ('/stock.html', 'اكسبرس'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
+NAV_EN = [('/en/', 'Home'), ('/en/stock.html', 'Express'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
 
 # the import pages: flowers from markets worldwide, not «Holland» (applied to the pages and to their data files alike)
 WORLD = [
@@ -170,8 +170,8 @@ def rebrand(h, rel):
     h = h.replace('aria-label="حسابي وطلباتي"', 'aria-label="طلباتي بالجملة"').replace('aria-label="My account and orders"', 'aria-label="My wholesale orders"')
     # the import pages: the basket minimum, shown before choosing
     # Riyadh same-day stock is off for now: no link promising tomorrow's delivery
-    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '<span>اكسبرس الرياض (توصيل نفس اليوم) قريباً</span>')
-    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '<span>Riyadh Express (same-day delivery) coming soon</span>')
+    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '<a href="stock.html">اكسبرس الرياض: من مخزوننا، يوصلك نفس اليوم ←</a>')
+    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '<a href="stock.html">Riyadh Express: from our stock, delivered the same day →</a>')
     # who we are, in one line under the home page title
     if base == 'holland.html':
         who = TRUST_EN if en else TRUST_AR
@@ -332,7 +332,7 @@ def main():
         rbm = []
         for f in sorted(glob.glob(os.path.join(D, 'rb', '**', '*.html'), recursive=True)):
             r = os.path.relpath(f, os.path.join(D, 'rb')).replace(os.sep, '/')
-            if re.match(r'^(en/)?((bunches|stock|orders|track)\.html|wholesale/)', r): continue
+            if re.match(r'^(en/)?((bunches|orders|track)\.html|wholesale/)', r): continue
             loc = RB + '/' + ({'holland.html': '', 'en/holland.html': 'en/'}.get(r, r))
             pr = '1.0' if r in ('holland.html', 'en/holland.html') else '0.6' if '/' in r.replace('en/', '', 1) else '0.8'
             rbm.append('<url><loc>%s</loc><priority>%s</priority></url>' % (loc, pr))

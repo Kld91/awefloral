@@ -7,9 +7,9 @@ s = open(os.path.join(R, 'bunches.html'), encoding='utf-8').read()
 REPL = [
     ("const OWN_ONLY = false;", "const OWN_ONLY = true;"),
     ("const SHUT_KEY = 'bn';", "const SHUT_KEY = 'own';"),
-    ('<title>ورد جملة الرياض · بنشات ورد طبيعي بدون حد أدنى | أو فلورا</title>', '<title>من مخزوننا · كريز سبراي بالجملة في الرياض | أو فلورا</title>'),
-    (re.compile(r'<meta name="description" content="[^"]*">'), '<meta name="description" content="ورد من مخزوننا في الرياض: كريز سبراي بطول 70–80 سم، بنش 10 أغصان، بسعر واضح للغصن، ويوصلك نفس اليوم مع توصيل مجاني. اطلب وادفع من الموقع.">'),
-    (re.compile(r'<meta property="og:title" content="[^"]*">'), '<meta property="og:title" content="من مخزوننا · كريز سبراي بالجملة | أو فلورا">'),
+    ('<title>ورد جملة الرياض · بنشات ورد طبيعي بدون حد أدنى | أو فلورا</title>', '<title>اكسبرس · قرنفل وهيدرانجيا بالجملة من مخزوننا في الرياض | أو فلورا</title>'),
+    (re.compile(r'<meta name="description" content="[^"]*">'), '<meta name="description" content="ورد من مخزوننا في الرياض: قرنفل بالربطة وهيدرانجيا بالرأس، بسعر واضح للساق، ويوصلك نفس اليوم. بدون حد أدنى، اطلب وادفع من الموقع.">'),
+    (re.compile(r'<meta property="og:title" content="[^"]*">'), '<meta property="og:title" content="اكسبرس · من مخزوننا في الرياض | أو فلورا">'),
     ('https://www.awefloral.com/bunches.html', 'https://www.awefloral.com/stock.html'),
     ('href="/en/bunches.html"', 'href="/en/stock.html"'),
     ('https://www.awefloral.com/en/bunches.html', 'https://www.awefloral.com/en/stock.html'),
