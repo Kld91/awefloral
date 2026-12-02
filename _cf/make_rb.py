@@ -148,11 +148,11 @@ def rebrand(h, rel):
     # what «no minimum» means, and each section's own minimum and delivery promise, in the top bar
     base = rel[3:] if en else rel
     ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
-           ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى، تقدر تطلب ربطة وحدة · يوصلك نفس اليوم',
+           ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى · يوصلك بكرة مجاناً، أو مستعجل خلال 3 إلى 4 ساعات',
            ('holland.html', 0): 'مستورد · حجز مسبق · الحد الأدنى 1,000 ر.س · الحجز يُقفل الأحد 5 العصر',
            ('holland-small.html', 0): 'كميات صغيرة · حجز مسبق · الحد الأدنى 150 ر.س · الحجز يُقفل الأحد 5 العصر',
            ('bunches.html', 1): 'Wholesale · No minimum, one bunch is fine · Free delivery in Riyadh, same day for morning orders',
-           ('stock.html', 1): 'From our Riyadh stock · No minimum, one bunch is fine · Delivered the same day',
+           ('stock.html', 1): 'From our Riyadh stock · No minimum · Free next-day delivery, or urgent in 3 to 4 hours',
            ('holland.html', 1): 'Imported · Pre-order · Minimum order 1,000 SAR · Booking closes Sunday 5 pm',
            ('holland-small.html', 1): 'Small boxes · Pre-order · Minimum order 150 SAR · Booking closes Sunday 5 pm'}.get((base, int(en)))
     if ann: h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ann + m.group(2), h, count=1)
@@ -170,8 +170,8 @@ def rebrand(h, rel):
     h = h.replace('aria-label="حسابي وطلباتي"', 'aria-label="طلباتي بالجملة"').replace('aria-label="My account and orders"', 'aria-label="My wholesale orders"')
     # the import pages: the basket minimum, shown before choosing
     # Riyadh same-day stock is off for now: no link promising tomorrow's delivery
-    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '<a href="stock.html">اكسبرس الرياض: من مخزوننا، يوصلك نفس اليوم ←</a>')
-    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '<a href="stock.html">Riyadh Express: from our stock, delivered the same day →</a>')
+    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '<a href="stock.html">اكسبرس الرياض: من مخزوننا، يوصلك بكرة أو مستعجل خلال ساعات ←</a>')
+    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '<a href="stock.html">Riyadh Express: from our stock, next day or urgent within hours →</a>')
     # who we are, in one line under the home page title
     if base == 'holland.html':
         who = TRUST_EN if en else TRUST_AR

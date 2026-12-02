@@ -23,7 +23,7 @@
 <meta property="og:title" content="ورد جملة الرياض · بنشات ورد طبيعي | أو فلورا">
 <meta property="og:url" content="https://www.awefloral.com/bunches.html">
 <link rel="canonical" href="https://www.awefloral.com/bunches.html"><link rel="alternate" hreflang="ar" href="https://www.awefloral.com/bunches.html"><link rel="alternate" hreflang="en" href="https://www.awefloral.com/en/bunches.html"><link rel="alternate" hreflang="x-default" href="https://www.awefloral.com/bunches.html">
-<meta property="og:description" content="ورد بالبنش بأسعار واضحة، توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية.">
+<meta property="og:description" content="ورد بالبنش بأسعار واضحة، توصيل مجاني داخل الرياض في اليوم التالي، ومستعجل خلال 3 إلى 4 ساعات.">
 <meta property="og:locale" content="ar_SA">
 <link rel="preload" href="/assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <style>
@@ -422,7 +422,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <span class="bizc-go">سجّل حسابك التجاري ←</span>
       </a>
       <a class="ownb" id="ownBan" href="stock.html" hidden><span><small>من مخزوننا · جاهز في الرياض</small><b>كريز سبراي بطول 70–80 سم</b><span><span id="ownBanN"></span> لون · بنش 10 أغصان · اطلب قبل 1 الظهر ويوصلك نفس اليوم</span></span><i>تصفح ←</i></a><!--/own-->
-      <p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية.</p>
+      <p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض في اليوم التالي من 9 الصبح إلى 10 الليل، ومستعجل خلال 3 إلى 4 ساعات بـ 30 ريال.</p>
       <button class="btn xall" type="button" id="xBtn" hidden></button>
       <a class="nl" href="holland.html" aria-label="جديد: استيراد مباشر من هولندا، آلاف الأصناف بالكرتون، توصل كل أربعاء">
         <span class="nl-pics" aria-hidden="true"><img src="/img/b/B3875E9669B2848D6D664CC4A83837BF-l.webp" alt="" decoding="async"><img data-later="/img/f/147927313-31DC824994E683A09225E9BE43D889B9-l.webp" alt="" fetchpriority="low" decoding="async"><img data-later="/img/f/148123394-24F96743E48B2377E1DE22C331774008-l.webp" alt="" fetchpriority="low" decoding="async"><img data-later="/img/f/148614631-646FC25CAFDD11DF9450A21B9B256695-l.webp" alt="" fetchpriority="low" decoding="async"></span>
@@ -513,7 +513,15 @@ html[lang="en"] .ft-logo::after{display:none}
         </div>
         <div class="two">
           <div class="field"><label for="fDist">الحي</label><input type="text" id="fDist" placeholder="اسم الحي"></div>
-          <div class="field"><label for="fDate">يوم التوصيل</label><input type="date" id="fDate"><span class="hint">نوصل كل أيام الأسبوع، حتى الجمعة</span><span class="err" id="eDate" hidden></span></div>
+          <div class="field" id="dateF"><label for="fDate">يوم التوصيل</label><input type="date" id="fDate"><span class="hint" id="dateHint">نوصل كل أيام الأسبوع، حتى الجمعة</span><span class="err" id="eDate" hidden></span></div>
+        </div>
+        <div class="field" id="urgF" hidden>
+          <span class="lbl">التوصيل</span>
+          <div class="seg">
+            <label><input type="radio" name="dlv" id="dlvStd" value="std" checked> بكرة · مجاني</label>
+            <label><input type="radio" name="dlv" id="dlvUrg" value="urg"> مستعجل · 30 ريال</label>
+          </div>
+          <span class="hint" id="urgHint"></span>
         </div>
         <div class="field"><button type="button" class="btn" id="mapBtn" hidden></button><span id="mapOut" hidden></span></div>
         <div class="field">
@@ -588,8 +596,15 @@ const RESERVE_ON = false;   // Holland page: book now, pay once confirmed (make_
 const LEAD_ON = false;   // Holland page: «أبي كمية أقل من كرتون» (make_holland.py switches it on)   // رابط لوحة التحكم (Cloudflare Worker). فاضي = ما يسجل شي
 const PAY_ONLINE = true;    // online payment at checkout (Tap: mada, Apple Pay, cards). Before switching on, test with ?paytest=1
 const PAY_OK_NOTE = 'نجهّزه ونوصله في الموعد، ولو احتجنا شي نتواصل معك على الواتساب.';
-const CUTOFF = 13;         // Riyadh stock: ordered before 1 pm Riyadh time → same day, after → next day
-const SAME_DAY = true;     // Riyadh stock: same-day delivery promise with a countdown to the cutoff
+const CUTOFF = 13;         // (kept for the Holland pages' code; Riyadh stock now always arrives the next day, see deliverDate)
+const SAME_DAY = true;     // Riyadh stock: show the delivery promise (next day 9 am – 10 pm, free; urgent in 3–4 hours for a fee)
+// urgent delivery (Express only, Khaled 2 Dec 2026): 30 SAR incl. VAT, out within 3–4 hours. Ordered from 9 am to 6 pm Riyadh time so it arrives by 10 pm.
+// The fee is a catalog item (fee: 1) added as one more order line, so the payment worker prices it like any item.
+const URG_FROM = 9, URG_TO = 18;
+let URGENT = false;
+const feeItem = () => OWN_ONLY && typeof DATA !== 'undefined' && DATA && DATA.items ? DATA.items.find(it => it.fee) || null : null;
+function urgOpen(){ const h = ryNow().hour; return h >= URG_FROM && h < URG_TO; }
+const urgOn = () => URGENT && !!feeItem() && urgOpen();
 const IMG = '/img/n/';   // product photos are kept on this site (see .github/photos.py)
 let PH = '';   // photo address for the extra varieties (DATA.more.photo); their photo codes start with "@"
 const SM = i => i[0] === '@' ? PH + i.slice(1) + '.webp' : IMG + i + '.webp', LG = i => i[0] === '@' ? PH + i.slice(1) + '-l.webp' : IMG + i + '-l.webp';
@@ -863,8 +878,9 @@ const GUIDE = {
 };
 const FAQ = [
   ['فيه حد أدنى للطلب؟', 'ما فيه حد أدنى لقيمة الطلب. بس كل صنف ينباع بالربطة الكاملة، وعدد أغصانها مكتوب عليه.'],
-  ['متى يوصل الطلب؟', 'مكتوب على كل صنف. اطلب الصبح لين الساعة 1 الظهر ويوصلك نفس اليوم، وبعدها يوصلك بكرة. ونوصل كل أيام الأسبوع، حتى الجمعة.'],
-  ['كم رسوم التوصيل؟', 'التوصيل مجاني داخل الرياض.'],
+  ['متى يوصل الطلب؟', 'يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت. ونوصل كل أيام الأسبوع، حتى الجمعة.'],
+  ['أبيه مستعجل؟', 'اختر «مستعجل» في صفحة الطلب، ويطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال. متاح للطلبات من 9 الصبح لين 6 المساء.'],
+  ['كم رسوم التوصيل؟', 'التوصيل في اليوم التالي مجاني داخل الرياض، والمستعجل 30 ريال.'],
   ['كيف أدفع؟', 'تدفع من الموقع وقت الطلب: مدى أو Apple Pay أو بطاقة، أو تقسّمها مع تمارا.'],
   ['اللون بيكون نفس الصورة؟', 'الورد طبيعي، فاللون والشكل ممكن يختلف شوي حسب الموسم والشحنة. الصورة توضح الصنف.'],
   ['وصلني ورد فيه مشكلة؟', 'إذا وصل مكسور أو ذابل أو غير اللي طلبته، صوّره وأرسله لنا خلال 6 ساعات من الاستلام، ونبدله أو نرجع لك المبلغ.']
@@ -947,26 +963,22 @@ function dayLabel(iso){
 }
 function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } return p; }
 function deliverDate(it){ // Riyadh stock: same day before CUTOFF, else next day · otherwise supplier date + 1 day · every day of the week, Friday too
-  if(it.x || !it.d){ const r = ryNow(), t = new Date(r.year, r.month - 1, r.day); if(r.hour >= CUTOFF) t.setDate(t.getDate() + 1); return t; }
+  if(it.x || !it.d){ const r = ryNow(), t = new Date(r.year, r.month - 1, r.day); if(!urgOn()) t.setDate(t.getDate() + 1); return t; }   // next day, or today when urgent
   const [y,m,d] = it.d.split('-').map(Number), dt = new Date(y,m-1,d);
   dt.setDate(dt.getDate()+1);
   return dt;
 }
-function promise(){   // what the customer sees: the arrival day plus a countdown to the last order time for that day
-  const r = ryNow(), now = new Date(r.year, r.month - 1, r.day, r.hour, r.minute || 0), today = new Date(r.year, r.month - 1, r.day);
-  const d = deliverDate({ x:true }), diff = Math.round((d - today) / 864e5);
-  const deadline = new Date(d.getFullYear(), d.getMonth(), d.getDate(), CUTOFF, 0), left = Math.round((deadline - now) / 6e4);
-  let day = ''; try { day = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday:'long' }).format(d); } catch(e){}
-  const h = Math.floor(left / 60), m = left % 60;
-  const cta = left > 0 && left <= 24 * 60 ? 'اطلب خلال ' + [h ? h + ' س' : '', m ? m + ' د' : ''].filter(Boolean).join(' ') : 'اطلب الحين';
-  const head = diff <= 0 ? 'يوصلك اليوم' : diff === 1 ? 'يوصلك بكرة' + (day ? ' ' + day : '') : 'يوصلك ' + day;
-  const sub = cta + (diff <= 0 ? ' ويوصلك اليوم' : diff === 1 ? ' ويوصلك بكرة' : ' ويوصلك ' + day);
+function promise(){   // what the customer sees: next day between 9 am and 10 pm, no time slot to pick
+  const d = deliverDate({ x:true }); let day = ''; try { day = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday:'long' }).format(d); } catch(e){}
+  const head = urgOn() ? 'مستعجل: يطلع لك خلال 3 إلى 4 ساعات' : 'يوصلك بكرة' + (day ? ' ' + day : '');
+  const cta = 'من 9 الصبح إلى 10 الليل';
+  const sub = urgOn() ? 'يطلع لك خلال 3 إلى 4 ساعات' : 'يوصلك بكرة من 9 الصبح إلى 10 الليل';
   return { head, cta, sub };
 }
 function paintPromise(){
   if(!SAME_DAY) return;
   const p = promise(), el = $('#promise');
-  if(el) el.innerHTML = '<b>' + esc(p.head) + '</b> · ' + esc(p.cta) + ' · توصيل مجاني';
+  if(el) el.innerHTML = '<b>' + esc(urgOn() ? 'يوصلك بكرة' : p.head) + '</b> · ' + esc(p.cta) + ' · توصيل مجاني' + (feeItem() ? ' · ' + esc('أو مستعجل خلال 3 إلى 4 ساعات بـ 30 ريال') : '');
   document.querySelectorAll('.pr-sub').forEach(x => { x.textContent = p.sub; x.hidden = !p.sub; });
 }
 setInterval(paintPromise, 30e3);
@@ -1024,7 +1036,7 @@ async function load(){
   const OWNC = LV && LV.own ? LV.own : null;
   DATA.items.forEach(it => { if(it.sb === 'own' && OWNC){ if(OWNC.closed || (OWNC.off || []).includes(String(it.id))) it.st = 0; else if(OWNC.st && OWNC.st[it.id] != null) it.st = +OWNC.st[it.id]; } });
   const ONLY = Array.isArray(DATA.only) && DATA.only.length ? DATA.only : null;   // the shop can limit the supplier list to a few kinds (our own stock always stays)
-  ITEMS = DATA.items.filter(it => it.st > 0 && it.p1 > 0 && okOrigin(it) && okSmall(it) && (it.x || it.d >= today) && (!OWN_ONLY || it.sb === 'own') && (!ONLY || it.sb === 'own' || ONLY.includes(it.g))); rePrice();
+  ITEMS = DATA.items.filter(it => !it.fee && it.st > 0 && it.p1 > 0 && okOrigin(it) && okSmall(it) && (it.x || it.d >= today) && (!OWN_ONLY || it.sb === 'own') && (!ONLY || it.sb === 'own' || ONLY.includes(it.g))); rePrice();
   ITEMS = sanePrices(ITEMS);
   { const seen = new Set(); ITEMS = ITEMS.filter(it => { const k = [it.n, it.l, it._p1 ?? it.p1, it.o].join('|'); if(seen.has(k)) return false; seen.add(k); return true; }); }   // the supplier lists some lots twice: one card each
   const ownN = ITEMS.filter(it => it.sb === 'own').length, ob = $('#ownBan');
@@ -1444,9 +1456,10 @@ function openProduct(id, opts){
     <section class="pv-sec" id="pv-ship">
       <h4>التوصيل والاستبدال</h4>
       <ul class="pv-list">
-        ${SAME_DAY ? '<li>اطلب الصبح ويوصلك نفس اليوم، والطلبات بعد الظهر توصلك بكرة.</li>' : ''}
+        ${SAME_DAY ? '<li>يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت.</li>' : ''}
         <li>نوصل داخل الرياض كل أيام الأسبوع، حتى الجمعة.</li>
         <li>التوصيل مجاني، بدون رسوم إضافية.</li>
+        ${OWN_ONLY ? '<li>تبيه مستعجل؟ يطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال، للطلبات من 9 الصبح لين 6 المساء.</li>' : ''}
         <li>إذا وصلك الطلب ${kind === 'supply' ? 'تالف' : 'مكسور أو ذابل'} أو غير اللي طلبته، صوّره وأرسله لنا خلال 6 ساعات من الاستلام، ونبدله أو نرجع لك المبلغ.</li>
         ${kind === 'supply' ? '' : '<li>الاختلاف البسيط في اللون أو الفتحة طبيعي في الورد، وما يعتبر عيب.</li>'}
       </ul>
@@ -1535,7 +1548,8 @@ function addCart(id, q){
   if(it) fev('AddToCart', { content_ids: ['b:' + it.id], content_type: 'product', value: Math.round(unitPrice(it, q) * q * 100) / 100 });
   if(it) beacon('add', { pid: 'b:' + it.id, pn: (it.ca || it.ga) + (it.c ? ' ' + colorName(it.c) : '') + ' – ' + it.n, value: unitPrice(it, q) * q });
 }
-function lines(){ return cart.map(c => ({ c, it: byId(c.id) })).filter(x => x.it); }
+function lines(){ const L = cart.map(c => ({ c, it: byId(c.id) })).filter(x => x.it); const f = urgOn() ? feeItem() : null; if(f && L.length) L.push({ c: { id: f.id, q: 1 }, it: f }); return L; }
+const itemLines = () => lines().filter(x => !x.it.fee);
 function subTotal(){ return Math.round(lines().reduce((s,{c,it}) => s + unitPrice(it, fitQ(it, c.q)) * fitQ(it, c.q), 0) * 100) / 100; }
 // quantity discount from the data file ("bulk": { min, pct }); the order worker applies the same rule to the paid total
 function bulkOff(){ const b = bulkCfg(), s = subTotal(); return b && s >= b.min ? Math.round(s * b.pct) / 100 : 0; }
@@ -1578,7 +1592,7 @@ const minLeft = () => MIN_ORDER > 0 && lines().length ? Math.max(0, Math.round((
 const minMsg = () => `باقي لك ${fmtN(minLeft())} ر.س وتوصل للحد الأدنى للطلب (${fmtN(MIN_ORDER)} ر.س شامل الضريبة)`;
 function minBlock(){ if(!minLeft()) return false; toast(minMsg(), 3200); const b = document.querySelector('#minWarn'); if(b) b.scrollIntoView({ block:'center', behavior:'smooth' }); return true; }
 function syncCart(){
-  const L = lines(), n = L.length;
+  const L = itemLines(), n = L.length;
   $('#badge').hidden = !n; $('#badge').textContent = n;
   $('#cartbar').hidden = !n;
   $('#cbCount').textContent = n ? `${n} ${n === 1 ? 'صنف' : 'أصناف'}` : '';
@@ -1595,9 +1609,17 @@ function paintCartAcct(){
   const on = !!store.get('awe_acct'); box.classList.toggle('on', on);
   box.innerHTML = on ? '✓ ينحفظ طلبك في حسابك' : 'عندك حساب؟ <a href="/#/orders">سجّل دخول</a> عشان ينحفظ طلبك ويطلع لك من أي جهاز.';
 }
+function paintUrg(){   // Express: next day (free, no time slot) or urgent within 3–4 hours for the fee
+  const f = $('#urgF'); if(!f) return; const fee = feeItem(); f.hidden = !fee; if(!fee) return;
+  const open = urgOpen(); $('#dlvUrg').disabled = !open; if(!open && URGENT){ URGENT = false; $('#dlvStd').checked = true; }
+  $('#urgHint').textContent = !open ? 'المستعجل متاح للطلبات من 9 الصبح لين 6 المساء.' : URGENT ? 'يطلع لك طلبك خلال 3 إلى 4 ساعات من الدفع.' : 'يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت.';
+  $('#dateF').hidden = urgOn();
+  const dh = $('#dateHint'); if(dh) dh.textContent = 'من 9 الصبح إلى 10 الليل، كل أيام الأسبوع';
+}
+document.addEventListener('change', e => { if(e.target && e.target.name === 'dlv'){ URGENT = e.target.value === 'urg' && urgOpen(); renderCart(); syncCart(); paintPromise(); } });
 function renderCart(){
   paintCartAcct();
-  const L = lines();
+  const L = itemLines();
   if(!L.length){ $('#cLines').innerHTML = '<p class="empty">طلبك فاضي.</p>'; $('#cForm').hidden = true; $('#cFoot').hidden = true; return; }
   $('#cForm').hidden = false; $('#cFoot').hidden = false;
   const t = total();
@@ -1607,14 +1629,15 @@ function renderCart(){
       <div class="t"><b data-co="${esc(it.id)}">${esc(itName(it))}</b><span class="hint"><bdi>${esc(it.n)}</bdi> · <bdi>${q} ${uPlural(it, q)}</bdi> × ${moneyH(up)}</span>
         <span class="lqty" role="group" aria-label="الكمية"><button type="button" data-lq="-1" data-i="${i}" aria-label="أنقص ربطة"${q - it.s < it.s ? ' disabled' : ''}>−</button><b>${q}</b><button type="button" data-lq="1" data-i="${i}" aria-label="زد ربطة"${q + it.s > it.st - it.st % it.s ? ' disabled' : ''}>+</button></span></div>
       <div class="r"><strong class="num">${moneyH(up*q)}</strong><button class="link-btn" type="button" data-co="${esc(it.id)}">التفاصيل</button><button class="link-btn" type="button" data-rm="${i}">حذف</button></div></div>`;
-  }).join('') + `<div class="sum">${bulkOff() ? `<div class="vt"><span>المجموع</span><span>${moneyH(subTotal())}</span></div>
+  }).join('') + (urgOn() ? `<div class="line"><span class="ph"></span><div class="t"><b>توصيل مستعجل</b><span class="hint">يطلع لك خلال 3 إلى 4 ساعات</span></div><div class="r"><strong class="num">${moneyH(feeItem().p1)}</strong></div></div>` : '') + `<div class="sum">${bulkOff() ? `<div class="vt"><span>المجموع</span><span>${moneyH(subTotal())}</span></div>
      <div class="vt off"><span>خصم كميات ${bulkCfg().pct}%</span><span>− ${moneyH(bulkOff())}</span></div>` : ''}${offerPick().off ? `<div class="vt off"><span>${esc(offerPick().code ? 'كود الخصم ' + offerPick().code : offerPick().name)}</span><span>− ${moneyH(offerPick().off)}</span></div>` : ''}${gcPart() ? `<div class="vt off"><span>بطاقة هدية ${esc(GC.code)}</span><span>− ${moneyH(gcPart())}</span></div>` : ''}<div class="vt"><span>المبلغ قبل الضريبة</span><span>${moneyH(t - vatOf(t))}</span></div>
      <div class="vt"><span>ضريبة القيمة المضافة 15%</span><span>${moneyH(vatOf(t))}</span></div>
      <div class="big"><span>الإجمالي</span><span class="num">${moneyH(t)}</span></div>
      ${minLeft() ? `<div class="minw" id="minWarn" role="status">${esc(minMsg())}</div>` : ''}
-     <div class="hint"><span>شامل الضريبة · التوصيل مجاني داخل الرياض</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/business.html#apply" style="color:var(--accent);font-weight:600">عندك سجل تجاري؟ افتح حساب تجاري واطلب بسعر الشركات ←</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">باقي ${moneyH(bulkCfg().min - subTotal())} على خصم ${bulkCfg().pct}% لكامل الطلب</div>` : ''}</div>`;
+     <div class="hint"><span>شامل الضريبة · ${urgOn() ? 'توصيل مستعجل داخل الرياض' : 'التوصيل مجاني داخل الرياض'}</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/business.html#apply" style="color:var(--accent);font-weight:600">عندك سجل تجاري؟ افتح حساب تجاري واطلب بسعر الشركات ←</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">باقي ${moneyH(bulkCfg().min - subTotal())} على خصم ${bulkCfg().pct}% لكامل الطلب</div>` : ''}</div>`;
   const min = earliestDate();
-  $('#fDate').min = min; if(!$('#fDate').value || $('#fDate').value < min) $('#fDate').value = min;
+  $('#fDate').min = min; if(!$('#fDate').value || $('#fDate').value < min || urgOn()) $('#fDate').value = min;
+  paintUrg();
   $('#cTotal').innerHTML = moneyH(t);
   refreshMsg();
   try { payUI(); } catch(e){}   // payment choices follow the cart (Tamara range, booking)
@@ -1631,13 +1654,14 @@ function msg(noPay){
   out.push(`السلام عليكم، طلب بنشات من موقع ${STORE.name}`, `رقم الطلب: ${ORDER_ID}`);
   out.push(`نوع الطلب: ${$('#kBiz').checked ? 'محل أو شركة' : 'شخصي'}`, '');
   L.forEach(({c,it}) => { const q = fitQ(it, c.q), up = unitPrice(it,q);
+    if(it.fee){ out.push(`• توصيل مستعجل (خلال 3 إلى 4 ساعات) = ${money(up)}`); return; }
     out.push(`• ${it.ca || it.ga}${it.c ? ' ' + colorName(it.c) : ''} – ${it.n}${it.l ? ' (' + it.l + ')' : ''}`);
     out.push(`   ${q} ${uPlural(it, q)} × ${money(up)} = ${money(up*q)} · كود ${it.id}`); });
   if(b2bPct()) out.push('', `سعر المحل: خصم ${b2bPct()}% (${BIZ.name})`);
   if(bulkOff()) out.push('', `المجموع: ${money(subTotal())}`, `خصم كميات ${bulkCfg().pct}%: − ${money(bulkOff())}`);
   { const of = offerPick(); if(of.off) out.push(`${of.code ? 'كود الخصم ' + of.code : 'العرض: ' + of.name}: − ${money(of.off)}`); if(gcPart()) out.push(`بطاقة هدية ${GC.code}: − ${money(gcPart())}`); }
   out.push('', `الإجمالي: ${money(total())} شامل الضريبة`);
-  out.push(`التوصيل: ${$('#fDate').value || '—'} · حي ${$('#fDist').value.trim() || '—'}`);
+  out.push(urgOn() ? `التوصيل: مستعجل اليوم، خلال 3 إلى 4 ساعات · حي ${$('#fDist').value.trim() || '—'}` : `التوصيل: ${$('#fDate').value || '—'}${OWN_ONLY ? ' من 9 الصبح إلى 10 الليل' : ''} · حي ${$('#fDist').value.trim() || '—'}`);
   if(mapLink()) out.push(`الموقع على الخريطة: ${mapLink()}`);
   if($('#fNote').value.trim()) out.push(`ملاحظات: ${$('#fNote').value.trim()}`);
   if(($('#fSplit') || {}).checked) out.push('التوصيل على دفعات: نعم (نحفظ الشحنة مبردة وننسق الأيام مع العميل)');
