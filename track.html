@@ -281,7 +281,7 @@ function dailyHtml(j, slotTx){
       ${x.edit ? `<textarea id="dlt${x.k}" data-dlt="${x.k}" maxlength="200" rows="2" dir="auto" placeholder="رسالة كرت هذا اليوم" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(draft)}</textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub"><span class="num" id="dlc${x.k}">${draft.length}</span>/200 <span id="dlm${x.k}"></span></span><button class="btn" type="button" data-dls="${x.k}" style="padding:8px 14px">احفظ</button></div>`
       : x.text ? `<p dir="auto" style="white-space:pre-wrap;margin:8px 0 0;padding:8px 12px;background:#f6f5f2;border-radius:12px">«${esc(x.text)}»</p>` : ''}
-      ${x.edit ? `<div style="display:grid;gap:8px;margin-top:10px">
+      ${x.edit2 ? `<div style="display:grid;gap:8px;margin-top:10px">
         ${(D.fls || []).length ? `<label class="sub" for="dlf${x.k}" style="margin:0">وردة هذا اليوم</label><select id="dlf${x.k}" data-dlf="${x.k}" style="width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ddd">
           <option value="">اختيار الفلورست</option>${D.fls.map(f => `<option value="${esc(f.id)}"${f.id === x.fid ? ' selected' : ''}>${esc(document.documentElement.lang === 'en' && f.ne ? f.ne : f.n)}</option>`).join('')}${x.fid && !D.fls.some(f => f.id === x.fid) ? `<option value="${esc(x.fid)}" selected>${esc(x.fl)}</option>` : ''}</select>` : ''}
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${x.pic ? `<img src="${API}${esc(x.pic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px;border:1px solid #eee;background:#fff">` : ''}
