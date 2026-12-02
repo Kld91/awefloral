@@ -20,8 +20,8 @@ def pages():
         r = os.path.relpath(f, D).replace(os.sep, '/')
         if not r.startswith('rb/'): yield f, r
 
-NAV_AR = [('/', 'الرئيسية'), ('/stock.html', 'اكسبرس'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
-NAV_EN = [('/en/', 'Home'), ('/en/stock.html', 'Express'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
+NAV_AR = [('/', 'اكسبرس'), ('/holland.html', 'ورد مستورد'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
+NAV_EN = [('/en/', 'Express'), ('/en/holland.html', 'Imported flowers'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
 
 # the import pages: flowers from markets worldwide, not «Holland» (applied to the pages and to their data files alike)
 WORLD = [
@@ -48,7 +48,7 @@ def world(h):
 
 def nav(rel, en):
     here = '/' + rel
-    if rel in ('holland.html', 'en/holland.html'): here = '/en/' if en else '/'
+    if rel in ('stock.html', 'en/stock.html'): here = '/en/' if en else '/'   # the home page of this site is Express (Khalid, 2 Dec 2026)
     items = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == here else '', t) for u, t in (NAV_EN if en else NAV_AR))
     return '<nav class="tabs" style="display:flex;overflow-x:auto;white-space:nowrap;gap:6px;scrollbar-width:none" aria-label="%s">%s</nav>' % ('Sections' if en else 'الأقسام', items)
 
@@ -121,8 +121,8 @@ def rebrand(h, rel):
     # every wholesale address on Awe Floral (item lists, breadcrumbs, the other pages) is on this site now
     h = re.sub(re.escape(AWE) + r'/(' + PATH + r')', RB + r'/\1', h)
     # the cart opens on the home page here (the type pages have no cart of their own), not the gift shop's cart
-    h = h.replace('href="/#/cart" data-go="/#/cart"', 'href="%s?cart=1" data-go="%s?cart=1"' % (('/en/',) * 2 if en else ('/',) * 2))
-    h = h.replace('href="/en/#/cart" data-go="/en/#/cart"', 'href="/en/?cart=1" data-go="/en/?cart=1"')
+    h = h.replace('href="/#/cart" data-go="/#/cart"', 'href="%s?cart=1" data-go="%s?cart=1"' % (('/en/holland.html',) * 2 if en else ('/holland.html',) * 2))
+    h = h.replace('href="/en/#/cart" data-go="/en/#/cart"', 'href="/en/holland.html?cart=1" data-go="/en/holland.html?cart=1"')
     if base_of(rel) in ('holland.html', 'holland-small.html'):
         h = h.replace('</body>', '<script>if(/[?&]cart=1\\b/.test(location.search))addEventListener("load",function(){var b=document.getElementById("cartBtn");if(b)b.click()})</script></body>', 1)
     # «sign in» and «my orders» in the cart: this site's orders page and shop account
@@ -190,8 +190,8 @@ def rebrand(h, rel):
     h = re.sub(r'<a\b[^>]*href="mailto:info@awefloral\.com"[^>]*>.*?</a>', '', h, flags=re.S)
     h = h.replace('info@awefloral.com', '')
     h = h.replace("'https://www.awefloral.com' + u", "'" + RB + "' + u")
-    if base == 'holland.html':   # the home page of this site
-        h = h.replace('"' + RB + '/holland.html"', '"' + RB + '/"').replace('"' + RB + '/en/holland.html"', '"' + RB + '/en/"')
+    if base == 'stock.html':   # the home page of this site: Express, our Riyadh stock (2 Dec 2026; the imports were the home page before)
+        h = h.replace('"' + RB + '/stock.html"', '"' + RB + '/"').replace('"' + RB + '/en/stock.html"', '"' + RB + '/en/"')
     if base in ('holland.html', 'holland-small.html'):   # preserved (stabilised) flowers: their own note and care, not the cut-flower ones
         h = h.replace("kind = (g && g.kind) || 'cut'", "kind = it.pv ? 'preserved' : ((g && g.kind) || 'cut')")
         h = h.replace("const care = [...(kind === 'cut'", "const care = [...(kind === 'preserved' ? PV_CARE : []), ...(kind === 'cut'")
@@ -333,8 +333,8 @@ def main():
         for f in sorted(glob.glob(os.path.join(D, 'rb', '**', '*.html'), recursive=True)):
             r = os.path.relpath(f, os.path.join(D, 'rb')).replace(os.sep, '/')
             if re.match(r'^(en/)?((bunches|orders|track)\.html|wholesale/)', r): continue
-            loc = RB + '/' + ({'holland.html': '', 'en/holland.html': 'en/'}.get(r, r))
-            pr = '1.0' if r in ('holland.html', 'en/holland.html') else '0.6' if '/' in r.replace('en/', '', 1) else '0.8'
+            loc = RB + '/' + ({'stock.html': '', 'en/stock.html': 'en/'}.get(r, r))
+            pr = '1.0' if r in ('stock.html', 'en/stock.html') else '0.6' if '/' in r.replace('en/', '', 1) else '0.8'
             rbm.append('<url><loc>%s</loc><priority>%s</priority></url>' % (loc, pr))
         open(os.path.join(D, 'rb', 'sitemap.xml'), 'w', encoding='utf-8').write(head + '\n'.join(rbm) + '\n</urlset>\n')
     orders_pages()

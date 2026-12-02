@@ -20,8 +20,10 @@ export default {
     if (rbHost) {
       if (u.hostname !== 'www.rawnbatat.com') return Response.redirect('https://www.rawnbatat.com' + p + u.search, 301);
       // the home page is the imports; Riyadh stock is back as «Express» (stock.html, our own stock, 2 Dec 2026); bunches and wholesale/ stay off
-      if (p === '/' || p === '/index.html') return (await get('/rb/holland.html')) || notFound(env, u, req);
-      if (p === '/en/' || p === '/en/index.html') return (await get('/rb/en/holland.html')) || notFound(env, u, req);
+      // the home page is Express (our Riyadh stock, stock.html); the imports live on /holland.html (Khalid, 2 Dec 2026)
+      if (p === '/' || p === '/index.html') return (await get('/rb/stock.html')) || notFound(env, u, req);
+      if (p === '/en/' || p === '/en/index.html') return (await get('/rb/en/stock.html')) || notFound(env, u, req);
+      if (p === '/stock.html' || p === '/en/stock.html') return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/') + u.search, 301);
       if (/^\/(en\/)?(bunches\.html|wholesale\/.*)$/.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/'), 302);
       if (p === '/en') return Response.redirect('https://www.rawnbatat.com/en/', 301);
       if (p === '/sitemap.xml' || p === '/robots.txt') return (await get('/rb' + p)) || notFound(env, u, req);
@@ -29,7 +31,7 @@ export default {
       const r = await get('/rb' + f); if (r) return r;
       if (!/\.(html|xml|txt)$/i.test(f)) { const a = await env.ASSETS.fetch(req); if (a.status !== 404) return a; }   // data, scripts, styles and images are shared
       if (p.endsWith('/')) return Response.redirect('https://www.rawnbatat.com' + p.replace(/\/$/, '.html'), 301);
-      if (WH.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/'), 302);   // a wholesale page that is gone (a type out of season): the home page, never a loop to Awe Floral
+      if (WH.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/holland.html' : '/holland.html'), 302);   // a wholesale page that is gone (a type out of season): the imports page, never a loop to Awe Floral
       return Response.redirect('https://www.awefloral.com' + p + u.search, 301);   // gift-shop pages stay on Awe Floral
     }
     if (WH.test(p)) return Response.redirect('https://www.rawnbatat.com' + p + u.search, 301);   // old wholesale addresses
