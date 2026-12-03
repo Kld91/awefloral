@@ -33400,5 +33400,83 @@
 "ar": "تبيه مستعجل؟ يطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال، للطلبات من 9 الصبح لين 7 الليل.",
 "file": "",
 "ctx": "manual"
+},
+{
+"id": 5638,
+"ar": "١ لمين",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5639,
+"ar": "٢ التوصيل",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5640,
+"ar": "٣ الكرت والدفع",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5641,
+"ar": "اسم المستلم · هدية سرية",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5642,
+"ar": "اختياري)",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5643,
+"ar": "وين نوصلها؟",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5644,
+"ar": "التالي: التوصيل",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5645,
+"ar": "التالي: الكرت والدفع",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5646,
+"ar": "نجهز طلبك الحين ويطلع مع المندوب خلال ساعة من الدفع. متوسط الطريق لموقعك (",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5647,
+"ar": "كم)",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5648,
+"ar": "دقيقة بعد ما يطلع",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5649,
+"ar": "وقت ذروة)",
+"file": "index.html",
+"ctx": "manual"
+},
+{
+"id": 5650,
+"ar": "، وقد يزيد مع الزحمة.",
+"file": "index.html",
+"ctx": "manual"
 }
 ]
