@@ -473,6 +473,16 @@ html[lang="en"] .ft-logo::after{display:none}
 .sbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:4px calc(var(--gut) - 10px)}
 .sbar strong{font-size:16px;font-weight:700}
 .sbody{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding-bottom:24px}
+/* checkout in 3 steps (Khalid, 3 Dec 2026): who · delivery · card & pay */
+.cstep{margin:4px 0 6px;padding:0 var(--gut)}.cstep .bars{display:flex;gap:6px}.cstep .bars i{flex:1;height:4px;border-radius:4px;background:var(--line)}.cstep .bars i.on{background:var(--accent)}
+.cstep .lbls{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}.cstep .lbls span.on{color:var(--ink);font-weight:600}
+#checkout[data-step="1"] [data-st]:not([data-st~="1"]),#checkout[data-step="2"] [data-st]:not([data-st~="2"]),#checkout[data-step="3"] [data-st]:not([data-st~="3"]){display:none!important}
+#cartSheet[data-step="2"] #cartLines,#cartSheet[data-step="1"] #cartLines .sum,#cartSheet[data-step="1"] #cartLines .ups{display:none}
+#cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
+.sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
+.sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
+.stback{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 0;text-decoration:underline;cursor:pointer}
+#checkout:not(.showopt) .optx{display:none!important}.optlink{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;padding:2px 0 0;text-align:start;cursor:pointer}.optlink small{color:var(--muted);font-weight:400}
 .sfoot{display:flex;align-items:center;gap:8px;padding:10px var(--gut) calc(10px + var(--bot));border-top:1px solid var(--line);background:var(--paper)}
 .tot{display:grid;line-height:1.3;margin-inline-end:auto;white-space:nowrap}
 .tot strong{font-size:18px}
@@ -777,38 +787,47 @@ html[lang="en"] .ft-logo::after{display:none}
   <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="csTitle">
     <div class="sbar"><button class="ib" type="button" data-close aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><strong id="csTitle">السلة</strong><span style="width:42px"></span></div>
     <div class="sbody">
+      <div class="cstep" id="cstep"><div class="bars"><i class="on"></i><i></i><i></i></div><div class="lbls"><span class="on">١ لمين</span><span>٢ التوصيل</span><span>٣ الكرت والدفع</span></div><button type="button" class="stback" id="stepBack" hidden>رجوع</button></div>
       <div id="cartLines"></div>
-      <form id="checkout" class="form" novalidate>
-        <div class="cacct" id="cartAcct" hidden></div>
-        <div class="subhead" style="margin-inline:0">لمين الطلب؟</div>
-        <div class="field" id="whoField">
+      <form id="checkout" class="form" novalidate data-step="1">
+        <div class="cacct" id="cartAcct" data-st="1" hidden></div>
+        <div class="subhead" style="margin-inline:0" data-st="1">لمين الطلب؟</div>
+        <div class="field" id="whoField" data-st="1">
           <div class="seg">
             <label><input type="radio" name="who" id="whoGift" value="gift" checked> إهداء</label>
             <label><input type="radio" name="who" id="whoSelf" value="self"> لي</label>
           </div>
         </div>
-        <div class="field"><label for="fPhone">جوالك</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
-        <p class="sg-note" id="sgNote" hidden></p>
-        <div id="giftFields" class="form" style="padding:0" hidden>
+        <div class="field" data-st="1"><label for="fPhone">جوالك</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
+        <p class="sg-note" id="sgNote" data-st="1" hidden></p>
+        <div id="giftFields" class="form" style="padding:0" data-st="1" hidden>
           <div class="rcpts" id="rcpts" hidden></div>
           <div class="two">
             <div class="field"><label for="fRPhone">جوال المستلم</label><input type="tel" id="fRPhone" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"><span class="err" id="eRPhone" hidden></span></div>
-            <div class="field"><label for="fRName">اسم المستلم</label><input type="text" id="fRName" placeholder="اختياري"></div>
+            <div class="field optx"><label for="fRName">اسم المستلم</label><input type="text" id="fRName" placeholder="اختياري"></div>
           </div>
-          <label class="check" for="fAnon"><span><input type="checkbox" id="fAnon"> هدية سرية: لا تذكرون اسمي ولا رقمي للمستلم</span></label>
+          <button type="button" class="optlink" id="optMore">+ اسم المستلم · هدية سرية <small>(اختياري)</small></button>
+          <label class="check optx" for="fAnon"><span><input type="checkbox" id="fAnon"> هدية سرية: لا تذكرون اسمي ولا رقمي للمستلم</span></label>
           <div class="seg">
             <label><input type="radio" name="addr" id="addrKnown" value="known" checked> أعرف العنوان</label>
             <label><input type="radio" name="addr" id="addrUnknown" value="unknown"> نتواصل مع المستلم</label>
           </div>
           <span class="hint" id="unknownHint" hidden>نتواصل مع المستلم ونأخذ موقعه. التوصيل داخل الرياض بس.</span>
         </div>
-        <div class="field xp" id="expBox" hidden>
+        <div class="field" id="addrField" data-st="2">
+          <label for="fAddr">وين نوصلها؟</label>
+          <input type="text" id="fAddr" placeholder="اسم الحي، الشارع …">
+          <button type="button" class="btn" id="mapBtn" hidden></button>
+          <span id="mapOut" hidden></span>
+          <span class="err" id="eAddr" hidden></span>
+        </div>
+        <div class="field xp" id="expBox" data-st="2" hidden>
           <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
             <span class="xpt"><b>⚡ توصيل سريع: يطلع لك خلال ساعة</b><small>لكل أحياء الرياض · من 9 الصبح إلى 11 الليل</small></span>
             <span class="xpf" id="expFeeL"></span></label>
           <div class="xps" id="expMsg"></div>
         </div>
-        <div class="field" id="whenField">
+        <div class="field" id="whenField" data-st="2">
           <span class="lbl">متى يوصل؟</span>
           <div class="dchips" id="dayChips" role="group" aria-label="يوم التوصيل">
             <button type="button" class="dchip" data-day="today">اليوم<small></small></button>
@@ -820,28 +839,21 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="field"><label for="fSlot">الوقت</label><select class="in" id="fSlot"></select></div>
           </div>
         </div>
-        <div class="field" id="addrField">
-          <label for="fAddr">الحي أو العنوان</label>
-          <input type="text" id="fAddr" placeholder="اسم الحي، الشارع …">
-          <button type="button" class="btn" id="mapBtn" hidden></button>
-          <span id="mapOut" hidden></span>
-          <span class="err" id="eAddr" hidden></span>
-        </div>
-        <div class="field" id="cardMsgField">
+        <div class="field" id="cardMsgField" data-st="3">
           <label for="fCard">رسالة الكرت <span class="free-tag">مجاني</span></label>
           <div class="ideas" id="cardIdeas"></div>
           <textarea id="fCard" maxlength="200" rows="2" placeholder="مثال: كل عام وانت بخير"></textarea>
           <span class="hint num" id="cardCount">0 / 200</span>
           <p class="card-note" id="plainNote" hidden>بنطبع رسالتك على كرت أو فلورا السادة. ما تبي كرت؟ اختر «بدون كرت».</p>
         </div>
-        <div class="field" id="cardField">
+        <div class="field" id="cardField" data-st="3">
           <div class="cardtg"><button type="button" class="link" id="noCardBtn">بدون كرت</button><button type="button" class="link" id="cardPickBtn" aria-expanded="false">اختر تصميم الكرت</button></div>
           <input type="hidden" id="fOcc" value="">
           <div class="cardpick" id="cardPick" hidden role="listbox" aria-label="كروت الإهداء"></div>
           <div class="cd-pick" id="cdPick"></div>
         </div>
-        <label class="check" for="fRemind" id="remindField" hidden><span><input type="checkbox" id="fRemind"> ذكّروني بالمناسبة السنة الجاية</span></label>
-        <details class="xtras" id="xtras">
+        <label class="check" for="fRemind" id="remindField" data-st="3" hidden><span><input type="checkbox" id="fRemind"> ذكّروني بالمناسبة السنة الجاية</span></label>
+        <details class="xtras" id="xtras" data-st="3">
           <summary>إضافات: اسمك · كود خصم · فاتورة منشأة</summary>
           <div class="field"><label for="fName">اسمك <small class="hint">اختياري</small></label><input type="text" id="fName" autocomplete="name"><span class="err" id="eName" hidden></span></div>
         <div class="field" id="cpnF">
@@ -862,7 +874,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <span class="hint">من العنوان الوطني للمنشأة. تنزل لك الفاتورة الضريبية من صفحة طلبك بعد الدفع.</span>
         </div>
         </details>
-        <div class="field">
+        <div class="field" data-st="3">
           <span class="lbl">الدفع</span>
           <div class="seg">
             <label><input type="radio" name="pay" id="payLink" value="link" checked> <span class="pml"><img class="pmk" src="/assets/pay/mada.svg" alt="مدى" width="51" height="17" decoding="async"><img class="pmk ap" src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" decoding="async"></span></label>
@@ -875,27 +887,28 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="paylogos" id="payLogos" hidden><img class="pmk vi" src="/assets/pay/visa.svg" alt="Visa" width="50" height="16" decoding="async"><img class="pmk mc" src="/assets/pay/mastercard.svg" alt="Mastercard" width="37" height="26" decoding="async"></div>
           <div class="field" id="tmEmailF" hidden style="margin-top:4px"><label for="fEmail">إيميلك</label><input type="email" id="fEmail" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><span class="hint">تمارا تطلبه عشان ترسل لك مواعيد الدفعات.</span></div>
         </div>
-        <div class="box" id="afterSend" hidden>
+        <div class="box" id="afterSend" data-st="3" hidden>
           <b>ما انفتح الواتساب؟</b>
           <span class="hint">انسخ الطلب وأرسله على <span class="latin num" id="waNumText"></span></span>
           <a class="btn" id="trackLink" href="#" target="_blank" rel="noopener" hidden>تابع طلبك</a>
           <button class="btn" type="button" id="newOrder">طلب جديد</button>
         </div>
-        <div class="box" id="copyBox" hidden><b>نص الطلب</b><pre id="copyText"></pre></div>
-        <div class="trust-box">
+        <div class="box" id="copyBox" data-st="3" hidden><b>نص الطلب</b><pre id="copyText"></pre></div>
+        <div class="trust-box" data-st="3">
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>وصلت تالفة أو غلط؟</b> نبدلها أو نرجع فلوسك كاملة · <a href="/returns.html">السياسة</a></span></p>
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>دفع آمن</b> عن طريق بوابة دفع مرخّصة</span></p>
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span><b>تشوف صورة طلبك قبل يطلع</b> وصورة التسليم، في رابط التتبع</span></p>
           <div class="tb-logos"><img src="/assets/pay/mada.svg" alt="مدى" width="51" height="17" loading="lazy"><img src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" loading="lazy"><img src="/assets/pay/visa.svg" alt="Visa" width="50" height="16" loading="lazy"><img src="/assets/pay/mastercard.svg" alt="Mastercard" width="37" height="26" loading="lazy"><img src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="تمارا" width="58" height="18" loading="lazy"></div>
         </div>
-        <p class="hint" style="margin:0">بإرسال الطلب أو الدفع توافق على <a href="/terms.html">الشروط والأحكام</a> و<a href="/returns.html">سياسة الاستبدال والاسترجاع</a>.</p>
+        <p class="hint" style="margin:0" data-st="3">بإرسال الطلب أو الدفع توافق على <a href="/terms.html">الشروط والأحكام</a> و<a href="/returns.html">سياسة الاستبدال والاسترجاع</a>.</p>
       </form>
     </div>
-    <div class="sfoot" id="cartFoot">
+    <div class="sfoot" id="cartFoot" data-step="1">
       <div class="tot"><span class="hint">الإجمالي</span><strong class="num" id="csTotal">0</strong></div>
       <button class="btn" type="button" id="copyBtn">نسخ</button>
       <a class="btn primary grow" id="sendBtn" href="#" target="_blank" rel="noopener">إرسال على الواتساب</a>
       <button class="btn primary grow" type="button" id="payBtn" hidden>ادفع الآن</button>
+      <button class="btn primary grow" type="button" id="stepNext">التالي: التوصيل</button>
     </div>
   </div>
 </div>
@@ -2013,7 +2026,8 @@ function expState(){ const h = ryNow().hour, g = expGeo(), today = ryToday();
   const km = expKm(g), k = km < 1 ? 'أقل من 1' : String(Math.round(km * 10) / 10);
   if(km > EXP.km) return { show: true, ok: false, msg: 'الموقع اللي حددته خارج الرياض، وتوصيلنا داخل الرياض بس.' };
   return { show: true, ok: true, km: k, msg: '' }; }
-function expMins(k){ const km = Math.max(1, parseFloat(k) || 1), r = m => Math.max(10, Math.round(m / 5) * 5); return r(km / 45 * 60) + '–' + r(km / 40 * 60); }   // drive time from road km: 40–45 km/h in Riyadh (to calibrate with logged trips)
+function expPeak(){ const n = ryNow(), h = n.hour + (n.minute || 0) / 60; return (h >= 7 && h < 9) ? 33.5 : (h >= 16 && h < 20) ? 24.8 : 0; }   // TomTom Traffic Index, Riyadh 2025: morning rush 33.5 km/h, evening rush 24.8, whole-day average 35.7
+function expMins(k){ const km = Math.max(1, parseFloat(k) || 1), v = expPeak() || 35.7; return Math.max(10, Math.ceil(km / v * 60 / 5) * 5); }   // average road time, rounded up to 5 min (to be replaced by live traffic)   // drive time from road km: 40–45 km/h in Riyadh (to calibrate with logged trips)
 function expAvail(){ return expState().ok; }
 // the "does express reach me?" line on the home banner and the product page; the same location the checkout uses
 // where the visitor is right now (phone location, only with their OK); used for this check only, never as the delivery address
@@ -2303,7 +2317,7 @@ function refresh(){
   $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
   $('#expFeeL').innerHTML = expFree() ? '<span class="fr">مجاني لطلبك</span>' : '+ ' + moneyH(EXP.fee);
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'نرسل للمستلم رابط يحدد فيه موقعه، والساعة تبدأ من لما يحدده. التوصيل داخل الرياض بس.' : xo ? '✓ نجهز طلبك الحين ويطلع مع المندوب خلال ساعة من الدفع، والطريق لموقعك ' + xs.km + ' كم (حوالي ' + expMins(xs.km) + ' دقيقة).' : '✓ موقعك على بعد ' + xs.km + ' كم، والتوصيل السريع متاح لك' + (expFree() ? '، ومجاني لطلبك.' : EXP.free > 0 ? '. ومجاني لو طلبك ' + EXP.free + ' ر.س أو أكثر.' : '، والرسوم ' + moneyH(EXP.fee) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'نرسل للمستلم رابط يحدد فيه موقعه، والساعة تبدأ من لما يحدده. التوصيل داخل الرياض بس.' : xo ? '✓ نجهز طلبك الحين ويطلع مع المندوب خلال ساعة من الدفع. متوسط الطريق لموقعك (' + xs.km + ' كم) ' + expMins(xs.km) + ' دقيقة بعد ما يطلع' + (expPeak() ? ' (وقت ذروة)' : '') + '، وقد يزيد مع الزحمة.' : '✓ موقعك على بعد ' + xs.km + ' كم، والتوصيل السريع متاح لك' + (expFree() ? '، ومجاني لطلبك.' : EXP.free > 0 ? '. ومجاني لو طلبك ' + EXP.free + ' ر.س أو أكثر.' : '، والرسوم ' + moneyH(EXP.fee) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
@@ -2936,6 +2950,23 @@ function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 const payOnline = () => (PAY_ONLINE || PAY_TEST) && !!API && ($('#payLink').checked || ($('#payTamara').checked && tmOK(Math.round(cartTotal()*100)/100)));
 let paying = false;
 function payReset(){ paying = false; const b = $('#payBtn'); b.disabled = false; b.textContent = $('#payTamara').checked ? 'ادفع مع تمارا' : 'ادفع الآن'; }
+/* ---------- checkout steps: 1 who · 2 delivery · 3 card & pay (the form, its checks and the payment stay as they were) ---------- */
+var STEP = 1; const STEP_ERRS = { 1: ['ePhone', 'eRPhone'], 2: ['eDate', 'eAddr'], 3: ['eName', 'eBv'] };
+function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
+  $$('#cstep .bars i').forEach((b, i) => b.classList.toggle('on', i < n)); $$('#cstep .lbls span').forEach((b, i) => b.classList.toggle('on', i === n - 1));
+  $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'التالي: التوصيل' : 'التالي: الكرت والدفع';
+  const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
+  try { beacon('step', { value: n, ref: IAB ? 'iab' : 'web' }); } catch(e){} }
+function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []).forEach(k => { if(all[k]) out[k] = all[k]; }); return out; }
+function showStepErrs(e){ const ks = Object.keys(e); ks.forEach(k => { const el = $('#' + k); if(el){ el.hidden = false; el.textContent = Array.isArray(e[k]) ? e[k].join(' ') : e[k]; } });
+  const first = ks.length && $('#' + ks[0]); if(first){ const fld = first.closest('.field') || first; fld.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+const sgSkip = () => { try { return sgOnly(); } catch(e){ return false; } };   // a subscription-only cart has no delivery step
+$('#stepNext').addEventListener('click', () => { const e = stepErrs(STEP); if(Object.keys(e).length){ showStepErrs(e); try { beacon('step_err', { value: STEP, ref: Object.keys(e).join(',') }); } catch(x){} return; } setStep(STEP === 1 && sgSkip() ? 3 : Math.min(3, STEP + 1)); });
+$('#stepBack').addEventListener('click', () => setStep(STEP === 3 && sgSkip() ? 1 : Math.max(1, STEP - 1)));
+$('#optMore').addEventListener('click', () => { $('#checkout').classList.add('showopt'); $('#optMore').hidden = true; });
+['#payBtn', '#sendBtn', '#copyBtn'].forEach(sel => { const b = $(sel); if(b) b.addEventListener('click', ev => {   // something in an earlier step is missing: go back there instead of an error the customer can't see
+  for(const n of [1, 2]){ const e = stepErrs(n); if(Object.keys(e).length){ ev.preventDefault(); ev.stopImmediatePropagation(); setStep(n); setTimeout(() => showStepErrs(e), 60); return; } } }, true); });
+new MutationObserver(() => { if(!$('#cartSheet').hidden) setStep(1); }).observe($('#cartSheet'), { attributes: true, attributeFilter: ['hidden'] });
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   const errs = validate(true), first = Object.keys(errs)[0];
