@@ -10,3 +10,7 @@ td.ph{width:56px;padding:2px;text-align:center}td.ph img{width:48px;height:48px;
 .nop{width:48px;height:48px;border:1px dashed #999;margin:auto}td.it b{font-size:11px;display:block}td.it span{display:block;font-size:9px;color:#555}td.it em{font-family:A;font-style:normal}
 td.ex{width:70px;text-align:center}td.ex b{font-size:14px;display:block}td.ex small,td.ex span{display:block;font-size:8px;color:#666}
 td.w{width:68px}td.ok{width:82px;font-size:8.5px}td.ok span{display:block}tr.tot td{background:#f6f6f4;font-weight:700}.sum td{height:24px}
+td.gp{width:178px;font-size:8.5px}td.gp span{display:block;margin-top:1px}td.gp small{color:#666;font-size:7.5px}
+td.gp em.g{display:inline-block;font-style:normal;font-family:P,A,sans-serif;font-weight:700;font-size:8.5px;padding:0 5px;border-radius:8px;background:#eee}
+em.gSP{background:#F6E3B0}em.gP{background:#DDEBFA}em.gST{background:#ECECEC}em.gGAR{background:#F7DCE6}em.gSPR{background:#E1F2E4}
+td.w{width:54px}
