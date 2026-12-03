@@ -2370,6 +2370,23 @@ function refresh(){
 }
 $('#checkout').addEventListener('input', refresh);
 { let fs = false; $('#checkout').addEventListener('input', () => { if(fs || !cart.length) return; fs = true; beacon('form_start', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); }); }   // first keystroke in the order form, once per page
+/* every move in the order form, so a customer who doesn't finish can be followed up (Khalid, 3 Dec 2026): each field's text after a pause
+   (and as it was when they leave) and the error the page showed them; steps are sent by setStep, items taken out of the cart above */
+{ const F = $('#checkout'), last = {}, tm = {}, seen = new WeakMap();
+  const key = el => el && (el.id || el.name) || '';
+  const fv = el => el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? (el.value && el.value !== 'on' ? el.value : 'yes') : '') : String(el.value || '');
+  const send = el => { const k = key(el); if(!k || !cart.length || el.type === 'file') return; if(el.type === 'radio' && !el.checked) return;
+    const v = fv(el).slice(0, 160); if(last[k] === v) return; if(last[k] === undefined && !v) { last[k] = v; return; } last[k] = v;
+    beacon('fld', { pn: k, ref: v, value: v.length, pid: document.documentElement.lang || '' }); };
+  if(F){
+    F.addEventListener('input', e => { const k = key(e.target); if(!k) return; clearTimeout(tm[k]); tm[k] = setTimeout(() => send(e.target), 1500); });
+    F.addEventListener('change', e => { const k = key(e.target); if(k){ clearTimeout(tm[k]); send(e.target); } });
+    F.addEventListener('focusout', e => { const k = key(e.target); if(k){ clearTimeout(tm[k]); send(e.target); } });
+    const errs = () => document.querySelectorAll('#cartSheet .err').forEach(x => { const t = x.hidden ? '' : x.textContent.trim(); if(t && seen.get(x) !== t) beacon('err', { pn: x.id || '', ref: t.slice(0, 160) }); seen.set(x, t); });
+    new MutationObserver(errs).observe($('#cartSheet') || F, { subtree:true, attributes:true, attributeFilter:['hidden'], childList:true, characterData:true });
+    addEventListener('pagehide', () => F.querySelectorAll('input,textarea,select').forEach(el => { if(tm[key(el)]){ clearTimeout(tm[key(el)]); send(el); } }));
+  }
+}
 $('#checkout').addEventListener('change', refresh);
 $('#checkout').addEventListener('submit', e => e.preventDefault());
 
@@ -3160,7 +3177,8 @@ $('#newOrder').addEventListener('click', () => {
 });
 $('#cartLines').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
-  if(rm){ cart.splice(+rm.dataset.rm, 1); saveCart(); syncBadges(); renderCart(); refresh(); }
+  if(rm){ const r0 = cart[+rm.dataset.rm]; if(r0) beacon('rm', { pid: r0.pid, pn: (PRODUCTS[r0.pid] || {}).name || r0.pid, value: r0.qty });
+    cart.splice(+rm.dataset.rm, 1); saveCart(); syncBadges(); renderCart(); refresh(); }
   const q = e.target.closest('[data-q]');
   if(q){ const it = cart[+q.dataset.ix]; if(!it) return; it.qty = Math.max(1, Math.min(20, it.qty + +q.dataset.q)); saveCart(); syncBadges(); renderCart(); refresh();
     const f = $(`#cartLines [data-ix="${q.dataset.ix}"][data-q="${q.dataset.q}"]`); if(f && !f.disabled) f.focus({ preventScroll:true }); return; }
