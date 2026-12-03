@@ -2109,9 +2109,9 @@ function dlvPick(m){ DLV.m = m; DLV.edit = m === 'sched' && !dlvValid(); dlvSave
 // because the page's refresh on «input» unticked it before «change» could react (Khalid, 3 Dec 2026: «ما قبل التوصيل السريع حتى مع تحديد موقعي»)
 document.addEventListener('click', e => { const t = e.target; if(!t || t.id !== 'fExp' || !t.checked) return; let s0; try { if(expAvail()) return; s0 = expState(); } catch(x){ return; }
   if(!s0.show || !s0.need) return; e.preventDefault(); DLV.m = 'exp'; dlvSave();
-  if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
-  else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); }
-  else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
+  // Khalid, 3 Dec 2026: no spot yet → say we need it and locate them right away (the phone asks once); if that fails, the map opens
+  if(who() !== 'gift'){ $('#expMsg').className = 'xps'; $('#expMsg').innerHTML = '📍 We need your location to check express reaches you. Finding it now…'; nearFind(false, true); }
+  else { $('#expMsg').className = 'xps'; $('#expMsg').innerHTML = '📍 We need the recipient’s location to check express reaches them.'; const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
   xpOnWhenReady(); }, true);
 // the customer asked for express and gave the location from the express box: tick it as soon as the spot is in (Khalid, 3 Dec 2026: the tap did nothing)
 function xpOnWhenReady(n){ n = n || 0; setTimeout(() => { try { if(expAvail()){ const x = $('#fExp'); x.checked = true; DLV.m = 'exp'; dlvSave(); refresh(); paintDlv(); } else if(n < 400 && DLV.m === 'exp') xpOnWhenReady(n + 1); } catch(e){} }, 150); }
