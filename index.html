@@ -803,7 +803,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <div id="giftFields" class="form" style="padding:0" data-st="1" hidden>
           <div class="rcpts" id="rcpts" hidden></div>
           <div class="two">
-            <div class="field"><label for="fRPhone">جوال المستلم</label><input type="tel" id="fRPhone" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"><span class="err" id="eRPhone" hidden></span></div>
+            <div class="field"><label for="fRPhone">جوال المستلم</label><input type="tel" id="fRPhone" inputmode="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="eRPhone" hidden></span></div>
             <div class="field optx"><label for="fRName">اسم المستلم</label><input type="text" id="fRName" placeholder="اختياري"></div>
           </div>
           <button type="button" class="optlink" id="optMore">+ اسم المستلم · هدية سرية <small>(اختياري)</small></button>
@@ -2297,7 +2297,7 @@ function validate(show){
       else errs.eDate = 'ما نقدر نوصل طلبك بالتوصيل السريع: ' + (expWhyTxt() || 'غير متاح الحين.') + ' اختر اليوم والوقت.'; }
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'الموعد اللي اخترته فات أو امتلى. اختر موعد ثاني.';
   }
-  if(who() === 'gift' && !phoneOk(val('fRPhone'))) errs.eRPhone = 'جوال المستلم لازم سعودي يبدأ بـ 05، عشان المندوب يتواصل معه';
+  // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
   if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'اكتب الحي والشارع، أو حدّد الموقع على الخريطة.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km) errs.eAddr = 'نوصل داخل الرياض بس، والموقع اللي حددته خارج الرياض.'; }
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
