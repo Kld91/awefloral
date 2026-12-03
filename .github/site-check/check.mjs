@@ -69,7 +69,8 @@ async function buy(label, pick) {
     });
     await p.waitForTimeout(500);
     await p.evaluate(() => { const s = $('#fSlot'), o = [...s.options].find(x => !x.disabled && x.value); if (o) { s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); } });
-    if (await p.$('#fAddr')) await p.fill('#fAddr', 'حي الرمال، شارع تجربة').catch(() => {});
+    // the address sits on step 2 of the 3-step checkout (hidden on step 1), so set it like typing rather than p.fill on a hidden field
+    await p.evaluate(() => { const a = $('#fAddr'); if (a) { a.value = 'حي الرمال، شارع تجربة'; a.dispatchEvent(new Event('input', { bubbles: true })); a.dispatchEvent(new Event('change', { bubbles: true })); } });
     await p.waitForTimeout(400);
     const errs = await p.evaluate(() => validate(false));
     if (Object.keys(errs).length) throw new Error('النموذج ما قبل: ' + Object.values(errs)[0]);
@@ -81,6 +82,10 @@ async function buy(label, pick) {
       got = { status: r.status, body: await r.json().catch(() => ({})) };
       await route.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'busy' }) });   // stop here: the page shows «try again», nothing was made
     });
+    // 3-step checkout: «التالي» to the delivery step, then to card & pay, like a customer (each tap checks that step's fields)
+    for (let i = 0; i < 2; i++) { const nx = await p.$('#stepNext:visible'); if (!nx) break; await nx.click(); await p.waitForTimeout(500); }
+    const step = await p.evaluate(() => (document.querySelector('#checkout') || {}).dataset ? document.querySelector('#checkout').dataset.step : '');
+    if (step && step !== '3') throw new Error('«التالي» ما وصل لخطوة الدفع (واقف على الخطوة ' + step + ')');
     const btn = await p.$('#payBtn:not([hidden])');
     if (!btn) throw new Error('زر «ادفع الآن» ما ظهر');
     await btn.click();
