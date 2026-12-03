@@ -2105,6 +2105,16 @@ function dlvToCart(){
   if(!$('#cartSheet').hidden) refresh();
 }
 function dlvPick(m){ DLV.m = m; DLV.edit = m === 'sched' && !dlvValid(); dlvSave(); dlvToCart(); paintDlv(); }
+// a tap on express before we know where it goes: ask for the spot (no tick yet), then tick it once the spot is in range. Done on the click itself,
+// because the page's refresh on «input» unticked it before «change» could react (Khalid, 3 Dec 2026: «ما قبل التوصيل السريع حتى مع تحديد موقعي»)
+document.addEventListener('click', e => { const t = e.target; if(!t || t.id !== 'fExp' || !t.checked) return; let s0; try { if(expAvail()) return; s0 = expState(); } catch(x){ return; }
+  if(!s0.show || !s0.need) return; e.preventDefault(); DLV.m = 'exp'; dlvSave();
+  if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+  else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); }
+  else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
+  xpOnWhenReady(); }, true);
+// the customer asked for express and gave the location from the express box: tick it as soon as the spot is in (Khalid, 3 Dec 2026: the tap did nothing)
+function xpOnWhenReady(n){ n = n || 0; setTimeout(() => { try { if(expAvail()){ const x = $('#fExp'); x.checked = true; DLV.m = 'exp'; dlvSave(); refresh(); paintDlv(); } else if(n < 400 && DLV.m === 'exp') xpOnWhenReady(n + 1); } catch(e){} }, 150); }
 document.addEventListener('change', e => {
   const t = e.target;
   if(t.name === 'dlvm' && t.closest('#dlvCard')){ dlvPick(t.value); if(t.value === 'sched') { const d = $('#dlvDay'); if(d) d.focus(); } return; }
@@ -2112,7 +2122,7 @@ document.addEventListener('change', e => {
   if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
   // the cart's own controls update the same choice
   if(t.id === 'fExp' && t.checked && !expAvail()){ t.checked = false; const s0 = expState(); DLV.m = 'exp'; dlvSave();   // no location yet: the tap asks for it, and express turns on once it is in range
-    if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+    if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); }
     else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); }
     else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
     return; }
@@ -2218,7 +2228,7 @@ function openCart(mode){
 }
 
 const val = id => toLatin($('#'+id).value.trim());
-const who = () => $('#whoGift').checked ? 'gift' : 'self';
+function who(){ return $('#whoGift').checked ? 'gift' : 'self'; }   // a declaration, not a const: the saved delivery choice calls it while the page is still loading (a refresh with express on blanked the page, 3 Dec 2026)
 const addrKnown = () => $('#addrKnown').checked;
 const phoneOk = p => /^(?:00966|966|0)?5\d{8}$/.test((typeof toLatin === 'function' ? toLatin(String(p)) : String(p)).replace(/\D/g, ''));
 const intlOk = p => { const s = (typeof toLatin === 'function' ? toLatin(String(p)) : String(p)).trim(), d = s.replace(/\D/g, '').replace(/^00/, ''); return /^(\+|00)[1-9]/.test(s) && !/^966/.test(d) && d.length >= 9 && d.length <= 15; };   // a buyer abroad (the recipient stays Saudi)
@@ -2956,6 +2966,7 @@ function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.datase
   $$('#cstep .bars i').forEach((b, i) => b.classList.toggle('on', i < n)); $$('#cstep .lbls span').forEach((b, i) => b.classList.toggle('on', i === n - 1));
   $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'Next: delivery' : 'Next: card & pay';
   const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
+  try { sessionStorage.setItem('awe_step', String(n)); } catch(e){}
   try { beacon('step', { value: n, ref: IAB ? 'iab' : 'web' }); } catch(e){} }
 function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []).forEach(k => { if(all[k]) out[k] = all[k]; }); return out; }
 function showStepErrs(e){ const ks = Object.keys(e); ks.forEach(k => { const el = $('#' + k); if(el){ el.hidden = false; el.textContent = Array.isArray(e[k]) ? e[k].join(' ') : e[k]; } });
@@ -2966,7 +2977,11 @@ $('#stepBack').addEventListener('click', () => setStep(STEP === 3 && sgSkip() ? 
 $('#optMore').addEventListener('click', () => { $('#checkout').classList.add('showopt'); $('#optMore').hidden = true; });
 ['#payBtn', '#sendBtn', '#copyBtn'].forEach(sel => { const b = $(sel); if(b) b.addEventListener('click', ev => {   // something in an earlier step is missing: go back there instead of an error the customer can't see
   for(const n of [1, 2]){ const e = stepErrs(n); if(Object.keys(e).length){ ev.preventDefault(); ev.stopImmediatePropagation(); setStep(n); setTimeout(() => showStepErrs(e), 60); return; } } }, true); });
-new MutationObserver(() => { if(!$('#cartSheet').hidden) setStep(1); }).observe($('#cartSheet'), { attributes: true, attributeFilter: ['hidden'] });
+// a refresh or a closed sheet keeps the customer's place: the cart opens again on the step they were on, unless an earlier step is now missing something (Khalid, 3 Dec 2026)
+function stepResume(){ let n = 1; try { n = Math.min(3, Math.max(1, +sessionStorage.getItem('awe_step') || 1)); } catch(e){}
+  for(let k = 1; k < n; k++){ if(k === 2 && sgSkip()) continue; if(Object.keys(stepErrs(k)).length){ n = k; break; } } setStep(n); }
+new MutationObserver(() => { const open = !$('#cartSheet').hidden; try { if(open) sessionStorage.setItem('awe_cartopen', '1'); else sessionStorage.removeItem('awe_cartopen'); } catch(e){} if(open) setTimeout(stepResume, 0); }).observe($('#cartSheet'), { attributes: true, attributeFilter: ['hidden'] });
+try { if(sessionStorage.getItem('awe_cartopen') && $('#cartSheet').hidden) setTimeout(() => { if(cart.length && $('#cartSheet').hidden) openCart(); }, 500); } catch(e){}
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   const errs = validate(true), first = Object.keys(errs)[0];
@@ -3646,7 +3661,7 @@ payReturn();
 pendCheck();
 document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
   if(e.target.closest('[data-xpunk]')){ const u = $('#addrUnknown'); if(u){ u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true })); } return; }
-  if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); return; }
+  if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
 document.addEventListener('DOMContentLoaded', () => { { const g = $('#iabGo'); if(g) g.addEventListener('click', iabGo); } iabBack(); });
 document.addEventListener('DOMContentLoaded', () => { if(window.MapPick){ MapPick.attach($('#mapBtn'), $('#mapOut'), () => { refresh(); paintXp(); }); if(MapPick.link()) refresh(); } });
