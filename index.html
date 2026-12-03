@@ -802,6 +802,12 @@ html[lang="en"] .ft-logo::after{display:none}
           </div>
           <span class="hint" id="unknownHint" hidden>نتواصل مع المستلم ونأخذ موقعه. التوصيل داخل الرياض بس.</span>
         </div>
+        <div class="field xp" id="expBox" hidden>
+          <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
+            <span class="xpt"><b>⚡ توصيل سريع: يطلع لك خلال ساعة</b><small>لكل أحياء الرياض · من 9 الصبح إلى 11 الليل</small></span>
+            <span class="xpf" id="expFeeL"></span></label>
+          <div class="xps" id="expMsg"></div>
+        </div>
         <div class="field" id="whenField">
           <span class="lbl">متى يوصل؟</span>
           <div class="dchips" id="dayChips" role="group" aria-label="يوم التوصيل">
@@ -820,12 +826,6 @@ html[lang="en"] .ft-logo::after{display:none}
           <button type="button" class="btn" id="mapBtn" hidden></button>
           <span id="mapOut" hidden></span>
           <span class="err" id="eAddr" hidden></span>
-        </div>
-        <div class="field xp" id="expBox" hidden>
-          <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
-            <span class="xpt"><b>⚡ توصيل سريع: يطلع لك خلال ساعة</b><small>لكل أحياء الرياض · من 9 الصبح إلى 11 الليل</small></span>
-            <span class="xpf" id="expFeeL"></span></label>
-          <div class="xps" id="expMsg"></div>
         </div>
         <div class="field" id="cardMsgField">
           <label for="fCard">رسالة الكرت <span class="free-tag">مجاني</span></label>

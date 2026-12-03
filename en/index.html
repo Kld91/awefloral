@@ -802,6 +802,12 @@ html[lang="en"] .ft-logo::after{display:none}
           </div>
           <span class="hint" id="unknownHint" hidden>We’ll contact the recipient for their location. We deliver inside Riyadh only.</span>
         </div>
+        <div class="field xp" id="expBox" hidden>
+          <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
+            <span class="xpt"><b>⚡ Express delivery: leaves within an hour</b><small>All of Riyadh · 9 am to 11 pm</small></span>
+            <span class="xpf" id="expFeeL"></span></label>
+          <div class="xps" id="expMsg"></div>
+        </div>
         <div class="field" id="whenField">
           <span class="lbl">When should it arrive?</span>
           <div class="dchips" id="dayChips" role="group" aria-label="Delivery day">
@@ -820,12 +826,6 @@ html[lang="en"] .ft-logo::after{display:none}
           <button type="button" class="btn" id="mapBtn" hidden></button>
           <span id="mapOut" hidden></span>
           <span class="err" id="eAddr" hidden></span>
-        </div>
-        <div class="field xp" id="expBox" hidden>
-          <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
-            <span class="xpt"><b>⚡ Express delivery: leaves within an hour</b><small>All of Riyadh · 9 am to 11 pm</small></span>
-            <span class="xpf" id="expFeeL"></span></label>
-          <div class="xps" id="expMsg"></div>
         </div>
         <div class="field" id="cardMsgField">
           <label for="fCard">Card message <span class="free-tag">Free</span></label>
