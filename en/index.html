@@ -1610,7 +1610,11 @@ function qrGiftPaint(){
   box.innerHTML = '<div class="sh"><div><small class="kick">' + (en ? 'A gift for you' : 'هدية لك') + '</small><h2>' + (en ? 'SAR ' + off + ' off your order from Awe Floral' : 'Off ' + off + ' ريال على طلبك من أو فلورا') + '</h2><p>'
     + (en ? 'On orders of SAR ' + min + ' or more · applied in the basket by itself' : 'على طلب من ' + min + ' ريال وفوق · ينطبق تلقائياً في السلة') + '</p></div></div><div class="grid2">'
     + L.map(p => '<a class="card" href="' + pHref(p, ck(p)) + '">' + artHTML(p.id, ck(p), 'art') + '<span class="nm">' + esc(p.name) + '</span><span class="pr"><s style="opacity:.55;font-weight:400">' + fmtN(p.price) + '</s> ' + moneyH(Math.round((p.price - off) * 100) / 100) + '</span></a>').join('')
-    + '</div>';
+    + '</div>'
+    // some recipients would rather just message us: the code goes in the message, so the shop applies it by hand
+    + '<p style="margin-top:14px;text-align:center"><a class="btn ghost" id="qrWa" target="_blank" rel="noopener" href="https://wa.me/966539804321?text=' + encodeURIComponent((en ? 'Hello, I received a gift card from Awe Floral and would like to order with my code: ' : 'السلام عليكم، وصلتني بطاقة هدية من أو فلورا وأبغى أطلب بكود الخصم: ') + cpnSaved()) + '">'
+    + (en ? 'Prefer WhatsApp? Order with your code' : 'تفضّل الواتساب؟ اطلب بكودك من هنا') + '</a></p>';
+  const wa = document.getElementById('qrWa'); if(wa) wa.onclick = () => { try { beacon('wa', { ref: 'qr' }); } catch(e){} };
   box.hidden = false;
 }
 function wBanPaint(){   // the top announcement bar carries the code while it is live
