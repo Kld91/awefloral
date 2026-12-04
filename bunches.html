@@ -923,6 +923,7 @@ const PAGE_KEY = 'bunches';
 function beacon(type, extra){
   if(!API) return;
   const body = JSON.stringify(Object.assign({ type, vid: VID, src: SRC, page: PAGE_KEY, lang: document.documentElement.lang }, type === 'order' ? adIds() : {}, extra || {}));
+  try { if(localStorage.getItem('awe_test') === '1') return; } catch(e){}   // the manager's own devices stay out of the numbers
   try { if(navigator.sendBeacon && navigator.sendBeacon(API.replace(/\/$/, '') + '/t', body)) return; } catch(e){}
   try { fetch(API.replace(/\/$/, '') + '/t', { method:'POST', body, keepalive:true, mode:'no-cors' }); } catch(e){}
 }

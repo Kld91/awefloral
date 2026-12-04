@@ -1203,8 +1203,11 @@ function gev(name, params){ try { if(window.gtag) gtag('event', name, Object.ass
 /* dashboard events: visit · view · add · checkout · order (only when API is set) */
 let VID = store.get('awe_vid'); if(!VID){ VID = Math.random().toString(36).slice(2, 12); store.set('awe_vid', VID); }
 const adIds = () => { const c = n => { try { return decodeURIComponent((document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || ''); } catch(e){ return ''; } }; return { fbp: c('_fbp'), fbc: c('_fbc') }; };   // Meta browser ids, so a paid order sent from the server matches the visit
+// the manager's own devices stay out of the numbers: open awefloral.com/?test=1 once on each (?test=0 undoes it)
+try { if(/[?&]test=1\b/.test(location.search)) localStorage.setItem('awe_test', '1'); if(/[?&]test=0\b/.test(location.search)) localStorage.removeItem('awe_test'); } catch(e){}
+const IS_TEST = (() => { try { return localStorage.getItem('awe_test') === '1'; } catch(e){ return false; } })();
 function beacon(type, extra){
-  if(!API || navigator.webdriver) return;
+  if(!API || navigator.webdriver || IS_TEST) return;
   const url = API.replace(/\/$/, '') + '/t';
   const body = JSON.stringify(Object.assign({ type, vid: VID, src: SRC, page: 'gifts', lang: document.documentElement.lang }, type === 'order' ? adIds() : {}, extra || {}));
   try { if(navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch(e){}
