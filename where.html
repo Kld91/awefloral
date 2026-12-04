@@ -151,7 +151,7 @@
       + '<button type="button" class="btn" id="mpBtn"></button><div id="mpOut"></div>'
       + '<label for="note">' + L('رقم البيت أو الدور أو أي علامة تسهّل الوصول (اختياري)', 'House number, floor or any landmark that helps (optional)') + '</label><input id="note" maxlength="150" autocomplete="off"></div>'
       + '<div class="card"><b>🗓 ' + L('متى يناسبك نوصلها؟', 'When should we deliver?') + '</b>'
-      + (canMove ? '<label for="wDay">' + L('اليوم', 'Day') + '</label><select id="wDay"></select><label for="wSlot">' + L('الوقت', 'Time') + '</label><select id="wSlot"></select>' : '<p class="sub" style="margin:0">' + L('بنتواصل معك ونتفق على الوقت.', 'We will contact you to agree on a time.') + '</p>') + '</div>'
+      + (canMove ? '<label for="wDay">' + L('اليوم', 'Day') + '</label><select id="wDay"></select><label for="wSlot">' + L('الوقت', 'Time') + '</label><select id="wSlot"></select>' : d.tlock ? '' : '<p class="sub" style="margin:0">' + L('بنتواصل معك ونتفق على الوقت.', 'We will contact you to agree on a time.') + '</p>') + '</div>'
       + '<p class="err" id="err" hidden></p><button type="button" class="btn primary" id="send" style="margin-top:16px">' + L('أرسل', 'Send') + '</button>'
       + '<p class="legal">' + L('نستخدم الموقع لتوصيل هالطلب بس.', 'We use your location only to deliver this order.') + '</p></div>';
     // the order's current day/time stays unless the customer picks another one (changing only the location is one tap)
