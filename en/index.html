@@ -1507,6 +1507,7 @@ function viewHome(){
   const seen = seenList(), L = PRODUCTS.g16111488;
   return `
   <h1 class="vh">Awe Floral · Flower shop in Riyadh · Same-day flower delivery</h1>
+  <section class="sec" id="qrGift" hidden></section>
   <div class="hero" id="hero">
     ${(() => { const LX = PRODUCTS.g20973269, NV = PRODUCTS.g96184401, sl = [
       `<a class="slide" href="#/c/A">${artHTML('g22347285','','art',true)}<div class="cap"><b>Awe Floral collection</b><span>Our florist’s designs · from ${moneyH(minA)}</span></div>`,
@@ -1542,8 +1543,12 @@ function viewHome(){
 /* discount code in the top bar: shows only while the coupon WELCOME_CODE is live in the dashboard; tapping it saves the code,
    and the cart applies it on its own (also ?c=CODE in a link, e.g. from a printed card) */
 const WELCOME_CODE = 'AWE10';
-function cpnSave(c){ try { sessionStorage.setItem('awe_cpn', c); } catch(e){} }
-function cpnSaved(){ try { return sessionStorage.getItem('awe_cpn') || ''; } catch(e){ return ''; } }
+// the code is also kept on the phone for 45 days: a card's QR code (QR…) is often used days later, after the browser was closed (Khalid, 4 Dec 2026)
+const CPN_TTL = 45 * 864e5;
+function cpnSave(c){ try { sessionStorage.setItem('awe_cpn', c); } catch(e){} try { localStorage.setItem('awe_cpn2', JSON.stringify({ c, t: Date.now() })); } catch(e){} }
+function cpnKept(){ try { const x = JSON.parse(localStorage.getItem('awe_cpn2') || 'null'); return x && x.c && Date.now() - x.t < CPN_TTL ? String(x.c) : ''; } catch(e){ return ''; } }
+function cpnForget(){ try { sessionStorage.removeItem('awe_cpn'); } catch(e){} try { localStorage.removeItem('awe_cpn2'); } catch(e){} }
+function cpnSaved(){ let c = ''; try { c = sessionStorage.getItem('awe_cpn') || ''; } catch(e){} return c || cpnKept(); }
 
 /* ---------- Instagram / Facebook in-app browser → the phone's browser, same cart ----------
    The cart lives in the in-app browser's storage, which Safari/Chrome can't see. The order system keeps it for 30 minutes
@@ -1592,9 +1597,37 @@ async function iabBack(){   // the phone's browser opened with ?ho=: bring the c
   } catch(e){}
 }
 try { const q = new URLSearchParams(location.search), c = q.get('cpn') || q.get('c'); if(c && /^[A-Za-z0-9]{3,16}$/.test(c) && /\d/.test(c)) cpnSave(c.toUpperCase()); } catch(e){}   // ?cpn=AWE10 (ads); ?c= is also the colour on product links, so only a code with a digit counts
-let WBAN = null;
+let WBAN = null, QRB = null;
+// the home page for a gift card's visitor: their own gift on top, with bouquets that qualify and the price after the discount
+// (ChatGPT's review, 4 Dec 2026: a landing that keeps the card's promise, not the general shop)
+function qrGiftPaint(){
+  const box = document.getElementById('qrGift'); if(!box) return;
+  if(!(QRB && QRB !== 'wait')){ box.hidden = true; return; }
+  const en = document.documentElement.lang === 'en', off = +QRB.v || 0, min = +QRB.min || 0;
+  const L = [...new Set([...HOT.map(id => PRODUCTS[id]), ...ALL().filter(p => 'BVL'.includes(p.cat))])].filter(p => p && avail(p) && p.cat !== 'P' && p.price >= min).slice(0, 6);
+  if(!L.length){ box.hidden = true; return; }
+  const ck = p => p.colors ? (okColors(p)[0] || p.colors[0]) : '';
+  box.innerHTML = '<div class="sh"><div><small class="kick">' + (en ? 'A gift for you' : 'هدية لك') + '</small><h2>' + (en ? 'SAR ' + off + ' off your order from Awe Floral' : 'Off ' + off + ' ريال على طلبك من أو فلورا') + '</h2><p>'
+    + (en ? 'On orders of SAR ' + min + ' or more · applied in the basket by itself' : 'على طلب من ' + min + ' ريال وفوق · ينطبق تلقائياً في السلة') + '</p></div></div><div class="grid2">'
+    + L.map(p => '<a class="card" href="' + pHref(p, ck(p)) + '">' + artHTML(p.id, ck(p), 'art') + '<span class="nm">' + esc(p.name) + '</span><span class="pr"><s style="opacity:.55;font-weight:400">' + fmtN(p.price) + '</s> ' + moneyH(Math.round((p.price - off) * 100) / 100) + '</span></a>').join('')
+    + '</div>';
+  box.hidden = false;
+}
 function wBanPaint(){   // the top announcement bar carries the code while it is live
   const el = document.getElementById('announce'); if(!el) return;
+  // a visitor from a gift card's QR page: their own code, checked once, shown on every visit until it is used or expires
+  const mine = cpnSaved();
+  if(/^QR[A-Z0-9]{4,}$/.test(mine) && typeof API === 'string' && API){
+    if(QRB === null){ QRB = 'wait';
+      fetch(API.replace(/\/$/, '') + '/pay/coupon', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ code: mine, kind:'gift' }) })
+        .then(r => r.json()).then(r => { QRB = r && r.ok && r.offer ? r.offer : false; if(r && (r.error === 'used' || r.error === 'expired' || r.error === 'unknown')) cpnForget(); wBanPaint(); })
+        .catch(() => { QRB = false; wBanPaint(); }); }
+    if(QRB && QRB !== 'wait'){ const en = document.documentElement.lang === 'en';
+      el.dataset.wb = '1';
+      qrGiftPaint();
+      el.innerHTML = '<a href="#/" id="qrBan"><span>' + (en ? '🎁 Your gift: SAR ' + QRB.v + ' off · applied by itself' : '🎁 خصم هديتك ' + QRB.v + ' ريال · ينطبق تلقائياً') + '</span><code>' + mine + '</code></a>';
+      return; }
+  }
   if(promoOn()){ el.dataset.wb = '1'; el.innerHTML = '<a href="#/c/all" id="wBan"><span>Bouquets from 149 SAR come with a free plant</span></a>'; return; }
   const show = o => { if(!o) return; const en = document.documentElement.lang === 'en';
     const off = o.t === 'pct' ? o.v + '%' : o.v + (en ? ' SAR' : ' SAR');
