@@ -500,7 +500,8 @@ html[lang="en"] .ft-logo::after{display:none}
 .gal-nav{display:none}
 @media (hover:hover){.gal-nav{display:grid;place-items:center;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;padding:0;border:0;background:rgba(255,255,255,.88);color:var(--ink,#111);font-size:22px;line-height:1;cursor:pointer}.gal-nav[hidden]{display:none}.gal-nav.prev{inset-inline-start:10px}.gal-nav.next{inset-inline-end:10px}}
 .p-head{padding:18px var(--gut) 6px}
-.ask-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(138px + var(--bot,0px));z-index:29;height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.ask-fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}.ask-fab[hidden]{display:none}.ask-fab.on-ps{z-index:61;bottom:calc(150px + var(--bot,0px))}.ask-on .ask-fab{bottom:calc(76px + var(--bot,0px))}.ask-on .ask-fab.on-ps{bottom:calc(88px + var(--bot,0px))}.ask-on .ask-tip{bottom:calc(128px + var(--bot,0px))}
+.ask-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(138px + var(--bot,0px));z-index:29;height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.ask-fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}.ask-fab[hidden]{display:none}.ask-fab.on-ps{z-index:61;bottom:calc(150px + var(--bot,0px))}.ask-on .ask-fab{bottom:calc(76px + var(--bot,0px))}.ask-on .ask-fab.on-ps{bottom:calc(88px + var(--bot,0px))}.ask-on .ask-inline{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;margin:6px 0;justify-self:start;align-self:flex-start}.ask-row{display:block;width:calc(100% - 40px);margin:10px 20px 0;text-align:start}.ask-inline[hidden]{display:none}#askSheet{z-index:56}
+.ask-tip{bottom:calc(128px + var(--bot,0px))}
 #askSheet .sbody{display:flex;flex-direction:column;gap:10px;padding:14px var(--gut) 8px;overflow-y:auto;min-height:40vh}
 .am{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:normal;word-wrap:break-word}.am.u{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}.am.a{align-self:flex-end;background:var(--soft);color:var(--ink);border-end-end-radius:4px}.am a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.am.a a.pl{display:inline-block;margin:2px 0;color:var(--accent)}.am.wait{color:var(--muted)}
 .ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gut) 8px}.ask-chips button{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
@@ -812,6 +813,7 @@ html[lang="en"] .ft-logo::after{display:none}
     <div class="sbody">
       <div class="cstep" id="cstep"><div class="bars"><i class="on"></i><i></i><i></i></div><div class="lbls"><span class="on">١ لمين</span><span>٢ التوصيل</span><span>٣ الكرت والدفع</span></div><button type="button" class="stback" id="stepBack" hidden>رجوع</button></div>
       <div id="cartLines"></div>
+      <button type="button" class="ask-inline ask-row" data-askopen="" hidden>💬 محتار أو عندك سؤال؟ اسأل المساعد</button>
       <form id="checkout" class="form" novalidate data-step="1">
         <div class="cacct" id="cartAcct" data-st="1" hidden></div>
         <div class="subhead" style="margin-inline:0" data-st="1">لمين الطلب؟</div>
@@ -866,6 +868,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <label for="fCard">رسالة الكرت <span class="free-tag">مجاني</span></label>
           <div class="ideas" id="cardIdeas"></div>
           <textarea id="fCard" maxlength="200" rows="2" placeholder="مثال: كل عام وانت بخير"></textarea>
+          <button type="button" class="ask-inline" data-askopen="اكتب لي رسالة كرت تناسب طلبي" hidden>✨ خلّ المساعد يكتبها لك</button>
           <span class="hint num" id="cardCount">0 / 200</span>
           <p class="hint cardwarn">هذا النص يُطبع كما هو على الكرت. تعليمات التغليف والورد اكتبها في خانة «ملاحظات على الطلب» تحت.</p><div class="cardprev" id="cardPrev" hidden aria-live="polite"><small>كذا بيطلع على الكرت:</small><div class="cp-card" id="cardPrevTxt" dir="auto"></div></div>
           <p class="card-note" id="plainNote" hidden>بنطبع رسالتك على كرت أو فلورا السادة. ما تبي كرت؟ اختر «بدون كرت».</p>
@@ -3814,6 +3817,7 @@ loadAvail();
   const tip = $('#askTip'); let tipShown = false; try { tipShown = !!sessionStorage.getItem('awe_ask_tip') || M.length > 0; } catch(e){}
   const openAsk = () => { if(tip) tip.hidden = true; openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; q.focus({ preventScroll: true }); }, 60); };
   if(tip){ tip.addEventListener('click', openAsk); if(!tipShown) setTimeout(() => { if(!fab.hidden && sh.hidden && $$('.sheet-wrap').every(x => x.hidden)){ tip.hidden = false; try { sessionStorage.setItem('awe_ask_tip', '1'); } catch(e){} setTimeout(() => { tip.hidden = true; }, 12000); } }, 20000); }
+  $$('[data-askopen]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { openAsk(); const t = b.dataset.askopen; if(t) send(t); }); });
   fab.addEventListener('click', () => { openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; }, 50); });
   const up = () => { const cart = $('#cartSheet'), ps2 = $('#productSheet'); fab.hidden = !!(cart && !cart.hidden) || !sh.hidden; if(fab.hidden && tip) tip.hidden = true; fab.classList.toggle('on-ps', !!(ps2 && !ps2.hidden)); };
   ['#cartSheet', '#productSheet', '#askSheet'].forEach(id => { const el = $(id); if(el) new MutationObserver(up).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
