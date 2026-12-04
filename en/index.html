@@ -501,11 +501,12 @@ html[lang="en"] .ft-logo::after{display:none}
 @media (hover:hover){.gal-nav{display:grid;place-items:center;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;padding:0;border:0;background:rgba(255,255,255,.88);color:var(--ink,#111);font-size:22px;line-height:1;cursor:pointer}.gal-nav[hidden]{display:none}.gal-nav.prev{inset-inline-start:10px}.gal-nav.next{inset-inline-end:10px}}
 .p-head{padding:18px var(--gut) 6px}
 .ask-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(138px + var(--bot,0px));z-index:29;height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.ask-fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}.ask-fab[hidden]{display:none}.ask-fab.on-ps{z-index:61;bottom:calc(150px + var(--bot,0px))}.ask-on .ask-fab{bottom:calc(76px + var(--bot,0px))}.ask-on .ask-fab.on-ps{bottom:calc(88px + var(--bot,0px))}.ask-on .ask-inline{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;margin:6px 0;justify-self:start;align-self:flex-start}.ask-row{display:block;width:calc(100% - 40px);margin:10px 20px 0;text-align:start}.ask-inline[hidden]{display:none}#askSheet{z-index:56}
+.ask-psb{display:block;margin:0 var(--gut) 8px;width:calc(100% - 2 * var(--gut))}.ask-cam{display:grid;place-items:center;width:44px;border:1px solid var(--line);border-radius:12px;font-size:20px;cursor:pointer}#askNudge{z-index:58;bottom:calc(96px + var(--bot,0px))!important;max-width:260px;border:1px solid var(--accent-soft)}.am img.uimg{display:block;max-width:180px;border-radius:10px;margin-bottom:6px}
 .ask-tip{bottom:calc(128px + var(--bot,0px))}
 #askSheet .sbody{display:flex;flex-direction:column;gap:10px;padding:14px var(--gut) 8px;overflow-y:auto;min-height:40vh}
 .am{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:normal;word-wrap:break-word}.am.u{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}.am.a{align-self:flex-end;background:var(--soft);color:var(--ink);border-end-end-radius:4px}.am a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.am.a a.pl{display:inline-block;margin:2px 0;color:var(--accent)}.am.wait{color:var(--muted)}
 .ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gut) 8px}.ask-chips button{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
-.ask-in{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px var(--gut) calc(12px + var(--bot,0px));border-top:1px solid var(--line);background:var(--paper)}.ask-in input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}.ask-in button{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}.ask-in button:disabled{opacity:.5}
+.ask-in{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:10px var(--gut) calc(12px + var(--bot,0px));border-top:1px solid var(--line);background:var(--paper)}.ask-in input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}.ask-in button{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}.ask-in button:disabled{opacity:.5}
 .ask-pcs{display:grid;gap:8px;align-self:stretch}.ask-pc{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none}.ask-pc img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft)}.ask-pc b{display:block;font-size:14px;font-weight:600;line-height:1.35}.ask-pc small{font-size:13px;color:var(--muted)}.ask-pc em{font-style:normal;font-size:13px;font-weight:600;color:#fff;background:var(--accent);border-radius:10px;padding:8px 10px;white-space:nowrap}
 .ask-acts{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}.ask-acts button,.ask-acts a{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;background:var(--accent);color:#fff}.ask-acts .sec{background:var(--soft);color:var(--ink)}.ask-acts .wa{background:#1F8F4E}.ask-done{font-size:13px;color:#1d7a4b;align-self:flex-end}
 .ask-tip{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(190px + var(--bot,0px));z-index:29;max-width:220px;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}.ask-tip[hidden]{display:none}
@@ -761,6 +762,7 @@ html[lang="en"] .ft-logo::after{display:none}
 <!-- product page -->
 <a class="wa-fab" id="waFab" href="https://wa.me/966539804321" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.7 16A7.9 7.9 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2 2.6 2.4 5 5.2 5.6l1.1-1.2-1.7-.9-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-.9-1.7z"/></svg></a>
 <button class="ask-fab" id="askFab" type="button" hidden aria-label="اسأل أو فلورا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 3.36-9 7.5 0 2.2 1.14 4.18 2.96 5.55L5 20l4.1-2.2c.93.2 1.9.3 2.9.3 4.97 0 9-3.36 9-7.5S16.97 3 12 3Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>اسألنا</span></button>
+<div class="ask-tip ask-nudge" id="askNudge" hidden role="button" tabindex="0"></div>
 <div class="ask-tip" id="askTip" hidden role="button" tabindex="0">محتار وش تختار؟ قل لي المناسبة والميزانية وأرشح لك 🌸</div>
 <div class="sheet-wrap" id="askSheet" hidden dir="ltr">
   <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="askTitle">
@@ -768,7 +770,7 @@ html[lang="en"] .ft-logo::after{display:none}
     <div class="sbody" id="askBody" aria-live="polite"><div class="am a">هلا! أساعدك تختار وأطلب لك، وأتابع طلبك وأعدّل كرتك، وأكتب لك رسالة الكرت 🌸</div></div>
     <div class="ask-chips" id="askChips"><button type="button">وش يناسب هدية لأمي؟</button><button type="button">باقة بحدود 150 ريال</button><button type="button">وين طلبي؟</button><button type="button">اكتب لي رسالة الكرت</button></div>
     <div class="ask-note">مساعد ذكي من أو فلورا. الدفع وتأكيد الطلب دايم بيدك.</div>
-    <form class="ask-in" id="askForm"><input id="askQ" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit">أرسل</button></form>
+    <form class="ask-in" id="askForm"><label class="ask-cam" title="أرسل صورة باقة"><input type="file" id="askImg" accept="image/*" hidden>📷</label><input id="askQ" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit">أرسل</button></form>
   </div>
 </div>
 <div class="sheet-wrap" id="productSheet" hidden dir="ltr">
@@ -781,6 +783,7 @@ html[lang="en"] .ft-logo::after{display:none}
       </div>
     </div>
     <div class="sbody" id="psBody"></div>
+    <button type="button" class="ask-inline ask-psb" data-askps hidden>💬 اسأل عن هالباقة: الحجم، كم تعيش، ومتى توصل</button>
     <div class="sfoot">
       <button class="btn sq" type="button" id="psAdd" aria-label="Add to basket"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 12H6.6L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M12 11.5v5M9.5 14h5"/></svg></button>
       <button class="btn grow" type="button" id="psGift">Gift</button>
@@ -3761,7 +3764,7 @@ loadAvail();
   const fmt = t => esc(t).replace(/\[([^\]]{1,80})\]\((#\/p\/[\w:-]{1,60}|https:\/\/wa\.me\/966539804321)\)/g, (m, x, u) => u[0] === '#' ? `<a class="pl" href="${u}">${x}</a>` : `<a href="${u}" target="_blank" rel="noopener">${x}</a>`).replace(/\*\*([^*]{1,80})\*\*/g, '$1').replace(/\n/g, '<br>');
   const pcard = id => { const p = PRODUCTS[id]; if(!p || !avail(p)) return ''; const ck = p.colors ? okColors(p)[0] : ''; const img = gallery(id, ck)[0] || '';
     return `<a class="ask-pc" href="#/p/${esc(id)}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span></span>'}<span><b>${esc(p.name)}</b><small>${money(p.price)}</small></span><em>شوف واطلب</em></a>`; };
-  const TAG = /\[\[(add|gift|msg|card|track|cart|wa)(?::([^\]]{0,600}))?\]\]/g;
+  const TAG = /\[\[(add|gift|msg|card|track|cart|wa|addon|food)(?::([^\]]{0,600}))?\]\]/g;
   const ordOf = id => MY.all().find(o => o.id === String(id || '').trim());
   // actions the assistant asks for: run on the customer's own device; nothing is paid or sent without their tap
   function acts(t, live){
@@ -3773,6 +3776,9 @@ loadAvail();
       else if(k === 'msg'){ if(live){ const f = $('#fCard'); if(f){ f.value = v.slice(0, 200); f.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ كتبت رسالة الكرت في طلبك</span>'); }
       else if(k === 'card'){ const i = v.indexOf('|'), o = ordOf(v.slice(0, i)), txt = v.slice(i + 1).trim().slice(0, 200); if(o && o.tok && txt) out.push(`<button type="button" data-askcard="${esc(o.tok)}" data-txt="${esc(txt)}">اعتمد تعديل الكرت</button>`); }
       else if(k === 'track'){ const o = ordOf(v); if(o && o.tok) out.push(`<a class="sec" href="${TRACK}#${encodeURIComponent(o.tok)}" target="_blank" rel="noopener">افتح صفحة الطلب</a>`); }
+      else if(k === 'addon' || k === 'food'){ const it = cart[cart.length - 1], ad = k === 'addon' ? addOf(v) : null; if(!it || (k === 'addon' && !ad)) continue;
+        if(live){ if(k === 'food') it.food = true; else it.adds = [...new Set([...(it.adds || []), v])].sort(); it.key = it.pid + '|' + (it.color || '') + '|' + (it.food ? 1 : 0) + (it.note ? '|' + it.note : '') + (it.adds && it.adds.length ? '|+' + it.adds.join(',') : ''); saveCart(); syncBadges(); try { renderCart(); refresh(); } catch(e){} }
+        out.push(`<span class="ask-done">✓ أضفت ${esc(k === 'food' ? FOOD.name : ad.ar)} لطلبك</span>`); }
       else if(k === 'cart'){ out.push('<button type="button" data-askcart>كمّل الطلب</button>'); }
       else if(k === 'wa'){ out.push(`<a class="wa" href="https://wa.me/966539804321?text=%24%7BencodeURIComponent%28v.slice%280%2C 400))}" target="_blank" rel="noopener">أرسل للفريق واتساب</a>`); }
     }
@@ -3783,13 +3789,14 @@ loadAvail();
     if(r === 'a' && !cls){ const ids = [...new Set([...String(t).matchAll(/\(#\/p\/([\w:-]{1,60})\)/g)].map(m => m[1].split('/')[0]))].slice(0, 3), h = ids.map(pcard).join(''); if(h){ const c = document.createElement('div'); c.className = 'ask-pcs'; c.innerHTML = h; body.appendChild(c); } }
     body.scrollTop = body.scrollHeight; return d; };
   M.forEach(m => add(m.r, m.t, '', false)); if(M.length) chips.hidden = true;
-  let busy = false;
+  let busy = false, PEND_IMG = '';
   async function send(t){
     t = String(t || '').trim(); if(!t || busy) return; busy = true; chips.hidden = true; q.value = '';
-    add('u', t); M.push({ r: 'u', t }); save();
+    const img = PEND_IMG; PEND_IMG = '';
+    { const d = add('u', t); if(img){ const im = document.createElement('img'); im.className = 'uimg'; im.src = img; im.alt = ''; d.prepend(im); } } M.push({ r: 'u', t: img ? '📷 ' + t : t }); save();
     const w = add('a', 'لحظة…', 'wait'); form.querySelector('button').disabled = true;
     let reply = '';
-    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: location.hash.slice(0, 60) || 'home', c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []) }) });
+    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: location.hash.slice(0, 60) || 'home', c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), img: img || undefined }) });
       const j = await r.json(); reply = (j && j.reply) || ''; } catch(e){}
     if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321) 🌸';
     w.remove(); add('a', reply, '', true); M.push({ r: 'a', t: reply }); save();
@@ -3817,6 +3824,20 @@ loadAvail();
   const tip = $('#askTip'); let tipShown = false; try { tipShown = !!sessionStorage.getItem('awe_ask_tip') || M.length > 0; } catch(e){}
   const openAsk = () => { if(tip) tip.hidden = true; openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; q.focus({ preventScroll: true }); }, 60); };
   if(tip){ tip.addEventListener('click', openAsk); if(!tipShown) setTimeout(() => { if(!fab.hidden && sh.hidden && $$('.sheet-wrap').every(x => x.hidden)){ tip.hidden = false; try { sessionStorage.setItem('awe_ask_tip', '1'); } catch(e){} setTimeout(() => { tip.hidden = true; }, 12000); } }, 20000); }
+  // moments a customer hesitates: a short nudge that opens the assistant with the question already asked
+  const nudgeEl = $('#askNudge'); let nudgeQ = '', nudgeT = 0;
+  const nudge = (txt, q, ms) => { if(!nudgeEl || !sh.hidden) return; nudgeEl.textContent = txt; nudgeQ = q; nudgeEl.hidden = false; clearTimeout(nudgeT); nudgeT = setTimeout(() => { nudgeEl.hidden = true; }, ms || 12000); };
+  if(nudgeEl) nudgeEl.addEventListener('click', () => { nudgeEl.hidden = true; openAsk(); if(nudgeQ) send(nudgeQ); });
+  document.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(!rm) return; const it = cart[+rm.dataset.rm], p = it && PRODUCTS[it.pid]; if(!p) return;
+    setTimeout(() => nudge(`شلت «${p.name}»؟ أرشح لك بديل قريب منه بسعر أقل 🌸`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
+  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; nudge('محتار؟ أكمّل الطلب عنك أو أجاوب سؤالك 🌸', 'ساعدني أكمل طلبي اللي في السلة.'); } }, 45000); };
+    ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, reset, true)); const c = $('#cartSheet'); if(c) new MutationObserver(reset).observe(c, { attributes: true, attributeFilter: ['hidden'] }); }
+  { let pt = 0, seen = new Set(); const psEl = $('#productSheet'); if(psEl) new MutationObserver(() => { clearTimeout(pt); if(!psEl.hidden && ps && ps.pid && !seen.has(ps.pid)){ const pid = ps.pid; pt = setTimeout(() => { if(!psEl.hidden && ps.pid === pid){ seen.add(pid); const p = PRODUCTS[pid]; if(p) nudge(`عندك سؤال عن «${p.name}»?`, `عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`, 10000); } }, 25000); } }).observe(psEl, { attributes: true, attributeFilter: ['hidden'] }); }
+  $$('[data-askps]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { const p = PRODUCTS[ps.pid]; openAsk(); if(p) send(`عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`); }); });
+  // a photo of a bouquet seen elsewhere: the assistant finds the closest ones on our site
+  { const fi = $('#askImg'); if(fi) fi.addEventListener('change', async () => { const f = fi.files && fi.files[0]; fi.value = ''; if(!f) return;
+    try { const bmp = await createImageBitmap(f); const k = Math.min(1, 768 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+      PEND_IMG = cv.toDataURL('image/jpeg', 0.8); send(q.value.trim() || 'وش أقرب شي لهالباقة عندكم؟'); } catch(e){ toast('ما قدرت أفتح الصورة'); } }); }
   $$('[data-askopen]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { openAsk(); const t = b.dataset.askopen; if(t) send(t); }); });
   fab.addEventListener('click', () => { openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; }, 50); });
   const up = () => { const cart = $('#cartSheet'), ps2 = $('#productSheet'); fab.hidden = !!(cart && !cart.hidden) || !sh.hidden; if(fab.hidden && tip) tip.hidden = true; fab.classList.toggle('on-ps', !!(ps2 && !ps2.hidden)); };
