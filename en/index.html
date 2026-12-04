@@ -590,6 +590,9 @@ html[lang="en"] .ft-logo::after{display:none}
 .cp.plain .pl{width:74px;height:104px;display:grid;align-content:center;gap:6px;background:#FFFDF8;border:1px solid #E6DFD3;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .cp.plain .pl b{font-size:11px;letter-spacing:.5px;color:var(--ink)}.cp.plain .pl small{font-size:9.5px;color:var(--muted)}
 .cp.plain[aria-pressed="true"] .pl{border:2px solid var(--accent)}
+.cardwarn{margin:6px 0 0;color:#8A5A00}
+.cardprev{margin-top:8px}.cardprev small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.cp-card{background:#fff;border:1px solid var(--line,#E1E7E0);border-radius:6px;width:min(220px,100%);min-height:150px;margin:0 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .card-note{font-size:12.5px;color:var(--ok,#2F7A55);margin:6px 0 0}
 .cp.own i{width:74px;height:104px;display:grid;place-items:center;font-size:30px;font-style:normal;border:1px dashed #D9D9D9;background:var(--soft)}
 .cp.own[aria-pressed="true"] i{border:2px solid var(--accent)}
@@ -844,6 +847,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="ideas" id="cardIdeas"></div>
           <textarea id="fCard" maxlength="200" rows="2" placeholder="e.g. Happy birthday, with love"></textarea>
           <span class="hint num" id="cardCount">0 / 200</span>
+          <p class="hint cardwarn">This text is printed on the card exactly as written. Put wrapping or flower instructions in the «Order notes» box below.</p><div class="cardprev" id="cardPrev" hidden aria-live="polite"><small>This is how your card will read:</small><div class="cp-card" id="cardPrevTxt" dir="auto"></div></div>
           <p class="card-note" id="plainNote" hidden>We will print your message on our plain Awe Floral card. Prefer no card? Choose «No card».</p>
         </div>
         <div class="field" id="cardField" data-st="3">
@@ -853,6 +857,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="cd-pick" id="cdPick"></div>
         </div>
         <label class="check" for="fRemind" id="remindField" data-st="3" hidden><span><input type="checkbox" id="fRemind"> Remind me of this occasion next year</span></label>
+        <div class="field" id="noteField" data-st="3"><label for="fNote">Order notes <small class="hint">Optional · not printed on the card</small></label><textarea id="fNote" maxlength="300" rows="2" placeholder="e.g. Black wrapping, red roses only, no greenery"></textarea></div>
         <details class="xtras" id="xtras" data-st="3">
           <summary>Extras: your name · discount code · company invoice</summary>
           <div class="field"><label for="fName">Your name <small class="hint">Optional</small></label><input type="text" id="fName" autocomplete="name"><span class="err" id="eName" hidden></span></div>
@@ -1545,7 +1550,7 @@ function cpnSaved(){ try { return sessionStorage.getItem('awe_cpn') || ''; } cat
    under a random id, and only that id travels in the link (no name or phone in any URL). */
 const IAB = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '');
 if(IAB) document.documentElement.classList.add('in-iab');   // Apple Pay doesn't work inside Instagram: don't advertise it there
-const HO_IDS = ['fName','fPhone','fAddr','fRName','fRPhone','fCard','fOcc','fDate','fSlot','fEmail'], HO_CHK = ['whoGift','whoSelf','fAnon','fRemind','addrKnown','addrUnknown'];
+const HO_IDS = ['fName','fPhone','fAddr','fRName','fRPhone','fCard','fNote','fOcc','fDate','fSlot','fEmail'], HO_CHK = ['whoGift','whoSelf','fAnon','fRemind','addrKnown','addrUnknown'];
 async function iabGo(){
   const b = $('#iabGo'), m = $('#iabMsg'); if(!cart.length || b.disabled) return;
   b.disabled = true; m.hidden = true;
@@ -2169,7 +2174,7 @@ function dateLabel(iso){
     if(DRAFT.who === 'gift') $('#whoGift').checked = true;
     if(DRAFT.who === 'self') $('#whoSelf').checked = true;
     if(DRAFT.addr === 'unknown') $('#addrUnknown').checked = true;
-    ['fRName','fRPhone','fCard'].forEach(id => { if(DRAFT[id]) $('#'+id).value = DRAFT[id]; });
+    ['fRName','fRPhone','fCard','fNote'].forEach(id => { if(DRAFT[id]) $('#'+id).value = DRAFT[id]; });
     if(DRAFT.occ && (OCCASIONS.some(o => o.k === DRAFT.occ) || DRAFT.occ === 'plain' || DRAFT.occ === 'none')) $('#fOcc').value = DRAFT.occ;
     if(DRAFT.remind) $('#fRemind').checked = true;
     if(DRAFT.anon && $('#fAnon')) $('#fAnon').checked = true;
@@ -2269,6 +2274,7 @@ function buildMessage(paidRef, noPay){
   const card = (occ || plain || ownCard()) ? $('#fCard').value.trim() : '';
   if(card) L.push(`Card message: «${card.replace(/[«»]/g, '"')}»`);   // our own quote marks around it stay unambiguous
   L.push(`Payment: ${$('#payBank').checked ? 'Bank transfer' : paidRef ? 'Paid online ✓ · Transaction ID ' + paidRef : $('#payTamara').checked ? 'Tamara (instalments)' : 'Apple Pay or mada link'}`);
+  { const nt = val('fNote').replace(/\s*\n\s*/g, ' · ').trim(); if(nt) L.push(`Notes: ${nt}`); }   // the customer's instructions, apart from the card text
   L.push(`Name: ${$('#fName').value.trim() || '—'}`);
   L.push(`Mobile: ${val('fPhone') || '—'}`);
   L.push(`Source: ${srcLabel()}`);
@@ -2335,7 +2341,7 @@ function refresh(){
   $('#unknownHint').hidden = !(g && !addrKnown());
   $('#addrField').hidden = g && !addrKnown();
   { const sg = sgOnly(), n = sg ? sgLine().qty : 0;
-    ['#whoField', '#cardField'].forEach(k => { const el = $(k); if(el) el.hidden = sg; });
+    ['#whoField', '#cardField', '#noteField'].forEach(k => { const el = $(k); if(el) el.hidden = sg; });
     { const w = $('#whenField'); if(w) w.hidden = sg || xo; }   // express has no day or hour to pick
     { const m = $('#cardMsgField'); if(m) m.hidden = sg || ownCard() || $('#fOcc').value === 'none'; }   // «بدون كرت»: no message box to type into and lose
     if(sg){ $('#giftFields').hidden = true; $('#addrField').hidden = true; $('#expBox').hidden = true; $('#remindField').hidden = true; }
@@ -2343,6 +2349,7 @@ function refresh(){
     if(sg) $('#sgNote').textContent = 'After you pay, your order page shows QQ codes, each a full subscription (5 vases). Send each code to its person: they design their vase, pick their address and delivery day, and enter the code at checkout. No address or delivery time needed here.'.replace('QQ', n); }
   $('#csTotal').innerHTML = moneyH(cartTotal());
   $('#cardCount').textContent = $('#fCard').value.length + ' / 200';
+  { const t = $('#fCard').value.trim(), p = $('#cardPrev'); if(p){ p.hidden = !t; $('#cardPrevTxt').textContent = t; } }
   const msg = buildMessage();
   const tot = Math.round(cartTotal()*100)/100, tmo = (PAY_ONLINE || PAY_TEST) && !!API && tmOK(tot);
   $('#payTmL').hidden = !tmo;
@@ -2365,7 +2372,7 @@ function refresh(){
   if(!$('#copyBox').hidden) $('#copyText').textContent = msg;
   validate(false);
   store.set('awe_form', JSON.stringify({ fName: $('#fName').value, fPhone: $('#fPhone').value, fAddr: $('#fAddr').value }));
-  try { sessionStorage.setItem('awe_draft', JSON.stringify({ who: who(), addr: addrKnown() ? 'known' : 'unknown', fRName: $('#fRName').value, fRPhone: $('#fRPhone').value, fCard: $('#fCard').value,
+  try { sessionStorage.setItem('awe_draft', JSON.stringify({ who: who(), addr: addrKnown() ? 'known' : 'unknown', fRName: $('#fRName').value, fRPhone: $('#fRPhone').value, fCard: $('#fCard').value, fNote: $('#fNote').value,
     occ: $('#fOcc').value, remind: $('#fRemind').checked, anon: !!($('#fAnon') && $('#fAnon').checked), pay: ($('input[name=pay]:checked') || {}).id || '' })); } catch(e){}
 }
 $('#checkout').addEventListener('input', refresh);
