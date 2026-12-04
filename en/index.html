@@ -3686,6 +3686,41 @@ document.addEventListener('DOMContentLoaded', () => { if(window.MapPick){ MapPic
 setAnnounce(); setInterval(setAnnounce, 60000);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintAll());
 beacon('visit', { ref: (document.referrer || '').slice(0, 120) });
+/* cart and order-form steps for the dashboard (Khaled, 3 Dec 2026): every +/−/remove in the cart, every field filled or
+   cleared, every «ادفع» that stops on a missing field, and what was filled when the visitor leaves. Field names only, never what was typed. */
+(() => {
+  const fid = el => el.id || el.name || '';
+  const filled = el => el.type === 'radio' || el.type === 'checkbox' ? el.checked : String(el.value || '').trim().length > 0;
+  const seen = {}, touched = new Set();   // touched: fields the visitor typed in or picked (not the ones the page fills itself)
+  const cl = $('#cartLines');
+  if(cl) cl.addEventListener('click', e => {   // capture: read the line before the cart handler changes it
+    const rm = e.target.closest('[data-rm]'), q = e.target.closest('[data-q]');
+    const it = rm ? cart[+rm.dataset.rm] : q ? cart[+q.dataset.ix] : null; if(!it) return;
+    beacon(rm ? 'cart_remove' : 'cart_qty', { pid: it.pid, ref: rm ? 'rm' : (+q.dataset.q > 0 ? '+1' : '-1'), value: cartTotal() });
+  }, true);
+  const ck = $('#checkout');
+  if(ck) ['input', 'change'].forEach(t => ck.addEventListener(t, e => { const el = e.target; if(e.isTrusted && el && fid(el)) touched.add(fid(el)); }, true));
+  if(ck) ck.addEventListener('change', e => {
+    const el = e.target; if(!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+    const k = fid(el); if(!k) return; const f = el.type === 'radio' ? (el.name + ':' + el.value) : filled(el) ? 'filled' : 'empty';
+    if(seen[k] === f) return; seen[k] = f;
+    beacon('field', { f: k, ref: f, value: cartTotal() });
+  });
+  const pb = $('#payBtn');
+  if(pb) pb.addEventListener('click', () => setTimeout(() => {   // after the pay handler has shown its messages
+    const miss = $$('#checkout .err').filter(x => !x.hidden && x.textContent.trim()).map(x => x.id);
+    if(miss.length) beacon('pay_block', { f: miss.join(','), value: cartTotal() });
+  }, 0));
+  let left = false;
+  const leave = () => {
+    if(left || !cart.length || ORDER_PAID_SEEN()) return; left = true;
+    const got = ck ? [...ck.querySelectorAll('input,select,textarea')].filter(el => touched.has(fid(el)) && el.type !== 'hidden' && (el.type === 'radio' || filled(el))).map(el => el.type === 'radio' ? el.name + ':' + (ck.querySelector(`input[name="${el.name}"]:checked`) || {}).value : fid(el)).filter((v, i, a) => v && a.indexOf(v) === i) : [];
+    beacon('leave', { f: got.join(','), value: cartTotal(), ref: $('#cartSheet') && !$('#cartSheet').hidden ? 'cart_open' : 'cart_closed' });
+  };
+  function ORDER_PAID_SEEN(){ try { return /[?&]paid=/.test(location.search); } catch(e){ return false; } }
+  addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') leave(); else left = false; });
+})();
 </script>
 
 <script>
