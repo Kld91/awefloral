@@ -2243,10 +2243,15 @@ function loadSlots(){
   }).catch(() => {});
 }
 
+// an item that ran out today leaves the basket by itself, with a short note and a way to alternatives (Khalid, 4 Dec 2026: it used to stop the whole order until the customer deleted it)
+let GONE_NOTE = null;
 function renderCart(){
+  { const out = cart.filter(i => !avail(PRODUCTS[i.pid]) || offC(i.pid, i.color));
+    if(out.length && availFresh){ cart = cart.filter(i => !out.includes(i)); saveCart(); GONE_NOTE = { at: Date.now(), names: out.map(i => (PRODUCTS[i.pid] || {}).name).filter(Boolean), cat: (PRODUCTS[out[0].pid] || {}).cat || '' }; try { beacon('rm', { ref: 'oos', n: out.length }); } catch(e){} } }
+  const goneNote = () => GONE_NOTE && Date.now() - GONE_NOTE.at < 120e3 ? `<div class="gone-note"><b>شلنا من سلتك المنتج اللي خلص اليوم${GONE_NOTE.names.length ? ': ' + esc(GONE_NOTE.names.join('، ')) : ''}</b><span>كمّل طلبك عادي، أو اختر بديل قريب منه.</span>${GONE_NOTE.cat ? `<a class="btn" href="#/c/${esc(GONE_NOTE.cat)}" data-closecart>شوف البدائل</a>` : ''}</div>` : '';
   const box = $('#cartLines'), has = cart.length > 0, gone = i => !avail(PRODUCTS[i.pid]) || offC(i.pid, i.color), bad = cart.some(gone);
   $('#checkout').hidden = !has || bad; $('#cartFoot').hidden = !has || bad;
-  if(!has){ box.innerHTML = `<div class="empty"><p>السلة فاضية.</p><a class="btn primary" href="#/c/all" data-closecart>تصفح المنتجات</a></div>`; return; }
+  if(!has){ box.innerHTML = goneNote() + `<div class="empty"><p>السلة فاضية.</p><a class="btn primary" href="#/c/all" data-closecart>تصفح المنتجات</a></div>`; return; }
   box.innerHTML = cart.map((i,ix) => `
     <div class="line${gone(i) ? ' off' : ''}">
       ${artHTML(i.pid, i.color, 'art')}
@@ -2254,6 +2259,7 @@ function renderCart(){
       <div class="r"><span>${gone(i) ? '—' : moneyH(unitPrice(i) * i.qty)}</span><button class="link" type="button" data-rm="${ix}">حذف</button></div>
     </div>`).join('') + (offerPick().off ? `<div class="sum ship"><span>${esc(offerPick().code ? 'كود الخصم ' + offerPick().code : offerPick().name)}</span><span>− ${moneyH(offerPick().off)}</span></div>` : '') + (gcPart() ? `<div class="sum ship"><span>بطاقة هدية ${esc(GC.code)}</span><span>− ${moneyH(gcPart())}</span></div>` : '') + `${expOn() ? `<div class="sum ship"><span>توصيل سريع</span><span>${expFee() ? moneyH(expFee()) : 'مجاني'}</span></div>` : (smallFee() ? `<div class="sum ship"><span>رسوم التوصيل</span><span>${moneyH(smallFee())}</span></div><p class="sf-nudge">أضف منتجات بـ ${moneyH(Math.max(0.01, Math.round((SMALL.min - smallBase()) * 100) / 100))} وتوصيلك مجاني <a href="#/c/all" data-closecart>تسوّق</a></p>` : `<div class="sum ship"><span>التوصيل داخل الرياض</span><span>مجاني</span></div>`)}${promoCart() ? (smallBase() >= PROMO.min - 0.001 ? `<div class="sum ship"><span>نبتة أقحوان بأصيص هدية</span><span>مجاني</span></div>` : smallFee() ? '' : `<p class="sf-nudge">أضف منتجات بـ ${moneyH(Math.max(0.01, Math.round((PROMO.min - smallBase()) * 100) / 100))} وتجيك نبتة أقحوان هدية <a href="#/c/all" data-closecart>تسوّق</a></p>`) : ''}<div class="sum ship"><span>المبلغ قبل الضريبة</span><span>${moneyH(cartTotal() - vatOf(cartTotal()))}</span></div><div class="sum ship"><span>ضريبة القيمة المضافة 15%</span><span>${moneyH(vatOf(cartTotal()))}</span></div><div class="sum"><span>الإجمالي <small>شامل الضريبة</small></span><span>${moneyH(cartTotal())}</span></div>` + (bad ? '<p class="cart-off">فيه منتج خلص اليوم. احذفه عشان تكمل الطلب.</p>' : upsellHTML());
   if(bad){ const g = cart.find(gone), cat = g && PRODUCTS[g.pid] ? PRODUCTS[g.pid].cat : ''; box.insertAdjacentHTML('afterbegin', `<div class="gone-note"><b>فيه منتج خلص اليوم</b><span>احذفه عشان تكمل طلبك، أو اختر بديل قريب منه.</span>${cat ? `<a class="btn" href="#/c/${esc(cat)}" data-closecart>شوف البدائل</a>` : ''}</div>`); }
+  else if(goneNote()) box.insertAdjacentHTML('afterbegin', goneNote());
   paintAll(box);
 }
 function openCart(mode){
@@ -3683,18 +3689,19 @@ function toast(t, ms){ const el = $('#toast'); el.textContent = t; el.hidden = f
 let rsT; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => paintAll(), 160); });
 
 /* availability from the order system: hide what the shop closed, show what it opened */
-let availAt = 0;
+var availFresh = false; let availAt = 0;   // the cart drops sold-out items only on a fresh list, never on yesterday's cached one
 var LEFT = {};   // products with only a few left: { key: n }
 function loadAvail(){
   if(!API || Date.now() - availAt < 20e3) return; availAt = Date.now();
   fetch(API.replace(/\/$/, '') + '/avail', { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
     if(!j || !Array.isArray(j.off)) return;
+    availFresh = true;
     LEFT = j.left && typeof j.left === 'object' ? j.left : {};
     if(!$('#productSheet').hidden) updatePs();
     const next = new Set(j.off.map(String));
     store.set('awe_off', JSON.stringify([...next]));
     if(next.size === OFF.size && [...next].every(k => OFF.has(k))) return;
-    OFF = next; menuPrune();
+    OFF = next; menuPrune(); try { if(!$('#cartSheet').hidden) renderCart(); } catch(e){}
     { const w = $('#psSame'), p = PRODUCTS[ps.pid]; if(w && p && !$('#productSheet').hidden){ w.innerHTML = sameHTML(sameOf(p)); const a = $('#psAlt'); if(a) a.innerHTML = altHTML(avail(p) ? [] : altFor(p.id)); } }   // the sheet was drawn before today's list arrived
     if(baseHash !== null){ render(baseHash); }
     // the colour on screen (from a link, or the first one) is sold out today: show one that's available
