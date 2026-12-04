@@ -500,6 +500,12 @@ html[lang="en"] .ft-logo::after{display:none}
 .gal-nav{display:none}
 @media (hover:hover){.gal-nav{display:grid;place-items:center;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;padding:0;border:0;background:rgba(255,255,255,.88);color:var(--ink,#111);font-size:22px;line-height:1;cursor:pointer}.gal-nav[hidden]{display:none}.gal-nav.prev{inset-inline-start:10px}.gal-nav.next{inset-inline-end:10px}}
 .p-head{padding:18px var(--gut) 6px}
+.ask-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(138px + var(--bot,0px));z-index:29;height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.ask-fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}.ask-fab[hidden]{display:none}.ask-fab.on-ps{z-index:61;bottom:calc(150px + var(--bot,0px))}
+#askSheet .sbody{display:flex;flex-direction:column;gap:10px;padding:14px var(--gut) 8px;overflow-y:auto;min-height:40vh}
+.am{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:normal;word-wrap:break-word}.am.u{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}.am.a{align-self:flex-end;background:var(--soft);color:var(--ink);border-end-end-radius:4px}.am a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.am.a a.pl{display:inline-block;margin:2px 0;color:var(--accent)}.am.wait{color:var(--muted)}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gut) 8px}.ask-chips button{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.ask-in{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px var(--gut) calc(12px + var(--bot,0px));border-top:1px solid var(--line);background:var(--paper)}.ask-in input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}.ask-in button{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}.ask-in button:disabled{opacity:.5}
+.ask-note{font-size:11.5px;color:var(--muted);padding:0 var(--gut) 6px;text-align:center}
 .wa-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(76px + var(--bot,0px));z-index:29;width:52px;height:52px;border-radius:50%;background:#1F8F4E;color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}.wa-fab svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8}.wa-fab[hidden]{display:none}.wa-fab.on-ps{z-index:61;bottom:calc(88px + var(--bot,0px))}
 #main:empty{min-height:100vh}
 .ps-grt{margin:6px 0 0;font-size:12.5px;color:var(--muted)}.ps-grt b{color:var(--ink);font-weight:600}
@@ -750,6 +756,16 @@ html[lang="en"] .ft-logo::after{display:none}
 
 <!-- product page -->
 <a class="wa-fab" id="waFab" href="https://wa.me/966539804321" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.7 16A7.9 7.9 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2 2.6 2.4 5 5.2 5.6l1.1-1.2-1.7-.9-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-.9-1.7z"/></svg></a>
+<button class="ask-fab" id="askFab" type="button" hidden aria-label="اسأل أو فلورا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 3.36-9 7.5 0 2.2 1.14 4.18 2.96 5.55L5 20l4.1-2.2c.93.2 1.9.3 2.9.3 4.97 0 9-3.36 9-7.5S16.97 3 12 3Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>اسألنا</span></button>
+<div class="sheet-wrap" id="askSheet" hidden dir="ltr">
+  <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="sbar"><strong id="askTitle" style="padding-inline-start:10px">اسأل أو فلورا</strong><button class="ib" type="button" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sbody" id="askBody" aria-live="polite"><div class="am a">هلا! اسألني عن الباقات والأسعار ووقت التوصيل، وأرشح لك اللي يناسبك 🌸</div></div>
+    <div class="ask-chips" id="askChips"><button type="button">وش يناسب هدية لأمي؟</button><button type="button">متى يوصل لو طلبت الحين؟</button><button type="button">باقة بحدود 150 ريال</button></div>
+    <div class="ask-note">مساعد آلي، ما يشوف طلباتك. للطلبات الموجودة راسلنا واتساب.</div>
+    <form class="ask-in" id="askForm"><input id="askQ" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit">أرسل</button></form>
+  </div>
+</div>
 <div class="sheet-wrap" id="productSheet" hidden dir="ltr">
   <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="psName">
     <div class="sbar">
@@ -3637,7 +3653,7 @@ document.addEventListener('click', e => {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target;
-  if(t.closest('#searchSheet a[href^="#/"], #menuSheet a')){ closeSheet(t.closest('.sheet-wrap')); return; }
+  if(t.closest('#searchSheet a[href^="#/"], #menuSheet a, #askSheet a[href^="#/"]')){ closeSheet(t.closest('.sheet-wrap')); return; }
   if(t.closest('[data-closecart]')){ closeSheet($('#cartSheet')); return; }
   if(t.closest('[data-close-home]')){ setP(''); closeSheet($('#productSheet')); if(BACK_TO_CART){ BACK_TO_CART = false; openCart(); } return; }
   const c = t.closest('[data-close]');
@@ -3721,6 +3737,38 @@ loadAvail();
     b.href = 'https://wa.me/966539804321?text=' + encodeURIComponent('Hello, I have a question' + (p ? ' about ' + p.name : '')); };
   ['#cartSheet', '#productSheet'].forEach(id => { const el = $(id); if(el) new MutationObserver(up).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
   addEventListener('hashchange', () => setTimeout(up, 50)); up();
+})();
+/* shopping assistant (Khalid, 4 Dec 2026): answers from the live product list and the shop's rules; never sees orders.
+   Shown only with ?ai=1 until Khalid approves it (then AI_ON = true). */
+(function(){
+  const AI_ON = false;
+  try { if(/[?&]ai=1/.test(location.search)) store.set('awe_ai', '1'); if(/[?&]ai=0/.test(location.search)) store.set('awe_ai', ''); } catch(e){}
+  if(!(AI_ON || store.get('awe_ai') === '1') || document.documentElement.lang === 'en') return;
+  const fab = $('#askFab'), sh = $('#askSheet'), body = $('#askBody'), form = $('#askForm'), q = $('#askQ'), chips = $('#askChips');
+  if(!fab || !sh) return;
+  let M = []; try { M = JSON.parse(sessionStorage.getItem('awe_ask') || '[]'); if(!Array.isArray(M)) M = []; } catch(e){ M = []; }
+  const save = () => { try { sessionStorage.setItem('awe_ask', JSON.stringify(M.slice(-20))); } catch(e){} };
+  const fmt = t => esc(t).replace(/\[([^\]]{1,80})\]\((#\/p\/[\w:-]{1,60}|https:\/\/wa\.me\/966539804321)\)/g, (m, x, u) => u[0] === '#' ? `<a class="pl" href="${u}">${x}</a>` : `<a href="${u}" target="_blank" rel="noopener">${x}</a>`).replace(/\*\*([^*]{1,80})\*\*/g, '$1').replace(/\n/g, '<br>');
+  const add = (r, t, cls) => { const d = document.createElement('div'); d.className = 'am ' + (r === 'u' ? 'u' : 'a') + (cls ? ' ' + cls : ''); if(r === 'u') d.textContent = t; else d.innerHTML = fmt(t); body.appendChild(d); body.scrollTop = body.scrollHeight; return d; };
+  M.forEach(m => add(m.r, m.t)); if(M.length) chips.hidden = true;
+  let busy = false;
+  async function send(t){
+    t = String(t || '').trim(); if(!t || busy) return; busy = true; chips.hidden = true; q.value = '';
+    add('u', t); M.push({ r: 'u', t }); save();
+    const w = add('a', 'لحظة…', 'wait'); form.querySelector('button').disabled = true;
+    let reply = '';
+    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: location.hash.slice(0, 60) || 'home' }) });
+      const j = await r.json(); reply = (j && j.reply) || ''; } catch(e){}
+    if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321) 🌸';
+    w.remove(); add('a', reply); M.push({ r: 'a', t: reply }); save();
+    busy = false; form.querySelector('button').disabled = false;
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if(b) send(b.textContent); });
+  fab.addEventListener('click', () => { openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; }, 50); });
+  const up = () => { const cart = $('#cartSheet'), ps2 = $('#productSheet'); fab.hidden = !!(cart && !cart.hidden) || !sh.hidden; fab.classList.toggle('on-ps', !!(ps2 && !ps2.hidden)); };
+  ['#cartSheet', '#productSheet', '#askSheet'].forEach(id => { const el = $(id); if(el) new MutationObserver(up).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  up();
 })();
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') loadAvail(); });
 syncBadges();
