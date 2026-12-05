@@ -2370,7 +2370,7 @@ function buildMessage(paidRef, noPay){
   const card = (occ || plain || ownCard()) ? $('#fCard').value.trim() : '';
   if(card) L.push(`Card message: «${card.replace(/[«»]/g, '"')}»`);   // our own quote marks around it stay unambiguous
   L.push(`Payment: ${$('#payBank').checked ? 'Bank transfer' : paidRef ? 'Paid online ✓ · Transaction ID ' + paidRef : $('#payTamara').checked ? 'Tamara (instalments)' : 'Apple Pay or mada link'}`);
-  { const nt = val('fNote').replace(/\s*\n\s*/g, ' · ').trim(); if(nt) L.push(`Notes: ${nt}`); }   // the customer's instructions, apart from the card text
+  { const nt = val('fNote').replace(/\s*\n\s*/g, ' · ').trim(); if(nt) L.push(NOTE_EN.src === nt && NOTE_EN.en ? `Notes: ${NOTE_EN.en}\n(${nt})` : `Notes: ${nt}`); }   // Arabic notes reach the team in English, with the original under it (Khalid, 5 Dec 2026)   // the customer's instructions, apart from the card text
   L.push(`Name: ${$('#fName').value.trim() || '—'}`);
   L.push(`Mobile: ${val('fPhone') || '—'}`);
   L.push(`Source: ${srcLabel()}`);
@@ -3103,6 +3103,15 @@ function stepResume(){ let n = 1; try { n = Math.min(3, Math.max(1, +sessionStor
   for(let k = 1; k < n; k++){ if(k === 2 && sgSkip()) continue; if(Object.keys(stepErrs(k)).length){ n = k; break; } } setStep(n); }
 new MutationObserver(() => { const open = !$('#cartSheet').hidden; try { if(open) sessionStorage.setItem('awe_cartopen', '1'); else sessionStorage.removeItem('awe_cartopen'); } catch(e){} if(open) setTimeout(stepResume, 0); }).observe($('#cartSheet'), { attributes: true, attributeFilter: ['hidden'] });
 try { if(sessionStorage.getItem('awe_cartopen') && $('#cartSheet').hidden) setTimeout(() => { if(cart.length && $('#cartSheet').hidden) openCart(); }, 500); } catch(e){}
+// the Al-Rimal team reads English only: an Arabic order note is translated as the customer types it (Khalid, 5 Dec 2026)
+var NOTE_EN = { src: '', en: '' }, noteTrP = null;
+function noteTr(){ const nt = (val('fNote') || '').replace(/\s*\n\s*/g, ' · ').trim();
+  if(!nt || !/[\u0600-\u06FF]/.test(nt)){ NOTE_EN = { src: '', en: '' }; return Promise.resolve(); }
+  if(NOTE_EN.src === nt) return noteTrP || Promise.resolve();
+  NOTE_EN = { src: nt, en: '' };
+  noteTrP = fetch('/card/tr', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: nt }) }).then(r => r.json()).then(j => { if(NOTE_EN.src === nt && j && j.en) { NOTE_EN.en = String(j.en).slice(0, 300); try { refresh(); } catch(e){} } }).catch(() => {});
+  return noteTrP; }
+{ let tt; const f = $('#fNote'); if(f){ f.addEventListener('input', () => { clearTimeout(tt); tt = setTimeout(noteTr, 1200); }); f.addEventListener('change', noteTr); } }
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   const errs = validate(true), first = Object.keys(errs)[0];
@@ -3110,6 +3119,7 @@ $('#payBtn').addEventListener('click', async () => {
   const tm = $('#payTamara').checked, email = val('fEmail');
   if(tm && TM_EMAIL && !emailOk(email)){ $('#fEmail').focus(); toast('Enter your email for Tamara'); return; }
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = tm ? 'Opening Tamara…' : 'Opening the payment page…';
+  if(val('fNote')) await Promise.race([noteTr(), new Promise(r => setTimeout(r, 4000))]);   // the English note goes into the order
   const total = Math.round(cartTotal()*100)/100, msg = buildMessage(undefined, true);
   store.set('awe_pending', JSON.stringify({ id: ORDER_ID, tok: ORDER_TOK, total, msg, items: cartItems(), at: Date.now(), lang: document.documentElement.lang, rec: myRec(true), pm: tm ? 'tamara' : 'tap' }));
   gev('pay_start', { value: total, currency:'SAR', payment_type: tm ? 'tamara' : 'tap' }); beacon('pay_start', { value: total, ref: (IAB ? 'iab' : 'web') + ':' + (tm ? 'tamara' : 'tap') });
