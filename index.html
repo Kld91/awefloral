@@ -134,8 +134,14 @@ main>*{min-width:0}
 .rvhead b{font-size:20px;color:var(--ink);font-weight:700}
 .rvtop{margin:0 var(--gut) 12px;font-size:13px;color:var(--muted)}
 .strip .rvc{flex:0 0 min(80%,300px)}
+.strip:has(.rvc){align-items:flex-start}
 .rvc{margin:0;padding:14px;border:1px solid var(--line);display:grid;gap:8px;align-content:start;background:var(--paper)}
-.rvc .rvph img{display:block;width:120px;height:120px;object-fit:cover;border:1px solid var(--line)}
+.rvc .rvph img{display:block;width:100%;height:150px;object-fit:cover;border:1px solid var(--line)}
+.rvc .rvph{order:-1;display:block}
+.rvc .rvit{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rvc .rvr{display:none}.rvc.open .rvr{display:block}
+.rvc .rvmore{justify-self:start;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;cursor:pointer}
+.rvc.open blockquote,.rvc.open .rvit{-webkit-line-clamp:unset;display:block}
 /* customer photos: shared from the gift card's page (with the customer's OK), each tagged with the product */
 .strip .ugc{flex:0 0 min(62%,230px)}
 .ugc{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
@@ -143,7 +149,7 @@ main>*{min-width:0}
 .ugc a.ugt{position:absolute;inset-inline:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:rgba(255,255,255,.95);color:#15201A;text-decoration:none;font-size:13px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .ugc a.ugt b{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ugc a.ugt span{white-space:nowrap;font-size:12.5px}
-.rvc blockquote{margin:0;font-size:14.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rvc blockquote{margin:0;font-size:14.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rvc figcaption{font-size:12.5px;color:var(--muted);line-height:1.6}
 .rvc figcaption b{color:var(--ink);font-weight:600}
 .rvc .rvok{display:block;color:#3F6E22;font-weight:600}
@@ -1498,8 +1504,8 @@ function rvTopHTML(d){
 function rvCard(v){
   const d = new Date(v.ts);
   return `<figure class="rvc">${starsHTML(v.stars)}${v.text ? `<blockquote dir="auto">${esc(v.text)}</blockquote>` : ''}${v.ph ? `<a class="rvph" href="${esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph)))}" target="_blank" rel="noopener"><img src="${esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph)))}" alt="صورة الطلب من العميل" loading="lazy" decoding="async" width="120" height="120"></a>` : ''}
-    <figcaption><b>${esc(v.name || 'عميل أو فلورا')}</b>${v.items && v.items[0] ? ' · ' + esc(v.items[0]) : ''} · ${MONTHS_AR[d.getMonth() + 1]} ${d.getFullYear()}<span class="rvok">اشترى من الموقع</span></figcaption>
-    ${v.reply ? `<p class="rvr"><b>رد أو فلورا</b><span dir="auto">${esc(v.reply)}</span></p>` : ''}</figure>`;
+    <figcaption><b>${esc(v.name || 'عميل أو فلورا')}</b> · ${MONTHS_AR[d.getMonth() + 1]} ${d.getFullYear()}${v.items && v.items[0] ? `<span class="rvit" dir="auto">${esc(v.items[0])}</span>` : ''}<span class="rvok">اشترى من الموقع</span></figcaption>
+    ${v.reply ? `<p class="rvr"><b>رد أو فلورا</b><span dir="auto">${esc(v.reply)}</span></p>` : ''}${(v.text || '').length > 110 || v.reply || (v.items && (v.items[0] || '').length > 40) ? `<button type="button" class="rvmore" onclick="var f=this.closest('.rvc');f.classList.toggle('open');this.textContent=f.classList.contains('open')?'أقل':'عرض المزيد'">عرض المزيد</button>` : ''}</figure>`;
 }
 function paintPsReviews(pid){
   const p = PRODUCTS[pid]; if(!p) return;
@@ -1705,7 +1711,7 @@ function homeAfter(){
   paintDlv(); loadSlots();
   wBanPaint();
   reviewsData().then(d => { const box = $('#rvHome'); if(!box || !d || d.count < 5 || !d.list.length) return;
-    box.innerHTML = `<div class="sh"><div><h2>آراء عملائنا</h2>${rvHeadHTML(d)}</div></div>${rvTopHTML(d)}<div class="strip">${d.list.slice(0, 10).map(rvCard).join('')}</div><p class="hint" style="margin:8px 0 0">نشكر كل من يقيّم طلبه بكود خصم على طلبه الجاي، مهما كان تقييمه.</p>`; box.hidden = false; });
+    box.innerHTML = `<div class="sh"><div><h2>آراء عملائنا</h2>${rvHeadHTML(d)}</div></div>${rvTopHTML(d)}<div class="strip">${d.list.slice(0, 10).map(rvCard).join('')}</div><p class="hint" style="margin:8px var(--gut) 0">نشكر كل من يقيّم طلبه بكود خصم على طلبه الجاي، مهما كان تقييمه.</p>`; box.hidden = false; });
   ugcPaint();
   const ws = $$('[data-ws]'); if(!ws.length) return;
   fetch('/catalog.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if(!d.closed) ws.forEach(a => { a.hidden = false; }); }).catch(() => {});
