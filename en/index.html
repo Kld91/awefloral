@@ -2411,7 +2411,7 @@ function validate(show){
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
   if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
-  else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km) errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; }
+  else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(show && window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
   if(show && errs.eBv){ const x = $('#xtras'); if(x) x.open = true; }   // the company-invoice fields sit under «إضافات»
   return errs;
