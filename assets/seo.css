@@ -357,3 +357,5 @@ html[lang="ar"] .sh h2{font-size:20px}
 .ft-logo{order:8}.ft-logo::after{display:none!important}
 /* phones: the add button stays in reach while the customer scrolls the details (visitors from Instagram ads land here) */
 @media (max-width:720px){.actions{position:sticky;bottom:0;z-index:5;background:#fff;margin-inline:-16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(0,0,0,.06)}}
+/* sold-out product: the long button text («خلصت · شوف البدائل المتوفرة») wraps inside the bar instead of pushing the page wider than the phone (5 Dec 2026) */
+@media (max-width:720px){.actions{grid-template-columns:minmax(0,1fr) auto}.actions .btn{white-space:normal;line-height:1.25;text-align:center;padding:0 12px}}
