@@ -764,14 +764,14 @@ html[lang="en"] .ft-logo::after{display:none}
 <a class="wa-fab" id="waFab" href="https://wa.me/966539804321" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.7 16A7.9 7.9 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2 2.6 2.4 5 5.2 5.6l1.1-1.2-1.7-.9-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-.9-1.7z"/></svg></a>
 <button class="ask-fab" id="askFab" type="button" hidden aria-label="اسأل أو فلورا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 3.36-9 7.5 0 2.2 1.14 4.18 2.96 5.55L5 20l4.1-2.2c.93.2 1.9.3 2.9.3 4.97 0 9-3.36 9-7.5S16.97 3 12 3Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>اسألنا</span></button>
 <div class="ask-tip ask-nudge" id="askNudge" hidden role="button" tabindex="0"></div>
-<div class="ask-tip" id="askTip" hidden role="button" tabindex="0"><b>Hi 🌸 أساعدك تختار؟</b></div>
+<div class="ask-tip" id="askTip" hidden role="button" tabindex="0"><b>أهلاً بك، أساعدك تختار؟</b></div>
 <div class="sheet-wrap" id="askSheet" hidden dir="ltr">
   <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="askTitle">
     <div class="sbar"><strong id="askTitle" style="padding-inline-start:10px">اسأل أو فلورا</strong><button class="ib" type="button" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="sbody" id="askBody" aria-live="polite"><div class="am a">هلا! أساعدك تختار وأطلب لك، وأتابع طلبك وأعدّل كرتك، وأكتب لك رسالة الكرت 🌸</div></div>
+    <div class="sbody" id="askBody" aria-live="polite"><div class="am a">أهلاً بك. أساعدك تختار الباقة المناسبة وأكمل طلبك، وأتابع طلبك الحالي، وأكتب رسالة الكرت.</div></div>
     <div class="ask-chips" id="askChips"><button type="button">وش يناسب هدية لأمي؟</button><button type="button">باقة بحدود 150 ريال</button><button type="button">وين طلبي؟</button><button type="button">اكتب لي رسالة الكرت</button></div>
     <div class="ask-note">مساعد ذكي من أو فلورا. الدفع وتأكيد الطلب دايم بيدك.</div>
-    <form class="ask-in" id="askForm"><label class="ask-cam" title="أرسل صورة باقة"><input type="file" id="askImg" accept="image/*" hidden>📷</label><input id="askQ" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit">أرسل</button></form>
+    <form class="ask-in" id="askForm"><label class="ask-cam" title="أرسل صورة باقة"><input type="file" id="askImg" accept="image/*" hidden><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label><input id="askQ" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit">أرسل</button></form>
   </div>
 </div>
 <div class="sheet-wrap" id="productSheet" hidden dir="ltr">
@@ -784,7 +784,7 @@ html[lang="en"] .ft-logo::after{display:none}
       </div>
     </div>
     <div class="sbody" id="psBody"></div>
-    <button type="button" class="ask-inline ask-psb" data-askps hidden>💬 اسأل عن هالباقة: الحجم، كم تعيش، ومتى توصل</button>
+    <button type="button" class="ask-inline ask-psb" data-askps hidden>اسأل عن هذه الباقة: الحجم، عمرها، ووقت التوصيل</button>
     <div class="sfoot">
       <button class="btn sq" type="button" id="psAdd" aria-label="Add to basket"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 12H6.6L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M12 11.5v5M9.5 14h5"/></svg></button>
       <button class="btn grow" type="button" id="psGift">Gift</button>
@@ -817,7 +817,7 @@ html[lang="en"] .ft-logo::after{display:none}
     <div class="sbody">
       <div class="cstep" id="cstep"><div class="bars"><i class="on"></i><i></i><i></i></div><div class="lbls"><span class="on">1 Who</span><span>2 Delivery</span><span>3 Card & pay</span></div><button type="button" class="stback" id="stepBack" hidden>Back</button></div>
       <div id="cartLines"></div>
-      <button type="button" class="ask-inline ask-row" data-askopen="" hidden>💬 محتار أو عندك سؤال؟ اسأل المساعد</button>
+      <button type="button" class="ask-inline ask-row" data-askopen="" hidden>عندك سؤال؟ اسأل المساعد</button>
       <form id="checkout" class="form" novalidate data-step="1">
         <div class="cacct" id="cartAcct" data-st="1" hidden></div>
         <div class="subhead" style="margin-inline:0" data-st="1">Who is it for?</div>
@@ -872,7 +872,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <label for="fCard">Card message <span class="free-tag">Free</span></label>
           <div class="ideas" id="cardIdeas"></div>
           <textarea id="fCard" maxlength="200" rows="2" placeholder="e.g. Happy birthday, with love"></textarea>
-          <button type="button" class="ask-inline" data-askopen="اكتب لي رسالة كرت تناسب طلبي" hidden>✨ خلّ المساعد يكتبها لك</button>
+          <button type="button" class="ask-inline" data-askopen="اكتب لي رسالة كرت تناسب طلبي" hidden>خلّ المساعد يكتبها لك</button>
           <span class="hint num" id="cardCount">0 / 200</span>
           <p class="hint cardwarn">This text is printed on the card exactly as written. Put wrapping or flower instructions in the «Order notes» box below.</p><div class="cardprev" id="cardPrev" hidden aria-live="polite"><small>This is how your card will read:</small><div class="cp-card" id="cardPrevTxt" dir="auto"></div></div>
           <p class="card-note" id="plainNote" hidden>We will print your message on our plain Awe Floral card. Prefer no card? Choose «No card».</p>
@@ -3805,6 +3805,7 @@ loadAvail();
     if(r === 'a' && !cls){ const ids = [...new Set([...String(t).matchAll(/\(#\/p\/([\w:-]{1,60})\)/g)].map(m => m[1].split('/')[0]))].slice(0, 3), h = ids.map(pcard).join(''); if(h){ const c = document.createElement('div'); c.className = 'ask-pcs'; c.innerHTML = h; body.appendChild(c); } }
     body.scrollTop = body.scrollHeight; return d; };
   M.forEach(m => add(m.r, m.t, '', false)); if(M.length) chips.hidden = true;
+  const pageErrs = () => [...document.querySelectorAll('#cartSheet .err')].filter(x => !x.hidden && x.offsetParent !== null && x.textContent.trim()).map(x => x.textContent.trim().slice(0, 120)).slice(0, 4);
   let busy = false, PEND_IMG = '';
   async function send(t){
     t = String(t || '').trim(); if(!t || busy) return; busy = true; chips.hidden = true; q.value = '';
@@ -3812,9 +3813,9 @@ loadAvail();
     { const d = add('u', t); if(img){ const im = document.createElement('img'); im.className = 'uimg'; im.src = img; im.alt = ''; d.prepend(im); } } M.push({ r: 'u', t: img ? '📷 ' + t : t }); save();
     const w = add('a', 'لحظة…', 'wait'); form.querySelector('button').disabled = true;
     let reply = '';
-    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: (location.hash.slice(0, 40) || 'home') + (GPT ? ' [يتصفح داخل ChatGPT: أبل باي يحتاج سفاري]' : ''), c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), img: img || undefined }) });
+    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: (location.hash.slice(0, 40) || 'home') + (GPT ? ' [يتصفح داخل ChatGPT: أبل باي يحتاج سفاري]' : ''), c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), e: pageErrs(), img: img || undefined }) });
       const j = await r.json(); reply = (j && j.reply) || ''; } catch(e){}
-    if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321) 🌸';
+    if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321).';
     w.remove(); add('a', reply, '', true); M.push({ r: 'a', t: reply }); save();
     busy = false; form.querySelector('button').disabled = false;
   }
@@ -3845,10 +3846,12 @@ loadAvail();
   const nudge = (txt, q, ms) => { if(!nudgeEl || !sh.hidden) return; nudgeEl.textContent = txt; nudgeQ = q; nudgeEl.hidden = false; clearTimeout(nudgeT); nudgeT = setTimeout(() => { nudgeEl.hidden = true; }, ms || 12000); };
   if(nudgeEl) nudgeEl.addEventListener('click', () => { nudgeEl.hidden = true; openAsk(); if(nudgeQ) send(nudgeQ); });
   document.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(!rm) return; const it = cart[+rm.dataset.rm], p = it && PRODUCTS[it.pid]; if(!p) return;
-    setTimeout(() => nudge(`شلت «${p.name}»؟ أرشح لك بديل قريب منه بسعر أقل 🌸`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
-  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; nudge('محتار؟ أكمّل الطلب عنك أو أجاوب سؤالك 🌸', 'ساعدني أكمل طلبي اللي في السلة.'); } }, 45000); };
+    setTimeout(() => nudge(`شلت «${p.name}»؟ أقدر أرشح لك بديلاً قريباً بسعر أقل`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
+  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; nudge('تحتاج مساعدة لإكمال طلبك؟', 'ساعدني أكمل طلبي اللي في السلة.'); } }, 45000); };
     ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, reset, true)); const c = $('#cartSheet'); if(c) new MutationObserver(reset).observe(c, { attributes: true, attributeFilter: ['hidden'] }); }
   { let pt = 0, seen = new Set(); const psEl = $('#productSheet'); if(psEl) new MutationObserver(() => { clearTimeout(pt); if(!psEl.hidden && ps && ps.pid && !seen.has(ps.pid)){ const pid = ps.pid; pt = setTimeout(() => { if(!psEl.hidden && ps.pid === pid){ seen.add(pid); const p = PRODUCTS[pid]; if(p) nudge(`عندك سؤال عن «${p.name}»?`, `عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`, 10000); } }, 25000); } }).observe(psEl, { attributes: true, attributeFilter: ['hidden'] }); }
+  // the order form shows an error: the assistant offers to explain exactly what is missing (twice a visit at most)
+  { let n = 0; const sn = $('#stepNext'); if(sn) sn.addEventListener('click', () => setTimeout(() => { if(n >= 2 || !pageErrs().length) return; n++; nudge('فيه شي ناقص في الطلب؟ أوضح لك', 'ظهر لي خطأ في صفحة الطلب، وش الناقص وكيف أصلحه؟', 12000); }, 350)); }
   $$('[data-askps]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { const p = PRODUCTS[ps.pid]; openAsk(); if(p) send(`عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`); }); });
   // a photo of a bouquet seen elsewhere: the assistant finds the closest ones on our site
   { const fi = $('#askImg'); if(fi) fi.addEventListener('change', async () => { const f = fi.files && fi.files[0]; fi.value = ''; if(!f) return;
