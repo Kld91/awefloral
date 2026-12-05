@@ -8,5 +8,7 @@
   "main": "_cf/site.js",
   "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none", "run_worker_first": ["/*", "!/assets/*", "!/img/*"] },
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // pull-request previews (npx wrangler preview) need this block, else every PR build fails (5 Dec 2026)
+  "previews": {}
 }

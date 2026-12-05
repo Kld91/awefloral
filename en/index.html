@@ -1582,7 +1582,10 @@ function cpnSaved(){ let c = ''; try { c = sessionStorage.getItem('awe_cpn') || 
 /* ---------- Instagram / Facebook in-app browser → the phone's browser, same cart ----------
    The cart lives in the in-app browser's storage, which Safari/Chrome can't see. The order system keeps it for 30 minutes
    under a random id, and only that id travels in the link (no name or phone in any URL). */
-const IAB = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '');
+// ChatGPT's app opens our links in its own browser, where Apple Pay fails: 4 of 7 ChatGPT visitors left the payment page unpaid vs 6 of 40 others (5 Dec 2026). Treat it like Instagram on iPhone.
+const GPT = (() => { try { const ho = /[?&]ho=/.test(location.search); if(!ho && (/[?&]utm_source=chatgpt/i.test(location.search) || /chatgpt\.com/i.test(document.referrer || ''))) sessionStorage.setItem('awe_gpt', '1');
+  return !ho && sessionStorage.getItem('awe_gpt') === '1' && /iPhone|iPad|iPod/i.test(navigator.userAgent || ''); } catch(e){ return false; } })();
+const IAB = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '') || GPT;
 if(IAB) document.documentElement.classList.add('in-iab');   // Apple Pay doesn't work inside Instagram: don't advertise it there
 const HO_IDS = ['fName','fPhone','fAddr','fRName','fRPhone','fCard','fNote','fOcc','fDate','fSlot','fEmail'], HO_CHK = ['whoGift','whoSelf','fAnon','fRemind','addrKnown','addrUnknown'];
 async function iabGo(){
@@ -1596,10 +1599,10 @@ async function iabGo(){
     id = (await r.json()).id || ''; } catch(e){}
   b.disabled = false;
   if(!id){ m.hidden = false; m.textContent = 'We couldn’t move the cart right now. Continue here with mada or Tamara.'; return; }
-  const u = new URL(location.href); u.searchParams.set('ho', id); u.hash = '';
+  const u = new URL(location.href); u.searchParams.set('ho', id); u.searchParams.delete('utm_source'); u.hash = '';
   history.replaceState(history.state, '', u.pathname + u.search + location.hash);   // the ⋯ «open in browser» menu opens this same link
   const link = u.toString();
-  track('iab_handoff', cartTotal(), cartItems()); beacon('iab_go', { value: cartTotal(), ref: /Android/i.test(navigator.userAgent) ? 'android' : 'ios' });
+  track('iab_handoff', cartTotal(), cartItems()); beacon('iab_go', { value: cartTotal(), ref: (GPT ? 'gpt-' : '') + (/Android/i.test(navigator.userAgent) ? 'android' : 'ios') });
   location.href = /Android/i.test(navigator.userAgent) ? 'intent://' + link.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(link) + ';end' : 'x-safari-' + link;
   setTimeout(() => { m.hidden = false; m.textContent = 'Browser didn’t open? Tap the ⋯ menu at the top, then “Open in browser”. Your cart will be waiting.'; }, 1200);
 }
