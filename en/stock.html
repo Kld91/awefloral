@@ -865,8 +865,8 @@ const newOrderId = () => { const d = new Date(); return 'BN-' + String(d.getMont
 let ORDER_ID = newOrderId();
 const newTok = () => { try { const b = crypto.getRandomValues(new Uint8Array(16)); return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); } catch(e){ return ''; } };
 const TRACK = 'https://www.awefloral.com/en/track.html';   // customer order-tracking page (the link holds the order’s secret key)
-const trackLink = t => t ? TRACK + '#' + t : '';
-const payLink = t => t ? TRACK + '?pay=1#' + t : '';   // the tracking page opens the payment page by itself
+const trackLink = t => t ? TRACK + '?t=' + t : '';   // ?t= not #: some apps drop the # part when a link is tapped (5 Dec 2026)
+const payLink = t => t ? TRACK + '?pay=1&t=' + t : '';   // the tracking page opens the payment page by itself
 let ORDER_TOK = newTok();
 const dotStyle = c => { const v = DOT[(c||'').toLowerCase()] || '#ccc'; return v.includes('gradient') ? `background:${v}` : `background:${v}`; };
 const origin = o => AR_ORIGIN[o] || o || '';

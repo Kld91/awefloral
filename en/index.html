@@ -1226,8 +1226,8 @@ const newOrderId = () => 'AW-' + String(now.getMonth()+1).padStart(2,'0') + Stri
 let ORDER_ID = newOrderId();
 const newTok = () => { try { const b = crypto.getRandomValues(new Uint8Array(16)); return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); } catch(e){ return ''; } };
 const TRACK = 'https://www.awefloral.com/en/track.html';   // customer order-tracking page (the link holds the order’s secret key)
-const trackLink = t => t ? TRACK + '#' + t : '';
-const payLink = t => t ? TRACK + '?pay=1#' + t : '';   // the tracking page opens the payment page by itself
+const trackLink = t => t ? TRACK + '?t=' + t : '';   // ?t= not #: some apps drop the # part when a link is tapped (5 Dec 2026)
+const payLink = t => t ? TRACK + '?pay=1&t=' + t : '';   // the tracking page opens the payment page by itself
 let ORDER_TOK = newTok();
 
 /* ---------- generative art (placeholder until real photos) ---------- */
@@ -3775,7 +3775,7 @@ loadAvail();
       else if(k === 'gift'){ const [rn, rp] = v.split('|'); if(live){ const g = $('#whoGift'); if(g && !g.checked){ g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); } const a1 = $('#fRName'), a2 = $('#fRPhone'); if(a1 && rn){ a1.value = rn.trim().slice(0, 60); a1.dispatchEvent(new Event('input', { bubbles: true })); } if(a2 && rp){ a2.value = rp.replace(/[^\d+]/g, '').slice(0, 15); a2.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ عبّيت بيانات المستلم</span>'); }
       else if(k === 'msg'){ if(live){ const f = $('#fCard'); if(f){ f.value = v.slice(0, 200); f.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ كتبت رسالة الكرت في طلبك</span>'); }
       else if(k === 'card'){ const i = v.indexOf('|'), o = ordOf(v.slice(0, i)), txt = v.slice(i + 1).trim().slice(0, 200); if(o && o.tok && txt) out.push(`<button type="button" data-askcard="${esc(o.tok)}" data-txt="${esc(txt)}">اعتمد تعديل الكرت</button>`); }
-      else if(k === 'track'){ const o = ordOf(v); if(o && o.tok) out.push(`<a class="sec" href="${TRACK}#${encodeURIComponent(o.tok)}" target="_blank" rel="noopener">افتح صفحة الطلب</a>`); }
+      else if(k === 'track'){ const o = ordOf(v); if(o && o.tok) out.push(`<a class="sec" href="${TRACK}?t=${encodeURIComponent(o.tok)}" target="_blank" rel="noopener">افتح صفحة الطلب</a>`); }
       else if(k === 'addon' || k === 'food'){ const it = cart[cart.length - 1], ad = k === 'addon' ? addOf(v) : null; if(!it || (k === 'addon' && !ad)) continue;
         if(live){ if(k === 'food') it.food = true; else it.adds = [...new Set([...(it.adds || []), v])].sort(); it.key = it.pid + '|' + (it.color || '') + '|' + (it.food ? 1 : 0) + (it.note ? '|' + it.note : '') + (it.adds && it.adds.length ? '|+' + it.adds.join(',') : ''); saveCart(); syncBadges(); try { renderCart(); refresh(); } catch(e){} }
         out.push(`<span class="ask-done">✓ أضفت ${esc(k === 'food' ? FOOD.name : ad.ar)} لطلبك</span>`); }
@@ -3868,7 +3868,7 @@ beacon('visit', { ref: (document.referrer || '').slice(0, 120) });
 (function(){
   let A = null; try { A = JSON.parse(localStorage.getItem('awe_addto') || 'null'); } catch(e){}
   if(!A || !A.t || !A.at || Date.now() - A.at > 6 * 3600e3){ try { if(A) localStorage.removeItem('awe_addto'); } catch(e){} return; }
-  const back = () => '/en/track.html#' + encodeURIComponent(A.t);
+  const back = () => '/en/track.html?t=' + encodeURIComponent(A.t);
   const restore = () => { try { const bak = localStorage.getItem('awe_cart_bak'); localStorage.setItem('awe_cart', bak || '[]'); localStorage.removeItem('awe_cart_bak'); localStorage.removeItem('awe_addto'); } catch(e){} };
   document.body.classList.add('addto');
   const st = document.createElement('style');
