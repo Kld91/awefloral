@@ -502,6 +502,7 @@ html[lang="en"] .ft-logo::after{display:none}
 .p-head{padding:18px var(--gut) 6px}
 .ask-fab{position:fixed;left:max(12px,calc(50% - var(--col)/2 + 12px));bottom:calc(138px + var(--bot,0px));z-index:29;height:44px;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.ask-fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}.ask-fab[hidden]{display:none}.ask-fab.on-ps{z-index:61;bottom:calc(150px + var(--bot,0px))}.ask-on .ask-fab{bottom:calc(76px + var(--bot,0px))}.ask-on .ask-fab.on-ps{bottom:calc(88px + var(--bot,0px))}.ask-on .ask-inline{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;margin:6px 0;justify-self:start;align-self:flex-start}.ask-row{display:block;width:calc(100% - 40px);margin:10px 20px 0;text-align:start}.ask-inline[hidden]{display:none}#askSheet{z-index:56}
 .ask-psb{display:block;margin:0 var(--gut) 8px;width:calc(100% - 2 * var(--gut))}.ask-cam{display:grid;place-items:center;width:44px;border:1px solid var(--line);border-radius:12px;font-size:20px;cursor:pointer}#askNudge{z-index:58;bottom:calc(96px + var(--bot,0px))!important;max-width:260px;border:1px solid var(--accent-soft)}.am img.uimg{display:block;max-width:180px;border-radius:10px;margin-bottom:6px}
+.gpt-note{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--bot,0px));z-index:70;display:flex;align-items:center;gap:8px;background:var(--ink,#222);color:#fff;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25)}.gpt-note span{flex:1}.gpt-note button{border:0;border-radius:10px;background:#fff;color:#111;font:inherit;font-weight:600;padding:8px 10px;white-space:nowrap;cursor:pointer}.gpt-note .x{background:transparent;color:#fff;padding:6px}
 .ask-tip{bottom:calc(128px + var(--bot,0px))}
 #askSheet .sbody{display:flex;flex-direction:column;gap:10px;padding:14px var(--gut) 8px;overflow-y:auto;min-height:40vh}
 .am{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:normal;word-wrap:break-word}.am.u{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}.am.a{align-self:flex-end;background:var(--soft);color:var(--ink);border-end-end-radius:4px}.am a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.am.a a.pl{display:inline-block;margin:2px 0;color:var(--accent)}.am.wait{color:var(--muted)}
@@ -1606,6 +1607,18 @@ async function iabGo(){
   location.href = /Android/i.test(navigator.userAgent) ? 'intent://' + link.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(link) + ';end' : 'x-safari-' + link;
   setTimeout(() => { m.hidden = false; m.textContent = 'Browser didn’t open? Tap the ⋯ menu at the top, then “Open in browser”. Your cart will be waiting.'; }, 1200);
 }
+// ChatGPT visitors on iPhone: a small note, once a session, to open the shop in Safari (Apple Pay fails inside ChatGPT); the cart goes with them
+if(GPT) setTimeout(() => { try { if(sessionStorage.getItem('awe_gpt_note')) return; sessionStorage.setItem('awe_gpt_note', '1'); } catch(e){}
+  const en = document.documentElement.lang === 'en', d = document.createElement('div');
+  d.className = 'gpt-note'; d.setAttribute('role', 'status');
+  d.innerHTML = en ? '<span>Browsing inside ChatGPT? Open the shop in Safari so Apple Pay works.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>'
+                   : '<span>فاتح الموقع من داخل ChatGPT؟ افتحه في سفاري عشان يشتغل أبل باي.</span><button type="button">افتح في سفاري</button><button type="button" class="x" aria-label="Close">✕</button>';
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.classList.contains('x')){ d.remove(); return; }
+    beacon('iab_go', { value: cartTotal(), ref: 'gpt-note' });
+    if(cart.length){ d.remove(); iabGo(); return; }
+    const u = new URL(location.href); u.searchParams.delete('utm_source'); location.href = 'x-safari-' + u.toString(); });
+  document.body.appendChild(d); setTimeout(() => d.remove(), 20000);
+}, 5000);
 async function iabBack(){   // the phone's browser opened with ?ho=: bring the cart and the form back, then open the cart
   let id = ''; try { id = new URLSearchParams(location.search).get('ho') || ''; } catch(e){}
   if(!/^[A-Za-z0-9]{16}$/.test(id)) return;
@@ -3799,7 +3812,7 @@ loadAvail();
     { const d = add('u', t); if(img){ const im = document.createElement('img'); im.className = 'uimg'; im.src = img; im.alt = ''; d.prepend(im); } } M.push({ r: 'u', t: img ? '📷 ' + t : t }); save();
     const w = add('a', 'لحظة…', 'wait'); form.querySelector('button').disabled = true;
     let reply = '';
-    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: location.hash.slice(0, 60) || 'home', c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), img: img || undefined }) });
+    try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: (location.hash.slice(0, 40) || 'home') + (GPT ? ' [يتصفح داخل ChatGPT: أبل باي يحتاج سفاري]' : ''), c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), img: img || undefined }) });
       const j = await r.json(); reply = (j && j.reply) || ''; } catch(e){}
     if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321) 🌸';
     w.remove(); add('a', reply, '', true); M.push({ r: 'a', t: reply }); save();
