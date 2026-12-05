@@ -2258,6 +2258,8 @@ function dateLabel(iso){
   $('#fDate').addEventListener('change', () => { $('#fDate').dataset.touched = '1'; const d = $('#fDate').value, i = d ? SLOTS.findIndex((x, k) => slotOpen(k, d)) : -1; if(i >= 0) $('#fSlot').selectedIndex = i; paintSlots(); });   // a new day starts at its first open hour
   // the order draft (gift, recipient, card, day, slot, payment) survives a switch between Arabic and English in the same tab
   let DRAFT = null; try { DRAFT = JSON.parse(sessionStorage.getItem('awe_draft') || 'null'); } catch(e){}
+  // a new tab (in-app browsers such as ChatGPT's reopen the page) loses sessionStorage: keep a 3-hour copy so the recipient and card text are not lost
+  if(!DRAFT){ try { const x = JSON.parse(localStorage.getItem('awe_draft') || 'null'); if(x && Date.now() - (x.t || 0) < 3 * 3600e3 && cart.length) DRAFT = x; } catch(e){} }
   if(DRAFT){
     if(DRAFT.who === 'gift') $('#whoGift').checked = true;
     if(DRAFT.who === 'self') $('#whoSelf').checked = true;
@@ -2468,6 +2470,7 @@ function refresh(){
   store.set('awe_form', JSON.stringify({ fName: $('#fName').value, fPhone: $('#fPhone').value, fAddr: $('#fAddr').value }));
   try { sessionStorage.setItem('awe_draft', JSON.stringify({ who: who(), addr: addrKnown() ? 'known' : 'unknown', fRName: $('#fRName').value, fRPhone: $('#fRPhone').value, fCard: $('#fCard').value, fNote: $('#fNote').value,
     occ: $('#fOcc').value, remind: $('#fRemind').checked, anon: !!($('#fAnon') && $('#fAnon').checked), pay: ($('input[name=pay]:checked') || {}).id || '' })); } catch(e){}
+  try { const x = JSON.parse(sessionStorage.getItem('awe_draft') || 'null'); if(x){ x.t = Date.now(); localStorage.setItem('awe_draft', JSON.stringify(x)); } } catch(e){}
 }
 $('#checkout').addEventListener('input', refresh);
 { let fs = false; $('#checkout').addEventListener('input', () => { if(fs || !cart.length) return; fs = true; beacon('form_start', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); }); }   // first keystroke in the order form, once per page
@@ -3213,7 +3216,7 @@ function paidOk(j, chg, pend){
     ORDER_ID = id; track('order', total, pend.id === id ? pend.items : null, true); beacon('order', { value: total });
   }
   if(pend.id === id && pend.rec) MY.put(Object.assign(pend.rec, { paid: true, total }));
-  cart = []; saveCart(); syncBadges(); store.set('awe_pending', ''); ORDER_ID = newOrderId(); ORDER_TOK = newTok();
+  cart = []; saveCart(); syncBadges(); store.set('awe_pending', ''); ORDER_ID = newOrderId(); ORDER_TOK = newTok(); try { localStorage.removeItem('awe_draft'); } catch(e){}
   $('#fCard').value = '';
   try { localStorage.removeItem('awe_with'); } catch(e){}
   showPay('ok', { id, total, msg, ref: j.via === 'tamara' ? 'Tamara · ' + (j.ref || '') : chg, track: trackLink(pend.id === id && pend.tok ? pend.tok : j.tok), gift: !!(pend.id === id && pend.rec && (pend.rec.rname || pend.rec.rphone)) });   // j.tok: the order system's own link, when this browser lost the pending order
@@ -3274,7 +3277,7 @@ $('#copyBtn').addEventListener('click', () => {
 $('#newOrder').addEventListener('click', () => {
   cart = []; saveCart(); syncBadges(); ORDER_ID = newOrderId(); ORDER_TOK = newTok();
   $('#trackLink').hidden = true; $('#afterSend').hidden = true; $('#copyBox').hidden = true; $('#fCard').value = '';
-  try { sessionStorage.removeItem('awe_draft'); } catch(e){} closeSheet($('#cartSheet')); toast('السلة فاضية، جاهزين لطلبك الجاي');
+  try { sessionStorage.removeItem('awe_draft'); localStorage.removeItem('awe_draft'); } catch(e){} closeSheet($('#cartSheet')); toast('السلة فاضية، جاهزين لطلبك الجاي');
 });
 $('#cartLines').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
