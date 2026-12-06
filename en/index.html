@@ -2180,7 +2180,9 @@ function paintDlv(){
     else if(expKm(g) > EXP.km) h = `<span class="no">Your location is outside the express delivery area.</span> <button type="button" class="lnk" data-dlvsched>Schedule it for tomorrow</button> · <button type="button" class="lnk" data-xpcheck="map">Change location</button>`;
     else h = `<span class="ok">✓ Reaches your location, leaves within an hour</span> · ${expFeeTxt()}<br><button type="button" class="lnk" data-xpcheck="map">Change location</button>`;
   } else if(DLV.m === 'sched'){
-    if(dlvValid() && !DLV.edit) h = `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div>`;
+    // a saved time that has passed or filled up moves to the earliest open slot (Khalid, 6 Dec 2026)
+    if(DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit){ const d0 = dlvDays()[0]; if(d0){ DLV.date = d0.d; DLV.slot = d0.ok[0]; DLV.moved = true; dlvSave(); dlvToCart(); } }
+    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">Your earlier time has passed, so we picked the earliest available time.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div>`;
     else {
       const days = dlvDays(), day = days.find(x => x.d === DLV.date), gone = DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit;
       h = (gone ? '<span class="no">The time you picked is no longer available. Please pick another.</span>' : '')
@@ -2212,7 +2214,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if(t.name === 'dlvm' && t.closest('#dlvCard')){ dlvPick(t.value); if(t.value === 'sched') { const d = $('#dlvDay'); if(d) d.focus(); } return; }
   if(t.id === 'dlvDay'){ DLV.date = t.value; DLV.slot = null; DLV.edit = true; paintDlv(); const s = $('#dlvSlot'); if(s && !s.disabled) s.focus(); return; }
-  if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
+  if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; DLV.moved = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
   // the cart's own controls update the same choice
   if(t.id === 'fExp' && t.checked && !expAvail()){ t.checked = false; const s0 = expState(); DLV.m = 'exp'; dlvSave();   // no location yet: the tap asks for it, and express turns on once it is in range
     if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); }
@@ -2224,7 +2226,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => {
   if(e.target.closest('[data-dlvsched]')){ const nx = dlvDays().find(x => x.d !== ryToday()); if(nx && !(DLV.date && DLV.date !== ryToday())){ DLV.date = nx.d; DLV.slot = null; } dlvPick('sched'); const d = $('#dlvSlot') || $('#dlvDay'); if(d) d.focus(); return; }
-  if(e.target.closest('[data-dlvchange]')){ DLV.edit = true; paintDlv(); const d = $('#dlvDay'); if(d) d.focus(); }
+  if(e.target.closest('[data-dlvchange]')){ DLV.edit = true; DLV.moved = false; paintDlv(); const d = $('#dlvDay'); if(d) d.focus(); }
 });
 // why the express choice can't be kept for this cart, in plain words (checkout)
 function expWhyTxt(){ const w = expWhen(); if(w) return w; if(who() === 'gift' && !addrKnown()) return 'Express delivery needs the recipient’s address.'; const g = expGeo(); if(!g) return 'Pin the location on the map so we can check express delivery reaches it.'; if(expKm(g) > EXP.km) return 'The location is outside the express delivery area.'; return ''; }
