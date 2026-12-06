@@ -885,6 +885,8 @@ html[lang="en"] .ft-logo::after{display:none}
           <button type="button" class="ask-inline" data-askopen="اكتب لي رسالة كرت تناسب طلبي" hidden>خلّ المساعد يكتبها لك</button>
           <span class="hint num" id="cardCount">0 / 200</span>
           <p class="hint cardwarn">This text is printed on the card exactly as written. Put wrapping or flower instructions in the «Order notes» box below.</p><div class="cardprev" id="cardPrev" hidden aria-live="polite"><small>This is how your card will read:</small><div class="cp-card" id="cardPrevTxt" dir="auto"></div></div>
+          <div id="card2Box" hidden><button type="button" class="link" id="card2Btn" aria-expanded="false">A second card with a different message? (for another bouquet in your order)</button>
+            <div id="card2In" hidden><label for="fCard2">Second card message</label><textarea id="fCard2" maxlength="200" rows="2" placeholder="e.g. Just wanted to make you happy"></textarea></div></div>
           <p class="card-note" id="plainNote" hidden>We will print your message on our plain Awe Floral card. Prefer no card? Choose «No card».</p>
         </div>
         <div class="field" id="cardField" data-st="3">
@@ -2274,6 +2276,7 @@ function dateLabel(iso){
     if(DRAFT.who === 'self') $('#whoSelf').checked = true;
     if(DRAFT.addr === 'unknown') $('#addrUnknown').checked = true;
     ['fRName','fRPhone','fCard','fNote'].forEach(id => { if(DRAFT[id]) $('#'+id).value = DRAFT[id]; });
+    if(DRAFT.fCard2){ $('#fCard2').value = DRAFT.fCard2; $('#card2In').hidden = false; }
     if(DRAFT.occ && (OCCASIONS.some(o => o.k === DRAFT.occ) || DRAFT.occ === 'plain' || DRAFT.occ === 'none')) $('#fOcc').value = DRAFT.occ;
     if(DRAFT.remind) $('#fRemind').checked = true;
     if(DRAFT.anon && $('#fAnon')) $('#fAnon').checked = true;
@@ -2380,12 +2383,17 @@ function buildMessage(paidRef, noPay){
   if(card) L.push(`Card message: «${card.replace(/[«»]/g, '"')}»`);   // our own quote marks around it stay unambiguous
   L.push(`Payment: ${$('#payBank').checked ? 'Bank transfer' : paidRef ? 'Paid online ✓ · Transaction ID ' + paidRef : $('#payTamara').checked ? 'Tamara (instalments)' : 'Apple Pay or mada link'}`);
   { const nt = val('fNote').replace(/\s*\n\s*/g, ' · ').trim(); if(nt) L.push(NOTE_EN.src === nt && NOTE_EN.en ? `Notes: ${NOTE_EN.en}\n(${nt})` : `Notes: ${nt}`); }   // Arabic notes reach the team in English, with the original under it (Khalid, 5 Dec 2026)   // the customer's instructions, apart from the card text
+  { const c2 = card2Txt(); if(c2) L.push((document.documentElement.lang === 'en' ? 'Card 2 message (put it with the second bouquet): «' : 'Card 2 message (put it with the second bouquet): «') + c2.replace(/[«»]/g, '"') + '»'); }   // two bouquets, a card each (Khalid, 6 Dec 2026)
   L.push(`Name: ${$('#fName').value.trim() || '—'}`);
   L.push(`Mobile: ${val('fPhone') || '—'}`);
   L.push(`Source: ${srcLabel()}`);
   if(ORDER_TOK) L.push('', !paidRef && !noPay && pendSame() ? `Payment link: ${payLink(ORDER_TOK)}` : `Order tracking link: ${trackLink(ORDER_TOK)}`);
   return L.join('\n');
 }
+// a second card: offered only when the order has two bouquets or more and a card with a message is on
+const cartPieces = () => cart.reduce((a, i) => a + (+i.qty || 0), 0);
+const card2On = () => cartPieces() >= 2 && !sgOnly() && !ownCard() && $('#fOcc').value !== 'none';
+const card2Txt = () => { const f = $('#fCard2'); return f && card2On() && !$('#card2In').hidden ? f.value.trim() : ''; };
 const mapLink = () => window.MapPick ? MapPick.link() : '';
 function addrLines(){
   const loc = mapLink();
@@ -2456,7 +2464,8 @@ function refresh(){
   { const sg = sgOnly(), n = sg ? sgLine().qty : 0;
     ['#whoField', '#cardField', '#noteField'].forEach(k => { const el = $(k); if(el) el.hidden = sg; });
     { const w = $('#whenField'); if(w) w.hidden = sg || xo; }   // express has no day or hour to pick
-    { const m = $('#cardMsgField'); if(m) m.hidden = sg || ownCard() || $('#fOcc').value === 'none'; }   // «بدون كرت»: no message box to type into and lose
+    { const m = $('#cardMsgField'); if(m) m.hidden = sg || ownCard() || $('#fOcc').value === 'none'; }
+    { const b = $('#card2Box'); if(b) b.hidden = !card2On(); }   // «بدون كرت»: no message box to type into and lose
     if(sg){ $('#giftFields').hidden = true; $('#addrField').hidden = true; $('#expBox').hidden = true; $('#remindField').hidden = true; }
     $('#sgNote').hidden = !sg;
     if(sg) $('#sgNote').textContent = 'After you pay, your order page shows QQ codes, each a full subscription (5 vases). Send each code to its person: they design their vase, pick their address and delivery day, and enter the code at checkout. No address or delivery time needed here.'.replace('QQ', n); }
@@ -2485,7 +2494,7 @@ function refresh(){
   if(!$('#copyBox').hidden) $('#copyText').textContent = msg;
   validate(false);
   store.set('awe_form', JSON.stringify({ fName: $('#fName').value, fPhone: $('#fPhone').value, fAddr: $('#fAddr').value }));
-  try { sessionStorage.setItem('awe_draft', JSON.stringify({ who: who(), addr: addrKnown() ? 'known' : 'unknown', fRName: $('#fRName').value, fRPhone: $('#fRPhone').value, fCard: $('#fCard').value, fNote: $('#fNote').value,
+  try { sessionStorage.setItem('awe_draft', JSON.stringify({ who: who(), addr: addrKnown() ? 'known' : 'unknown', fRName: $('#fRName').value, fRPhone: $('#fRPhone').value, fCard: $('#fCard').value, fCard2: $('#fCard2').value, fNote: $('#fNote').value,
     occ: $('#fOcc').value, remind: $('#fRemind').checked, anon: !!($('#fAnon') && $('#fAnon').checked), pay: ($('input[name=pay]:checked') || {}).id || '' })); } catch(e){}
   try { const x = JSON.parse(sessionStorage.getItem('awe_draft') || 'null'); if(x){ x.t = Date.now(); localStorage.setItem('awe_draft', JSON.stringify(x)); } } catch(e){}
 }
@@ -2547,6 +2556,7 @@ document.addEventListener('click', e => {
 });
 // card: the message is the default; the designs open from a link, «بدون كرت» hides the message
 document.addEventListener('click', e => {
+  if(e.target.closest('#card2Btn')){ const c = $('#card2In'), b = $('#card2Btn'); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); if(!c.hidden) $('#fCard2').focus(); refresh(); return; }
   if(e.target.closest('#cardPickBtn')){ const p = $('#cardPick'), b = $('#cardPickBtn'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); cardMsgField(); return; }
   if(e.target.closest('#noCardBtn')){ pickCard($('#fOcc').value === 'none' ? '' : 'none'); }
 });
@@ -3245,7 +3255,7 @@ function paidOk(j, chg, pend){
   }
   if(pend.id === id && pend.rec) MY.put(Object.assign(pend.rec, { paid: true, total }));
   cart = []; saveCart(); syncBadges(); store.set('awe_pending', ''); ORDER_ID = newOrderId(); ORDER_TOK = newTok(); try { localStorage.removeItem('awe_draft'); } catch(e){}
-  $('#fCard').value = '';
+  $('#fCard').value = ''; $('#fCard2').value = ''; $('#card2In').hidden = true;
   try { localStorage.removeItem('awe_with'); } catch(e){}
   showPay('ok', { id, total, msg, ref: j.via === 'tamara' ? 'Tamara · ' + (j.ref || '') : chg, track: trackLink(pend.id === id && pend.tok ? pend.tok : j.tok), gift: !!(pend.id === id && pend.rec && (pend.rec.rname || pend.rec.rphone)) });   // j.tok: the order system's own link, when this browser lost the pending order
 }
@@ -3304,7 +3314,7 @@ $('#copyBtn').addEventListener('click', () => {
 });
 $('#newOrder').addEventListener('click', () => {
   cart = []; saveCart(); syncBadges(); ORDER_ID = newOrderId(); ORDER_TOK = newTok();
-  $('#trackLink').hidden = true; $('#afterSend').hidden = true; $('#copyBox').hidden = true; $('#fCard').value = '';
+  $('#trackLink').hidden = true; $('#afterSend').hidden = true; $('#copyBox').hidden = true; $('#fCard').value = ''; $('#fCard2').value = ''; $('#card2In').hidden = true;
   try { sessionStorage.removeItem('awe_draft'); localStorage.removeItem('awe_draft'); } catch(e){} closeSheet($('#cartSheet')); toast('Basket cleared. Ready for your next order.');
 });
 $('#cartLines').addEventListener('click', e => {
