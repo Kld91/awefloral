@@ -1455,7 +1455,8 @@ const matches = (p, q) => norm(q).split(/\s+/).filter(Boolean).every(w => norm(p
 function inShade(p, k){ const sh = SHADES.find(x => x.k === k); return !k || !sh || (p.colors ? !!sh[p.id] : sh.kw.test(ptext(p))); }
 const rank = p => p.id === 'baby' ? 1 : (CAT_RANK[p.cat] ?? 9);
 // «مختاراتنا» (Khalid, 3 Dec 2026): the Awe Floral signature collection first, then by kind; best sellers lead inside each kind. Was: opens with what customers order most, at mixed prices (a 74 vase next to the 267 bouquet), then new items
-const HOT = ['g22347285', 'g13172017', 'lily', 'g22347332', 'g12617755', 'g7480697', 'g93735293', 'g7480694'];
+// order by what sells per 100 visitors who saw it (last 14 days to 6 Dec 2026), not by what is shown most (Khalid, 6 Dec 2026)
+const HOT = ['g91093565', 'g12617755', 'g7480697', 'g13171797', 'g22347332', 'g7480694', 'g22347285', 'g98924176', 'g12617111', 'lily'];
 const hot = p => { const i = HOT.indexOf(p.id); return i < 0 ? 99 : i; };
 function sortList(a, how){
   const pos = new Map(ALL().map((p,i) => [p.id, i]));
@@ -1536,7 +1537,7 @@ function menuPrune(){   // hide menu links to categories with nothing in stock t
 function viewHome(){
   const A = ALL().filter(p => p.cat === 'A'), newP = ALL().filter(p => isNew(p) && avail(p) && p.cat !== 'P'), plantP = ALL().filter(p => p.cat === 'P' && avail(p) && p.price >= 59).sort((a, b) => b.price - a.price).slice(0, 8),
     bestP = [...new Set([...HOT.map(id => PRODUCTS[id]), ...ALL().filter(p => 'BVL'.includes(p.cat) && p.price >= 70 && p.price <= 160).sort((a, b) => a.price - b.price)])].filter(p => p && avail(p) && p.cat !== 'P').slice(0, 10);
-  const picks = [...new Set([...['g22347285','g20973269','baby','g13171922','g22306479','g16111488'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p)).slice(0, 6);
+  const picks = [...new Set([...['g12617755','g91093565','g7480697','g20973269','g22347285','baby'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p)).slice(0, 6);
   const minA = Math.min(...A.map(p => p.price));
   const mo = new Date().getMonth() + 1, MON = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const season = SEASON_SETS.find(x => x.ms.includes(mo)), seasonP = season ? season.ids.map(id => PRODUCTS[id]).filter(avail) : [];
@@ -1551,6 +1552,7 @@ function viewHome(){
   <section class="sec" id="qrGift" hidden></section>
   <div class="hero" id="hero">
     ${(() => { const LX = PRODUCTS.g20973269, NV = PRODUCTS.g96184401, sl = [
+      PRODUCTS.g12617755 && avail(PRODUCTS.g12617755) ? `<a class="slide" href="${pHref(PRODUCTS.g12617755)}">${artHTML('g12617755','','art',true)}<div class="cap"><b>${esc(PRODUCTS.g12617755.name)}</b><span>${document.documentElement.lang === 'en' ? 'Lilies, carnations and mums' : 'ليليوم وقرنفل وكريز'} · ${moneyH(PRODUCTS.g12617755.price)}</span></div>` : '',
       `<a class="slide" href="#/c/A">${artHTML('g22347285','','art',true)}<div class="cap"><b>مجموعة أو فلورا</b><span>تنسيقات المنسّق · من ${moneyH(minA)}</span></div>`,
       newP.length && NV ? `<a class="slide" href="#/c/new">${artHTML('g96184401','','art',true)}<div class="cap"><b>جديد: كارمينا وديليا وأمارا</b><span>باقات وفازات جديدة · من ${moneyH(Math.min(...newP.map(p => p.price)))}</span></div>` : '',
       LX && avail(LX) ? `<a class="slide" href="${pHref(LX)}">${artHTML('g20973269','','art')}<div class="cap"><b>باقات الجوري الفاخرة</b><span>${esc(LX.name)} · ${moneyH(LX.price)}</span></div>` : '',
