@@ -54,6 +54,20 @@
 .dchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dchip{border:1px solid #E2E2E2;background:#fff;padding:10px 4px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}.dchip small{font-weight:400;font-size:12px;opacity:.7;min-height:1em}.dchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.dchip[aria-pressed=true] small{opacity:.85}.dchip:disabled{opacity:.4;cursor:default}#dateRow{margin-top:8px}.free-tag{font-size:11px;background:#eef6f0;color:#2F7A55;padding:1px 7px;border-radius:8px;margin-inline-start:4px}.cardtg{display:flex;justify-content:space-between}.xtras{border:1px dashed #cfcfcf;padding:10px 12px}.xtras summary{cursor:pointer;font-size:14px;color:#444;list-style-position:inside}.xtras[open] summary{margin-bottom:10px}.xtras .field{margin-bottom:10px}.iabrow{margin-top:8px}.iabrow button{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid #E2E2E2;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.iabrow small{margin-inline-start:auto;font-size:12px;opacity:.7}
 .iab{display:flex;flex-direction:column;gap:6px;margin:10px 20px 4px;padding:12px 14px;border:1px solid #e6d3a8;background:#fff8e8;border-radius:12px;font-size:14px;line-height:1.6}.iab b{font-size:15px}.iab .btn{margin-top:4px}
 .in-iab .pmk.ap{display:none}
+
+/* «بتلة» home (6 Dec 2026): one calm image, one line, fewer sections, occasions as real flower photos */
+.bh{margin:-20px 0 0}
+.bh a{position:relative;display:block;color:#fff}
+.bh .art{display:block;width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover}
+.bh-tx{position:absolute;inset:auto 0 0 0;padding:70px var(--gut) 26px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(28,24,32,.55));display:flex;flex-direction:column;gap:8px}
+.bh-tx b{font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.2px}
+.bh-tx u{font-size:15px;text-underline-offset:5px;align-self:flex-start}
+.bh-line{margin:0;padding:12px var(--gut);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink);text-align:center}
+.bh-line span{color:var(--muted);margin:0 4px}
+.occ-ph{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-inline:var(--gut)}
+.occ-ph a{flex:0 0 42%;color:var(--ink)}
+.occ-ph .art{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.occ-ph span{display:block;margin-top:8px;font-size:14px}
 </style>
 <script src="pwa.js" defer></script>
 <script src="/assets/mappick.js?v=4" defer></script>
@@ -1459,7 +1473,8 @@ const matches = (p, q) => norm(q).split(/\s+/).filter(Boolean).every(w => norm(p
 function inShade(p, k){ const sh = SHADES.find(x => x.k === k); return !k || !sh || (p.colors ? !!sh[p.id] : sh.kw.test(ptext(p))); }
 const rank = p => p.id === 'baby' ? 1 : (CAT_RANK[p.cat] ?? 9);
 // «مختاراتنا» (Khalid, 3 Dec 2026): the Awe Floral signature collection first, then by kind; best sellers lead inside each kind. Was: opens with what customers order most, at mixed prices (a 74 vase next to the 267 bouquet), then new items
-const HOT = ['g22347285', 'g13172017', 'lily', 'g22347332', 'g12617755', 'g7480697', 'g93735293', 'g7480694'];
+// «بتلة» (6 Dec 2026): the order follows what sells per 100 visitors who saw it (last 14 days), not what is shown most
+const HOT = ['g91093565', 'g12617755', 'g7480697', 'g13171797', 'g22347332', 'g7480694', 'g22347285', 'g98924176', 'g12617111', 'lily'];
 const hot = p => { const i = HOT.indexOf(p.id); return i < 0 ? 99 : i; };
 function sortList(a, how){
   const pos = new Map(ALL().map((p,i) => [p.id, i]));
@@ -1540,7 +1555,7 @@ function menuPrune(){   // hide menu links to categories with nothing in stock t
 function viewHome(){
   const A = ALL().filter(p => p.cat === 'A'), newP = ALL().filter(p => isNew(p) && avail(p) && p.cat !== 'P'), plantP = ALL().filter(p => p.cat === 'P' && avail(p) && p.price >= 59).sort((a, b) => b.price - a.price).slice(0, 8),
     bestP = [...new Set([...HOT.map(id => PRODUCTS[id]), ...ALL().filter(p => 'BVL'.includes(p.cat) && p.price >= 70 && p.price <= 160).sort((a, b) => a.price - b.price)])].filter(p => p && avail(p) && p.cat !== 'P').slice(0, 10);
-  const picks = [...new Set([...['g22347285','g20973269','baby','g13171922','g22306479','g16111488'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p)).slice(0, 6);
+  const picks = [...new Set([...['g22347285','g20973269','baby','g13171922','g22306479','g16111488'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p)).slice(0, 4);
   const minA = Math.min(...A.map(p => p.price));
   const mo = new Date().getMonth() + 1, MON = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const season = SEASON_SETS.find(x => x.ms.includes(mo)), seasonP = season ? season.ids.map(id => PRODUCTS[id]).filter(avail) : [];
@@ -1553,35 +1568,16 @@ function viewHome(){
   return `
   <h1 class="vh">أو فلورا · محل ورد في الرياض · توصيل ورد نفس اليوم</h1>
   <section class="sec" id="qrGift" hidden></section>
-  <div class="hero" id="hero">
-    ${(() => { const LX = PRODUCTS.g20973269, NV = PRODUCTS.g96184401, sl = [
-      `<a class="slide" href="#/c/A">${artHTML('g22347285','','art',true)}<div class="cap"><b>مجموعة أو فلورا</b><span>تنسيقات المنسّق · من ${moneyH(minA)}</span></div>`,
-      newP.length && NV ? `<a class="slide" href="#/c/new">${artHTML('g96184401','','art',true)}<div class="cap"><b>جديد: كارمينا وديليا وأمارا</b><span>باقات وفازات جديدة · من ${moneyH(Math.min(...newP.map(p => p.price)))}</span></div>` : '',
-      LX && avail(LX) ? `<a class="slide" href="${pHref(LX)}">${artHTML('g20973269','','art')}<div class="cap"><b>باقات الجوري الفاخرة</b><span>${esc(LX.name)} · ${moneyH(LX.price)}</span></div>` : '',
-      L && avail(L) ? `<a class="slide" href="${pHref(L)}"><img class="art" src="/img/s/lilies-white.webp" alt="${esc(L.name)}" loading="lazy" decoding="async"><div class="cap"><b>${esc(L.name)}</b><span>جاهزة على الطاولة من أول ما توصل · ${moneyH(L.price)}</span></div>` : '',
-      plantP.length ? `<a class="slide" href="#/c/P">${artHTML(plantP[0].id,'','art',true)}<div class="cap"><b>جديد: نباتات طبيعية</b><span>أنثوريوم ومونستيرا وأحواض صبار · من ${moneyH(Math.min(...plantP.map(p => p.price)))}</span></div>` : '',
-      `<a class="slide" href="#/sub"><img class="art" src="/img/p/sub-2-1.webp" alt="" loading="lazy" decoding="async"><div class="cap"><b>الاشتراك الأسبوعي</b><span>5 فازات على 5 أسابيع، تدفع 4</span></div>`].filter(Boolean);
-      return sl.map((h, i) => h + `<i>${i + 1} / ${sl.length}</i></a>`).join(''); })()}
-  </div>
-  <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">كيف تبي نوصل طلبك؟</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>توصيل سريع</b><small>يطلع خلال ساعة</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>حدد موعد التوصيل</b><small>اختر اليوم والفترة</small></span></label></div>
-    <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
+  <div class="bh" id="hero">${(() => { const H = PRODUCTS.g12617755 && avail(PRODUCTS.g12617755) ? 'g12617755' : 'g22347285';
+    return `<a href="${pHref(PRODUCTS[H])}">${artHTML(H, '', 'art', true)}<span class="bh-tx"><b>ورد اليوم، يوصل اليوم</b><u>تسوّق الباقات</u></span></a>`; })()}</div>
+  <p class="bh-line">⚡ توصيل سريع خلال ساعة داخل الرياض <span>·</span> أو اختر موعدك في السلة</p>
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">الأكثر طلباً</small><h2>اختيارات عملائنا</h2><p>باقات وفازات توصل اليوم · من ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">عرض الكل</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  ${newP.length ? `<section class="sec"><div class="sh"><div><small class="kick">وصل حديثاً</small><h2>جديدنا</h2><p>باقات وفازات جديدة من المنسّق</p></div><a class="more" href="#/c/new">عرض الكل</a></div><div class="strip">${newP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>شاهدتها مؤخراً</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec"><div class="sh"><div><h2>مختارات المنسّق</h2><p>اللي نرشحه هالأسبوع</p></div></div><div class="grid2">${picks.map(p => cardHTML(p)).join('')}</div></section>
   <section class="sec" id="rvHome" hidden></section>
   <section class="sec" id="ugcHome" hidden></section>
   <section class="sec"><div class="sh"><div><h2>وش المناسبة؟</h2><p>ومعها كرت الإهداء، 14 تصميم</p></div><a class="more" href="#/occ">كل المناسبات</a></div>
-    <div class="occ occ-cards">${occ.map(([k]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}"><img class="art" src="${cardImg(o)}" ${cardErr(o)} alt="كرت ${esc(o.card)}" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
-  <section class="sec"><div class="sh"><div><h2>تسوّق حسب النوع</h2></div><a class="more" href="#/c/all">كل المنتجات</a></div>
-    <div class="types">${types.map(([u, n, id, ck]) => `<a href="${u}">${artHTML(id, ck, 'art')}<span>${n}</span></a>`).join('')}</div></section>
-  ${seasonP.length ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  <section class="sec"><div class="sh"><div><h2>مجموعة أو فلورا</h2><p>تنسيقات المنسّق</p></div><a class="more" href="#/c/A">عرض الكل</a></div><div class="strip">${A.map(p => cardHTML(p)).join('')}</div></section>
-  ${plantP.length ? `<section class="sec"><div class="sh"><div><small class="kick">جديد</small><h2>نباتات</h2><p>نباتات طبيعية في أصيص، توصل لباب البيت</p></div><a class="more" href="#/c/P">عرض الكل</a></div><div class="strip">${plantP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  <a class="promo" href="#/sub"><span class="pt"><b>ورد جديد كل أسبوع</b><span>اشتراك أسبوعي: 5 فازات على 5 أسابيع، تدفع 4.</span><em>اعرف أكثر ←</em></span><img class="art" src="/img/p/sub-3-1s.webp" alt="" loading="lazy" decoding="async" width="112" height="140"></a>
-  ${inSeason.length ? `<section class="sec"><div class="sh"><div><small class="kick">في موسمه الحين</small><h2>ورد ${MON[mo]}</h2><p>يكون في أحلى حالاته هالشهر</p></div><a class="more" href="/flowers/">دليل الورد</a></div><div class="strip">${inSeason.map(f => `<a class="card" href="/flowers/${f.k}.html"><img class="art" src="${f.i}" alt="${esc(f.n)}" loading="lazy" decoding="async" width="240" height="240"><span class="nm">${esc(f.n)}</span><span class="op">${esc(f.m)}</span></a>`).join('')}</div></section>` : ''}
-  <section class="sec"><div class="sh"><div><h2>نسّقها بنفسك</h2><p>شوف وش في التنسيق، واطلب نفس الورد</p></div><a class="more" href="/styling/">عرض الكل</a></div><div class="strip"><a class="card" href="/styling/gloriosa-white-vase.html"><img class="art" src="/img/s/gloriosa-s.webp" alt="جلوريوسا وعشب ناعم في فازة بيضاء" loading="lazy" decoding="async" width="240" height="240"><span class="nm">جلوريوسا وعشب ناعم في فازة بيضاء</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/lily-thistle-bowl.html"><img class="art" src="/img/s/lily-echinops-s.webp" alt="ليليوم أبيض مع شوك كروي" loading="lazy" decoding="async" width="240" height="240"><span class="nm">ليليوم أبيض مع شوك كروي</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/spider-gerbera-bowl.html"><img class="art" src="/img/s/spider-gerbera-s.webp" alt="جربيرا سبايدر وردي مع سيلوزيا وتوت" loading="lazy" decoding="async" width="240" height="240"><span class="nm">جربيرا سبايدر وردي مع سيلوزيا وتوت</span><span class="op">3 أنواع ورد</span></a><a class="card" href="/styling/pink-celosia-grass.html"><img class="art" src="/img/s/celosia-pink-s.webp" alt="سيلوزيا وردي مع عشب منفوش" loading="lazy" decoding="async" width="240" height="240"><span class="nm">سيلوزيا وردي مع عشب منفوش</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/white-stock-vase.html"><img class="art" src="/img/s/stock-white-s.webp" alt="ماثيولا بيضاء مع أوراق ناعمة" loading="lazy" decoding="async" width="240" height="240"><span class="nm">ماثيولا بيضاء مع أوراق ناعمة</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/autumn-grasses-vase.html"><img class="art" src="/img/s/grasses-autumn-s.webp" alt="أعشاب الخريف مع سيلوزيا برتقالي" loading="lazy" decoding="async" width="240" height="240"><span class="nm">أعشاب الخريف مع سيلوزيا برتقالي</span><span class="op">3 أنواع ورد</span></a><a class="card" href="/styling/pink-roses-greens.html"><img class="art" src="/img/s/pink-roses-s.webp" alt="جوري وردي مع أغصان خضراء خفيفة" loading="lazy" decoding="async" width="240" height="240"><span class="nm">جوري وردي مع أغصان خضراء خفيفة</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/burgundy-calla-grasses.html"><img class="art" src="/img/s/calla-burgundy-s.webp" alt="كالا عنابي مع أعشاب وأوراق حمراء" loading="lazy" decoding="async" width="240" height="240"><span class="nm">كالا عنابي مع أعشاب وأوراق حمراء</span><span class="op">4 أنواع ورد</span></a><a class="card" href="/styling/coral-tulips-vase.html"><img class="art" src="/img/s/tulips-coral-s.webp" alt="توليب مرجاني مع زهور غامقة" loading="lazy" decoding="async" width="240" height="240"><span class="nm">توليب مرجاني مع زهور غامقة</span><span class="op">نوعين ورد</span></a><a class="card" href="/styling/single-green-hydrangea.html"><img class="art" src="/img/s/hydrangea-green-s.webp" alt="غصن هدرنجا أخضر واحد" loading="lazy" decoding="async" width="240" height="240"><span class="nm">غصن هدرنجا أخضر واحد</span><span class="op">نوع ورد واحد</span></a></div></section>
+    <div class="occ-ph">${occ.map(([k, id, ck]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}">${artHTML(id, ck, 'art')}<span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
   <section class="sec"><div class="sh"><div><h2>كيف نجهّز هديتك</h2><p>نجهّز أقسام الورد الطازج في سوبرماركتات الرياض.</p></div></div><ol class="steps"><li>اختر المنتج والكرت ويوم التوصيل</li>${PAY_ONLINE ? '<li>ادفع من الموقع بمدى أو Apple Pay أو تمارا</li>' : '<li>أرسل الطلب على الواتساب، وادفع بالرابط أو بالتحويل</li>'}<li>نجهّزه من ورد طازج، وتشوف صورته قبل يطلع</li><li>نوصله في الموعد. ما تعرف عنوان المستلم؟ نتواصل معه</li></ol></section>`;
 }
 /* the Riyadh wholesale card shows only while that ordering is open */
