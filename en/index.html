@@ -265,6 +265,9 @@ textarea{resize:vertical;min-height:76px}
 .seg label:has(input:checked){border-color:var(--ink)}
 .seg input,.check input{accent-color:var(--accent);margin:0}
 .hint{font-size:12.5px;color:var(--muted)}
+#unkFix{display:block;margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start}#unkFix[hidden]{display:none}
+.unk-pay{margin:0 0 10px;padding:10px 12px;background:#F3F6F2;border-radius:8px;color:var(--ink);font-size:13.5px;line-height:1.6}.unk-pay[hidden]{display:none}
+.pay-iab{font-size:13.5px;color:var(--ink);margin:6px 0}
 .err{font-size:12.5px;font-weight:600;color:var(--rose)}
 .xpc{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #E8C547;background:#FFFBEA;cursor:pointer}
 .xpc:has(input:checked){border-color:var(--ink);background:#FFF4C2}.xpc input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
@@ -833,7 +836,7 @@ html[lang="en"] .ft-logo::after{display:none}
             <label><input type="radio" name="who" id="whoSelf" value="self"> For me</label>
           </div>
         </div>
-        <div class="field" data-st="1"><label for="fPhone">Your mobile</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx or +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
+        <div class="field" data-st="3"><label for="fPhone">Your mobile</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx or +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
         <p class="sg-note" id="sgNote" data-st="1" hidden></p>
         <div id="giftFields" class="form" style="padding:0" data-st="1" hidden>
           <div class="rcpts" id="rcpts" hidden></div>
@@ -855,6 +858,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <button type="button" class="btn" id="mapBtn" hidden></button>
           <span id="mapOut" hidden></span>
           <span class="err" id="eAddr" hidden></span>
+          <button type="button" class="lnk" id="unkFix" hidden>I don't know the recipient's address, contact them</button>
         </div>
         <div class="field xp" id="expBox" data-st="2" hidden>
           <label class="xpc" for="fExp"><input type="checkbox" id="fExp">
@@ -932,6 +936,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <button class="btn" type="button" id="newOrder">New order</button>
         </div>
         <div class="box" id="copyBox" data-st="3" hidden><b>Order text</b><pre id="copyText"></pre></div>
+        <div data-st="3"><p class="hint unk-pay" id="unkPayNote" hidden>We'll contact the recipient to confirm the address and time before delivery. If they don't answer, we'll get back to you.</p></div>
         <div class="trust-box" data-st="3">
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Arrived damaged or wrong?</b> We replace it or refund you in full · <a href="/en/returns.html">Policy</a></span></p>
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Secure payment</b> through a licensed payment gateway</span></p>
@@ -1618,7 +1623,7 @@ if(GPT) setTimeout(() => { try { if(sessionStorage.getItem('awe_gpt_note')) retu
   const en = document.documentElement.lang === 'en', d = document.createElement('div');
   d.className = 'gpt-note'; d.setAttribute('role', 'status');
   d.innerHTML = en ? '<span>Browsing inside ChatGPT? Open the shop in Safari so Apple Pay works.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>'
-                   : '<span>فاتح الموقع من داخل ChatGPT؟ افتحه في سفاري عشان يشتغل أبل باي.</span><button type="button">افتح في سفاري</button><button type="button" class="x" aria-label="Close">✕</button>';
+                   : '<span>فاتح الموقع من داخل ChatGPT؟ افتحه في سفاري عشان يشتغل أبل باي.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>';
   d.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.classList.contains('x')){ d.remove(); return; }
     beacon('iab_go', { value: cartTotal(), ref: 'gpt-note' });
     if(cart.length){ d.remove(); iabGo(); return; }
@@ -2419,7 +2424,15 @@ function validate(show){
   return errs;
 }
 const waLink = msg => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
+function unkPaint(){   // gift: the out-of-Riyadh error offers «we contact the recipient»; the last step reassures a gift with no address (Khalid, 6 Dec 2026)
+  const e = $('#eAddr'), f = $('#unkFix'), n = $('#unkPayNote'), g = who() === 'gift';
+  if(f) f.hidden = !(g && e && !e.hidden && /خارج الرياض/.test(e.textContent));
+  if(n) n.hidden = !(g && $('#addrUnknown') && $('#addrUnknown').checked);
+}
+document.addEventListener('DOMContentLoaded', () => { const e = $('#eAddr'); if(e) new MutationObserver(unkPaint).observe(e, { attributes: true, childList: true, characterData: true, subtree: true });
+  const f = $('#unkFix'); if(f) f.addEventListener('click', () => { const u = $('#addrUnknown'); if(!u) return; u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true })); const e2 = $('#eAddr'); if(e2){ e2.hidden = true; e2.textContent = ''; } unkPaint(); beacon('fld', { pn: 'unkFix', value: 1, ref: 'unknown' }); }); });
 function refresh(){
+  try { unkPaint(); } catch(e){}
   try { paintCb(); } catch(e){}
   const g = who() === 'gift';
   paintSlots();
@@ -3084,7 +3097,7 @@ const payOnline = () => (PAY_ONLINE || PAY_TEST) && !!API && ($('#payLink').chec
 let paying = false;
 function payReset(){ paying = false; const b = $('#payBtn'); b.disabled = false; b.textContent = $('#payTamara').checked ? 'Pay with Tamara' : 'Pay now'; }
 /* ---------- checkout steps: 1 who · 2 delivery · 3 card & pay (the form, its checks and the payment stay as they were) ---------- */
-var STEP = 1; const STEP_ERRS = { 1: ['ePhone', 'eRPhone'], 2: ['eDate', 'eAddr'], 3: ['eName', 'eBv'] };
+var STEP = 1; const STEP_ERRS = { 1: ['eRPhone'], 2: ['eDate', 'eAddr'], 3: ['ePhone', 'eName', 'eBv'] };   // the phone is asked on the last step: asking it first sent browsers away (Khalid, 6 Dec 2026)
 function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
   $$('#cstep .bars i').forEach((b, i) => b.classList.toggle('on', i < n)); $$('#cstep .lbls span').forEach((b, i) => b.classList.toggle('on', i === n - 1));
   $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'Next: delivery' : 'Next: card & pay';
@@ -3196,7 +3209,8 @@ function showPay(kind, d){
   if(kind === 'fail'){ PAY_FAILED = true; beacon('pay_cancel', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); try { refresh(); } catch(e){} }   // back from a failed payment: WhatsApp in the cart again
   if(kind === 'fail') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>Payment not completed</h3>${d.lead ? `<p><b>${esc(d.lead)}</b></p>` : ''}
     <p>${d.tok ? `Your order is saved. Pay now for the same order, or send it on WhatsApp with its payment link.` : (document.documentElement.lang === 'en' ? `Your order isn’t confirmed yet. Try again, or send your order on WhatsApp and we’ll send you a payment link.` : `الطلب ما انؤكد. تقدر تجرّب مرة ثانية، أو ترسل الطلب على الواتساب ونرسل لك رابط دفع.`)}</p>
-    <div class="btns">${d.tok ? `<button class="btn primary" type="button" data-paynow="${esc(d.tok)}">Pay now</button>` : ''}<button class="btn ${d.tok ? '' : 'primary'}" type="button" data-payretry>${d.tok ? `Edit the order` : `Try paying again`}</button>${waBtn('Send your order on WhatsApp', false)}</div>
+    ${IAB ? `<p class="pay-iab">${document.documentElement.lang === 'en' ? 'Payment works better in Safari, with Apple Pay. Open it there and your cart moves with you.' : 'صفحة الدفع تشتغل أحسن في سفاري، وفيها Apple Pay. افتحها هناك وسلتك تنتقل معك.'}</p>` : ''}${$('#payTmL') && !$('#payTmL').hidden ? `<p class="pay-iab">Or split it into 4 interest-free payments with Tamara: tap “Edit order” and choose Tamara.</p>` : ''}
+    <div class="btns">${IAB ? `<button class="btn primary" type="button" data-payiab>Open in Safari</button>` : ''}${d.tok ? `<button class="btn ${IAB ? '' : 'primary'}" type="button" data-paynow="${esc(d.tok)}">Pay now</button>` : ''}<button class="btn ${d.tok ? '' : 'primary'}" type="button" data-payretry>${d.tok ? `Edit the order` : `Try paying again`}</button>${waBtn('Send your order on WhatsApp', false)}</div>
     <span class="ref latin">${esc(d.why || '')}</span>`;
   if(kind === 'unknown') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>We couldn’t confirm your payment right now</h3>
     <p>${d.tok ? 'Open your order page: it shows whether the payment went through, and you can pay from there.' : 'If you were charged, your order is saved and we’ll contact you. For any question, WhatsApp us with the order number'} <b class="latin num">${esc(d.id || '')}</b></p>
@@ -3868,7 +3882,7 @@ loadAvail();
   if(nudgeEl) nudgeEl.addEventListener('click', () => { nudgeEl.hidden = true; openAsk(); if(nudgeQ) send(nudgeQ); });
   document.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(!rm) return; const it = cart[+rm.dataset.rm], p = it && PRODUCTS[it.pid]; if(!p) return;
     setTimeout(() => nudge(`شلت «${p.name}»؟ أقدر أرشح لك بديلاً قريباً بسعر أقل`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
-  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; nudge('تحتاج مساعدة لإكمال طلبك؟', 'ساعدني أكمل طلبي اللي في السلة.'); } }, 45000); };
+  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; if(STEP === 3) nudge('باقي ضغطة وحدة. تبي أوضح لك شي عن الدفع أو تمارا؟', 'عندي سؤال عن الدفع: وش طرق الدفع المتاحة، وكيف تمارا؟'); else nudge('تحتاج مساعدة لإكمال طلبك؟', 'ساعدني أكمل طلبي اللي في السلة.'); } }, STEP === 3 ? 40000 : 45000); };
     ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, reset, true)); const c = $('#cartSheet'); if(c) new MutationObserver(reset).observe(c, { attributes: true, attributeFilter: ['hidden'] }); }
   { let pt = 0, seen = new Set(); const psEl = $('#productSheet'); if(psEl) new MutationObserver(() => { clearTimeout(pt); if(!psEl.hidden && ps && ps.pid && !seen.has(ps.pid)){ const pid = ps.pid; pt = setTimeout(() => { if(!psEl.hidden && ps.pid === pid){ seen.add(pid); const p = PRODUCTS[pid]; if(p) nudge(`عندك سؤال عن «${p.name}»?`, `عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`, 10000); } }, 25000); } }).observe(psEl, { attributes: true, attributeFilter: ['hidden'] }); }
   // the order form shows an error: the assistant offers to explain exactly what is missing (twice a visit at most)
@@ -3896,6 +3910,7 @@ document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ 
   if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
 document.addEventListener('DOMContentLoaded', () => { { const g = $('#iabGo'); if(g) g.addEventListener('click', iabGo); } iabBack(); });
+document.addEventListener('click', e => { if(e.target.closest('[data-payiab]')) iabGo(); });   // back from an unpaid payment in Instagram's browser: carry the cart to Safari
 document.addEventListener('DOMContentLoaded', () => { if(window.MapPick){ MapPick.attach($('#mapBtn'), $('#mapOut'), () => { refresh(); paintXp(); }); if(MapPick.link()) refresh(); } });
 setAnnounce(); setInterval(setAnnounce, 60000);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintAll());
