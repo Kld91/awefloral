@@ -840,11 +840,12 @@ html[lang="en"] .ft-logo::after{display:none}
           </div>
         </div>
         <div class="field" data-st="3"><label for="fPhone">جوالك</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
+        <div class="field" data-st="3"><label for="fName">اسمك <small class="hint">اختياري</small></label><input type="text" id="fName" autocomplete="name"><span class="err" id="eName" hidden></span></div>
         <p class="sg-note" id="sgNote" data-st="1" hidden></p>
         <div id="giftFields" class="form" style="padding:0" data-st="1" hidden>
           <div class="rcpts" id="rcpts" hidden></div>
           <div class="two">
-            <div class="field"><label for="fRPhone">جوال المستلم</label><input type="tel" id="fRPhone" inputmode="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="eRPhone" hidden></span></div>
+            <div class="field"><label for="fRPhone">جوال المستلم <small class="hint">عشان نتواصل معه للتوصيل</small></label><input type="tel" id="fRPhone" inputmode="tel" placeholder="05xxxxxxxx أو +44…" dir="ltr"><span class="err" id="eRPhone" hidden></span></div>
             <div class="field optx"><label for="fRName">اسم المستلم</label><input type="text" id="fRName" placeholder="اختياري"></div>
           </div>
           <button type="button" class="optlink" id="optMore">+ اسم المستلم · هدية سرية <small>(اختياري)</small></button>
@@ -900,8 +901,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <button type="button" class="optlink" id="noteOpen" data-st="3">+ ملاحظات على الطلب: التغليف أو الألوان <small>(اختياري)</small></button>
         <div class="field" id="noteField" data-st="3" data-closed="1"><label for="fNote">ملاحظات على الطلب <small class="hint">اختياري · ما تنطبع على الكرت</small></label><textarea id="fNote" maxlength="300" rows="1" placeholder="مثال: التغليف أسود، الورد أحمر بدون أخضر"></textarea></div>
         <details class="xtras" id="xtras" data-st="3">
-          <summary>إضافات: اسمك · كود خصم · فاتورة منشأة</summary>
-          <div class="field"><label for="fName">اسمك <small class="hint">اختياري</small></label><input type="text" id="fName" autocomplete="name"><span class="err" id="eName" hidden></span></div>
+          <summary>إضافات: كود خصم · فاتورة منشأة</summary>
         <div class="field" id="cpnF">
           <label for="fCpn">كود الخصم</label>
           <div style="display:flex;gap:8px;min-width:0"><input id="fCpn" dir="ltr" autocomplete="off" autocapitalize="characters" size="8" style="flex:1;min-width:0;width:100%;text-transform:uppercase"><button class="btn" type="button" id="cpnBtn" style="flex:none">تطبيق</button></div>
@@ -943,9 +943,9 @@ html[lang="en"] .ft-logo::after{display:none}
         <div data-st="3"><p class="hint unk-pay" id="unkPayNote" hidden>نتواصل مع المستلم ونأكد العنوان والوقت قبل التوصيل، وإذا ما ردّ نرجع لك.</p></div>
         <div class="trust-box" data-st="3">
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>وصلت تالفة أو غلط؟</b> نبدلها أو نرجع فلوسك كاملة · <a href="/returns.html">السياسة</a></span></p>
-          <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>دفع آمن</b> عن طريق بوابة دفع مرخّصة</span></p>
+          <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>دفع آمن</b> بمدى وأبل باي والبطاقات الائتمانية وتمارا</span></p>
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span><b>تشوف صورة طلبك قبل يطلع</b> وصورة التسليم، في رابط التتبع</span></p>
-          <div class="tb-logos"><img src="/assets/pay/mada.svg" alt="مدى" width="51" height="17" loading="lazy"><img src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" loading="lazy"><img src="/assets/pay/visa.svg" alt="Visa" width="50" height="16" loading="lazy"><img src="/assets/pay/mastercard.svg" alt="Mastercard" width="37" height="26" loading="lazy"><img src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="تمارا" width="58" height="18" loading="lazy"></div>
+          
         </div>
         <p class="hint" style="margin:0" data-st="3">بإرسال الطلب أو الدفع توافق على <a href="/terms.html">الشروط والأحكام</a> و<a href="/returns.html">سياسة الاستبدال والاسترجاع</a>.</p>
       </form>
@@ -2414,6 +2414,7 @@ document.addEventListener('change', e => { if(e.target && e.target.id === 'fBv')
 function validate(show){
   const errs = {};
   if(!phoneOk(val('fPhone')) && !intlOk(val('fPhone'))) errs.ePhone = /^\s*(\+|00)/.test(val('fPhone')) ? 'اكتب الرقم مع رمز الدولة، مثال: +44xxxxxxxxxx' : 'اكتب جوالك السعودي يبدأ بـ 05، أو رقمك الدولي مع + ورمز الدولة';
+  if(who() === 'gift' && !phoneOk(val('fRPhone')) && !intlOk(val('fRPhone'))) errs.eRPhone = 'اكتب جوال المستلم عشان نتواصل معه للتوصيل';   // a gift needs a number to reach the recipient (Khalid, 6 Dec 2026)
   { const e = bvErr(); if(e) errs.eBv = e; }
   const d = $('#fDate').value;
   if(expOn() || sgOnly()){}
