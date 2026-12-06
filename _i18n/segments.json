@@ -33622,5 +33622,29 @@
 "ar": "نص البطاقة الثانية (مع الباقة الثانية): «",
 "file": "index.html",
 "ctx": ""
+},
+{
+"id": 5675,
+"ar": "مستعجل اليوم:",
+"file": "bunches.html",
+"ctx": "manual"
+},
+{
+"id": 5676,
+"ar": "خلال 3 إلى 4 ساعات) · حي",
+"file": "bunches.html",
+"ctx": "manual"
+},
+{
+"id": 5677,
+"ar": "ص",
+"file": "bunches.html",
+"ctx": "manual"
+},
+{
+"id": 5678,
+"ar": "م",
+"file": "bunches.html",
+"ctx": "manual"
 }
 ]

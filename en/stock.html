@@ -1437,6 +1437,21 @@ function paintCartAcct(){
   const on = !!store.get('awe_acct'); box.classList.toggle('on', on);
   box.innerHTML = on ? '✓ This order will be saved to your account' : 'Have an account? <a href="/en/#/orders">Sign in</a> so this order is saved and shows on any device.';
 }
+// the delivery time by the policy, kept with the order: the team's order sheet (slot), the WhatsApp message and the thank-you screen (Khalid, 6 Dec 2026)
+// urgent: 3 to 4 hours from now (ordered 9 am – 7 pm) · next day: the chosen date, 9 am to 10 pm. Holland orders: no window ('').
+function dlvSlot(){
+  if(!OWN_ONLY) return '';
+  const EN = document.documentElement.lang === 'en';
+  if(urgOn()){
+    const r = ryNow(), m0 = (r.hour || 0) * 60 + (r.minute || 0);
+    const t = (x, sfx) => { const h = Math.floor(x / 60) % 24, mm = x % 60, h12 = (h % 12) || 12; return h12 + ':' + String(mm).padStart(2, '0') + (sfx ? ' ' + (EN ? (h < 12 ? 'am' : 'pm') : (h < 12 ? 'am' : 'pm')) : ''); };
+    const a = m0 + 180, b = m0 + 240, same = (Math.floor(a / 60) < 12) === (Math.floor(b / 60) < 12);
+    return (EN ? 'Urgent today: ' : 'Urgent today: ') + t(a, !same) + ' – ' + t(b, true);
+  }
+  const v = $('#fDate').value; let d = v;
+  try { if(v) d = new Date(v + 'T12:00:00').toLocaleDateString(EN ? 'en-GB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch(e){}
+  return d ? d + (EN ? ' · 9 am – 10 pm' : ' · from 9 am to 10 pm') : '';
+}
 function paintUrg(){   // Express: next day (free, no time slot) or urgent within 3–4 hours for the fee
   const f = $('#urgF'); if(!f) return; const fee = feeItem(); f.hidden = !fee; if(!fee) return;
   const open = urgOpen(); $('#dlvUrg').disabled = !open; if(!open && URGENT){ URGENT = false; $('#dlvStd').checked = true; }
@@ -1489,7 +1504,7 @@ function msg(noPay){
   if(bulkOff()) out.push('', `Subtotal: ${money(subTotal())}`, `Quantity discount ${bulkCfg().pct}%: − ${money(bulkOff())}`);
   { const of = offerPick(); if(of.off) out.push(`${of.code ? 'Discount code ' + of.code : 'Offer: ' + of.name}: − ${money(of.off)}`); if(gcPart()) out.push(`Gift card ${GC.code}: − ${money(gcPart())}`); }
   out.push('', `Total: ${money(total())} incl. VAT`);
-  out.push(urgOn() ? `Delivery: urgent today, within 3 to 4 hours · District ${$('#fDist').value.trim() || '—'}` : `Delivery: ${$('#fDate').value || '—'}${OWN_ONLY ? ' from 9 am to 10 pm' : ''} · district ${$('#fDist').value.trim() || '—'}`);
+  out.push(urgOn() ? `Delivery: ${dlvSlot()} (within 3 to 4 hours) · District ${$('#fDist').value.trim() || '—'}` : `Delivery: ${$('#fDate').value || '—'}${OWN_ONLY ? ' from 9 am to 10 pm' : ''} · district ${$('#fDist').value.trim() || '—'}`);
   if(mapLink()) out.push(`Map location: ${mapLink()}`);
   if($('#fNote').value.trim()) out.push(`Notes: ${$('#fNote').value.trim()}`);
   if(($('#fSplit') || {}).checked) out.push('Split delivery: yes (keep the shipment chilled and agree the days with the customer)');
@@ -1532,7 +1547,7 @@ $('#sendBtn').addEventListener('click', e => {
 });
 function orderObj(m, pay){
   return { id: ORDER_ID, tok: ORDER_TOK, kind:'bunch', name: $('#fName').value.trim(), phone: toLatin($('#fPhone').value.trim()),
-    total: Math.round(total()*100)/100, date: $('#fDate').value, area: [$('#fDist').value.trim(), mapLink()].filter(Boolean).join(' · '),
+    total: Math.round(total()*100)/100, date: $('#fDate').value, slot: dlvSlot(), area: [$('#fDist').value.trim(), mapLink()].filter(Boolean).join(' · '),
     biz: $('#kBiz').checked, items: lines().map(({c,it}) => { const q = fitQ(it, c.q); return { code: it.id, n: (it.ca || it.ga) + (it.c ? ' ' + colorName(it.c) : '') + ' – ' + it.n, q, p: unitPrice(it, q), img: it.i ? ABS(SM(it.i)) : '' }; }),
     msg: m, pay };
 }
@@ -1655,7 +1670,7 @@ async function payFromAcct(){
   if(tv > BIZ.avail + 0.001){ toast('Your balance does not cover this order. Top up on the shop account page or pay by card.', 3200); return; }
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = 'Placing your order…';
   const m = msg(true);
-  store.set(PEND_KEY, JSON.stringify({ id: ORDER_ID, tok: ORDER_TOK, total: tv, msg: m, at: Date.now(), lang: document.documentElement.lang,
+  store.set(PEND_KEY, JSON.stringify({ id: ORDER_ID, tok: ORDER_TOK, total: tv, msg: m, dlv: dlvSlot(), at: Date.now(), lang: document.documentElement.lang,
     ga: gaCart(), ids: lines().map(({it}) => 'b:' + it.id), rec: myRec(true), pm: 'acct' }));
   gev('pay_start', { currency:'SAR', value: tv, payment_type: 'account' });
   try {
@@ -1686,7 +1701,7 @@ $('#payBtn').addEventListener('click', async () => {
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = tm ? 'Opening Tamara…' : 'Opening the payment page…';
   let idt = ''; if(b2bPct()) try { idt = await bizToken(); } catch(e){}
   const m = msg(true), tv = Math.round(total()*100)/100;
-  store.set(PEND_KEY, JSON.stringify({ id: ORDER_ID, tok: ORDER_TOK, total: tv, msg: m, at: Date.now(), lang: document.documentElement.lang,
+  store.set(PEND_KEY, JSON.stringify({ id: ORDER_ID, tok: ORDER_TOK, total: tv, msg: m, dlv: dlvSlot(), at: Date.now(), lang: document.documentElement.lang,
     ga: gaCart(), ids: lines().map(({it}) => 'b:' + it.id), rec: myRec(true), pm: tm ? 'tamara' : 'tap' }));
   gev('pay_start', { currency:'SAR', value: tv, payment_type: tm ? 'tamara' : 'tap' });
   try {
@@ -1747,7 +1762,7 @@ function showPay(kind, d){
   const body = $('#payBody');
   if(kind === 'wait') body.innerHTML = `<div class="spin" role="img" aria-label="Checking"></div><h3>Confirming your payment…</h3><p>Just a few seconds.</p>`;
   if(kind === 'ok') body.innerHTML = `<div class="mark">${ICON_OK}</div><h3>Payment received. Thank you</h3>
-    <p>We’ve received your order <b class="num">${esc(d.id)}</b> for <b class="num">${moneyH(d.total)}</b>.<br>${esc(PAY_OK_NOTE)}</p>
+    <p>We’ve received your order <b class="num">${esc(d.id)}</b> for <b class="num">${moneyH(d.total)}</b>.${d.dlv ? `<br><b>${document.documentElement.lang === 'en' ? 'Delivery: ' : 'Delivery: '}${esc(d.dlv)}</b>` : ''}<br>${esc(PAY_OK_NOTE)}</p>
     <div class="btns">${d.track ? `<a class="btn primary" href="${esc(d.track)}" target="_blank" rel="noopener">Track your order</a>` : ''}${waBtn('Send order details on WhatsApp', !d.track)}</div>
     <span class="pay-mine">Your order is saved in <a href="/en/#/orders">My orders</a>, so you can repeat it in one tap.</span>
     <span class="ref">${esc(d.ref || '')}</span>`;
@@ -1790,7 +1805,7 @@ function paidOk(j, chg, pend){
   if(pend.id === id && pend.rec) MY.put(Object.assign(pend.rec, { paid: true, total: tv }));
   cart = []; saveCart(); syncCart(); store.set(PEND_KEY, ''); ORDER_ID = newOrderId(); ORDER_TOK = newTok();
   const m = (pend.id === id && pend.msg ? pend.msg : `Hi, order placed on ${STORE.name}\nOrder number: ${id}`) + (j.via === 'tamara' ? '\nPayment: paid with Tamara ✓' : j.via === 'acct' ? '\nPayment: from the shop account ✓' : `\nPayment: Paid online ✓ · Transaction ID ${chg}`);
-  showPay('ok', { id, total: tv, msg: m, ref: j.via === 'tamara' ? 'Tamara · ' + (j.ref || '') : j.via === 'acct' ? 'Shop account' : chg, track: pend.id === id ? trackLink(pend.tok) : '' });
+  showPay('ok', { id, total: tv, msg: m, ref: j.via === 'tamara' ? 'Tamara · ' + (j.ref || '') : j.via === 'acct' ? 'Shop account' : chg, track: pend.id === id ? trackLink(pend.tok) : '', dlv: pend.id === id ? pend.dlv || '' : '' });
   if(j.via === 'acct') bizLoad(true);
 }
 function payReturn(){
