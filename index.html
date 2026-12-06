@@ -1509,10 +1509,13 @@ function rvTopHTML(d){
   const top = Object.entries(d.tags || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).filter(([, n]) => n >= 2);
   return top.length ? `<p class="rvtop">${top.map(([k, n]) => `✓ ${RV_TAG[k] || k} <span class="num">(${n})</span>`).join(' · ')}</p>` : '';
 }
+// the item under a review in this page's language: an order placed on the other language's site keeps its own name, so take the product's name here (by its code)
+function rvItem(v){ const it = (v.items || [])[0] || '', c = (v.codes || [])[0], p = c && (PRODUCTS['g' + c] || PRODUCTS[c]);
+  return p && p.name && /[\u0600-\u06FF]/.test(it) === (document.documentElement.lang === 'en') ? p.name : it; }
 function rvCard(v){
   const d = new Date(v.ts);
   return `<figure class="rvc">${starsHTML(v.stars)}${v.text ? `<blockquote dir="auto">${esc(v.text)}</blockquote>` : ''}${v.ph ? `<a class="rvph" href="${esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph)))}" target="_blank" rel="noopener"><img src="${esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph)))}" alt="صورة الطلب من العميل" loading="lazy" decoding="async" width="120" height="120"></a>` : ''}
-    <figcaption><b>${esc(v.name || 'عميل أو فلورا')}</b> · ${MONTHS_AR[d.getMonth() + 1]} ${d.getFullYear()}${v.items && v.items[0] ? `<span class="rvit" dir="auto">${esc(v.items[0])}</span>` : ''}<span class="rvok">اشترى من الموقع</span></figcaption>
+    <figcaption><b>${esc(v.name || 'عميل أو فلورا')}</b> · ${MONTHS_AR[d.getMonth() + 1]} ${d.getFullYear()}${rvItem(v) ? `<span class="rvit" dir="auto">${esc(rvItem(v))}</span>` : ''}<span class="rvok">اشترى من الموقع</span></figcaption>
     ${v.reply ? `<p class="rvr"><b>رد أو فلورا</b><span dir="auto">${esc(v.reply)}</span></p>` : ''}${(v.text || '').length > 110 || v.reply || (v.items && (v.items[0] || '').length > 40) ? `<button type="button" class="rvmore" onclick="var f=this.closest('.rvc');f.classList.toggle('open');this.textContent=f.classList.contains('open')?'أقل':'عرض المزيد'">عرض المزيد</button>` : ''}</figure>`;
 }
 function paintPsReviews(pid){
