@@ -417,6 +417,7 @@ html[lang="ar"] .sh h2{font-size:20px}
 .pml{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pml small{font-size:12px;color:var(--muted)}
 .eta{margin:8px 0 0;font-size:13.5px;font-weight:600;color:#3F6E22}
+.eta .eta2{display:block;margin-top:3px;font-weight:500;color:var(--muted)}
 .tm-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
 .tm-line .pmk{height:15px}
 .p-size{margin-top:26px}
@@ -612,6 +613,8 @@ html[lang="en"] .ft-logo::after{display:none}
 .cp.plain .pl b{font-size:11px;letter-spacing:.5px;color:var(--ink)}.cp.plain .pl small{font-size:9.5px;color:var(--muted)}
 .cp.plain[aria-pressed="true"] .pl{border:2px solid var(--accent)}
 .cardwarn{margin:6px 0 0;color:#8A5A00}
+#noteField[data-closed="1"]{display:none!important}#noteOpen[hidden]{display:none!important}
+.cardwarn{display:none}.cardwarn.on{display:block}
 .cardprev{margin-top:8px}.cardprev small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .cp-card{background:#fff;border:1px solid var(--line,#E1E7E0);border-radius:6px;width:min(220px,100%);min-height:150px;margin:0 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .card-note{font-size:12.5px;color:var(--ok,#2F7A55);margin:6px 0 0}
@@ -894,7 +897,8 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="cd-pick" id="cdPick"></div>
         </div>
         <label class="check" for="fRemind" id="remindField" data-st="3" hidden><span><input type="checkbox" id="fRemind"> ذكّروني بالمناسبة السنة الجاية</span></label>
-        <div class="field" id="noteField" data-st="3"><label for="fNote">ملاحظات على الطلب <small class="hint">اختياري · ما تنطبع على الكرت</small></label><textarea id="fNote" maxlength="300" rows="2" placeholder="مثال: التغليف أسود، الورد أحمر بدون أخضر"></textarea></div>
+        <button type="button" class="optlink" id="noteOpen" data-st="3">+ ملاحظات على الطلب: التغليف أو الألوان <small>(اختياري)</small></button>
+        <div class="field" id="noteField" data-st="3" data-closed="1"><label for="fNote">ملاحظات على الطلب <small class="hint">اختياري · ما تنطبع على الكرت</small></label><textarea id="fNote" maxlength="300" rows="1" placeholder="مثال: التغليف أسود، الورد أحمر بدون أخضر"></textarea></div>
         <details class="xtras" id="xtras" data-st="3">
           <summary>إضافات: اسمك · كود خصم · فاتورة منشأة</summary>
           <div class="field"><label for="fName">اسمك <small class="hint">اختياري</small></label><input type="text" id="fName" autocomplete="name"><span class="err" id="eName" hidden></span></div>
@@ -1970,9 +1974,19 @@ function specHTML(pid){
 }
 function etaText(){ if(SLOTS.some((x, i) => slotOpen(i, ryToday()))) return 'اطلب الحين ويوصل اليوم';
   const h = ryNow().hour; return (EXP_LIVE || PAY_TEST) && h >= EXP.from && h < EXP.to ? 'يوصل بكرة، أو يطلع لك خلال ساعة بالتوصيل السريع ('  + EXP.fee + ' ريال)' : 'اطلب الحين ويوصل بكرة'; }
+// under the price: the earliest real delivery time and its cost, and express when it runs now (Khalid, 6 Dec 2026)
+function etaHtml(){ try {
+  const d0 = dlvDays()[0]; if(!d0 || !ps.pid) return '';
+  const en = document.documentElement.lang === 'en', today = ryToday();
+  const dw = d0.d === today ? (en ? 'today' : 'اليوم') : d0.d === nextIso(today) ? (en ? 'tomorrow' : 'بكرة') : dateLabel(d0.d);
+  const t = PRODUCTS[ps.pid].price * (ps.qty || 1), free = t >= SMALL.min;
+  const fee = en ? (free ? 'free delivery' : 'delivery ' + moneyH(SMALL.fee)) : (free ? 'التوصيل مجاني' : 'التوصيل ' + moneyH(SMALL.fee));
+  const xp = !expWhen() ? `<span class="eta2">${en ? 'or express: out within an hour' : 'أو يطلع لك خلال ساعة بالتوصيل السريع'} (${moneyH(EXP.fee)})</span>` : '';
+  return `${en ? 'Earliest time' : 'أقرب موعد'}: ${esc(dw)} ${esc(SLOTS[d0.ok[0]])} · ${fee}${xp}`;
+} catch(e){ return ''; } }
 function paintTm(){   // "or N interest-free payments of X with Tamara" under the price, when Tamara takes this amount
   const gone = !ps.pid || !avail(PRODUCTS[ps.pid]) || offC(ps.pid, ps.color);
-  const eta = $('#psEta'); if(eta) eta.textContent = gone ? '' : etaText();
+  const eta = $('#psEta'); if(eta){ const h = gone ? '' : etaHtml(); if(h) eta.innerHTML = h; else eta.textContent = gone ? '' : etaText(); }
   const el = $('#psTm'); if(!el || !ps.pid) return;
   const t = PRODUCTS[ps.pid].price * ps.qty, on = !gone && (PAY_ONLINE || PAY_TEST) && !!API && tmOK(t);
   el.hidden = !on;
@@ -2424,6 +2438,15 @@ function validate(show){
   return errs;
 }
 const waLink = msg => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
+// the payment step was crowded (Khalid, 6 Dec 2026): the order note opens from a link, and the card-print warning shows once a message is typed
+document.addEventListener('DOMContentLoaded', () => {
+  const o = $('#noteOpen'), f = $('#noteField'), n = $('#fNote');
+  const open = () => { if(f) f.dataset.closed = '0'; if(o) o.hidden = true; };
+  if(o) o.addEventListener('click', () => { open(); if(n) n.focus(); });
+  if(n && n.value) open();
+  const sync = () => { if(n && n.value && f && f.dataset.closed === '1') open(); const c = $('#fCard'), w = document.querySelector('.cardwarn'); if(c && w) w.classList.toggle('on', !!c.value.trim()); };
+  ['input', 'change'].forEach(ev => document.addEventListener(ev, sync)); setTimeout(sync, 1500);   // also a restored draft
+});
 function unkPaint(){   // gift: the out-of-Riyadh error offers «we contact the recipient»; the last step reassures a gift with no address (Khalid, 6 Dec 2026)
   const e = $('#eAddr'), f = $('#unkFix'), n = $('#unkPayNote'), g = who() === 'gift';
   if(f) f.hidden = !(g && e && !e.hidden && /خارج الرياض/.test(e.textContent));
@@ -2473,12 +2496,12 @@ function refresh(){
   if(STORE.whatsapp && (!online || PAY_FAILED)){ send.hidden = false; send.href = waLink(msg); }
   else { send.hidden = true; }
   $('#copyBtn').classList.toggle('primary', !STORE.whatsapp);
-  $('#payBtn').hidden = !online; $('#copyBtn').hidden = online; $('#payLogos').hidden = !online || tmSel;
+  $('#payBtn').hidden = !online; $('#copyBtn').hidden = online; $('#payLogos').hidden = true;   // one place for the card logos: the trust box (Khalid: the payment step was crowded, 6 Dec 2026)
   if(!paying) $('#payBtn').textContent = tmSel ? 'ادفع مع تمارا' : 'ادفع الآن';
   send.classList.toggle('primary', !online); send.classList.toggle('grow', !online);
   send.textContent = online ? 'واتساب' : 'إرسال على الواتساب';
-  $('#payHint').innerHTML = tmSel ? `تقسّم ${moneyH(tot)} على ${tmN()} دفعات بدون فوائد، الدفعة تقريباً ${moneyH(tot / tmN())}. تكمل في صفحة تمارا وبعدها نؤكد لك الطلب.`
-    : online ? 'تدفع الحين من صفحة الدفع الآمنة، وبعدها نؤكد لك الطلب.'
+  $('#payHint').hidden = online && !tmSel; $('#payHint').innerHTML = tmSel ? `تقسّم ${moneyH(tot)} على ${tmN()} دفعات بدون فوائد، الدفعة تقريباً ${moneyH(tot / tmN())}. تكمل في صفحة تمارا وبعدها نؤكد لك الطلب.`
+    : online ? ''
     : $('#payBank').checked ? 'نرسل لك رقم الحساب على الواتساب بعد تأكيد الطلب.' : 'نرسل لك رابط الدفع على الواتساب بعد تأكيد الطلب.';
   if(!$('#copyBox').hidden) $('#copyText').textContent = msg;
   validate(false);
