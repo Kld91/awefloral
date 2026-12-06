@@ -13,8 +13,8 @@ DESC = {
             'Terms and conditions for ordering, payment, delivery and cancellation at Awe Floral, part of Raw Alnabatat Trading Co., Riyadh.'),
   'returns': ('إذا وصل المنتج تالفاً أو مختلفاً عن الطلب، راسلنا خلال 30 دقيقة من التوصيل لاستبداله أو استرداد المبلغ كاملاً.',
               'If an item arrives damaged or incorrect, message us within 30 minutes of delivery for a replacement or a full refund.'),
-  'delivery': ('توصيل الورد داخل الرياض في اليوم والساعة التي تختارها، مع التواصل مع المستلم في طلبات الهدايا، والدفع بمدى أو Apple Pay أو تمارا.',
-               'Flower delivery in Riyadh on the day and hour you choose; for gifts we contact the recipient. Pay by mada, Apple Pay or Tamara.'),
+  'delivery': ('توصيل الورد داخل الرياض في اليوم الذي تختاره بين 9 و12 الليل، أو توصيل سريع خلال اليوم، مع التواصل مع المستلم في طلبات الهدايا، والدفع بمدى أو Apple Pay أو تمارا.',
+               'Flower delivery in Riyadh on the day you choose, between 9 pm and midnight, or express during the day; for gifts we contact the recipient. Pay by mada, Apple Pay or Tamara.'),
   'about': ('أو فلورا متجر ورد في الرياض تابع لشركة روع النباتات للتجارة، يدير أقسام الورد الطبيعي في السوبرماركت، ويوصل الباقات والفازات داخل الرياض.',
             'Awe Floral is a flower store in Riyadh, part of Raw Alnabatat Trading Co., running fresh-flower sections in supermarkets and delivering bouquets and vases across Riyadh.'),
 }

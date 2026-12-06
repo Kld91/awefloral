@@ -290,6 +290,7 @@ textarea{resize:vertical;min-height:76px}
 .dlv .lnk{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dlv-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dlv-pick label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
 .dlv-pick select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.dlv-note{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .dlv-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border-radius:10px;font-weight:600}
 .xpban{display:flex;align-items:center;gap:12px;margin:14px var(--gut) 0;padding:14px 16px;border-radius:14px;background:#FFF4C2;color:var(--ink);text-decoration:none}
 .xpban .xi{font-size:26px;line-height:1;align-self:flex-start}.xpban .xpl,.xpl{display:block;margin-top:6px;font-size:13px;line-height:1.6}.xpl:empty{display:none}.xpl button{background:none;border:0;padding:8px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}.xpl .ok{color:#1D7A4B}.xpl .no{color:#8A5A00}.xpban span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.xpban b{font-size:16px}.xpban small{font-size:12.5px;color:#5F5F5F;line-height:1.5}.xpban em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
@@ -1015,9 +1016,11 @@ const PIXELS = { snap:'', meta:'2899070727159254', ga:'', tt:'' }   // TikTok ad
 const AW_ORDER = 'AW-18476739669/YNwsCMfD-IYdENXYsupE';  // Google Ads conversion: order sent on WhatsApp
 const AW_BUY = 'AW-18476739669/BcHICNan4ZwdENXYsupE';   // Google Ads conversion 'paid purchase on the site' (paid orders only; empty = paid orders go to AW_ORDER above)
 const FOOD = { name: 'Flower food', price: 4.95 };
-const SLOTS = ['9 – 10 صباحاً', '10 – 11 صباحاً', '11 – 12 صباحاً', '12 – 1 ظهراً', '1 – 2 ظهراً', '2 – 3 عصراً', '3 – 4 عصراً', '4 – 5 عصراً', '5 – 6 مساءً', '6 – 7 مساءً', '7 – 8 مساءً', '8 – 9 مساءً', '9 – 10 مساءً', '10 – 11 مساءً', '11 – 12 ليلاً'];   // hourly, 9 am – 12 midnight; each closes 2 hours before it starts (from 7 pm on, 1 hour)
-if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, '9 – 10 am', '10 – 11 am', '11 – 12 noon', '12 – 1 pm', '1 – 2 pm', '2 – 3 pm', '3 – 4 pm', '4 – 5 pm', '5 – 6 pm', '6 – 7 pm', '7 – 8 pm', '8 – 9 pm', '9 – 10 pm', '10 – 11 pm', '11 – 12 midnight');   // the English page: the hours in English
-const SLOT_CUT = ['order by 7 am', 'order by 8 am', 'order by 9 am', 'order by 10 am', 'order by 11 am', 'order by 12 pm', 'order by 1 pm', 'order by 2 pm', 'order by 3 pm', 'order by 4 pm', 'order by 6 pm', 'order by 7 pm', 'order by 8 pm', 'order by 9 pm', 'order by 10 pm'];   // shown next to today's hours
+const SLOTS = ['9 – 12 مساءً'];   // scheduled delivery: one window, 9 pm – 12 midnight; same day it closes at 9 pm sharp (Khalid, 6 Dec 2026). Express is unchanged.
+if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, '9 – 12 midnight');   // the English page
+const SLOT_CUT = [document.documentElement.lang === 'en' ? 'order before 9 pm' : 'اطلب قبل 9 الليل'];   // shown next to today's window
+const SLOT_SRV = [12];   // the dashboard counts slots by hour: this window is its 9 pm slot (index 12)
+const SLOT_NOTE = document.documentElement.lang === 'en' ? 'Scheduled delivery arrives any time between 9 pm and 12 midnight.' : 'الطلب المجدول يوصل في أي وقت بين 9 و12 الليل.';
 const COLORS = [
   { k:'red',       name:'red',        c:'#B3152E', wrap:'#EDDCD8' },
   { k:'pink',      name:'pink',        c:'#E77D9D', wrap:'#F2D2DC' },
@@ -2099,7 +2102,7 @@ function itemPhoto(i){ const p = PRODUCTS[i.pid]; const u = String((p.img && (p.
 /* ---------- cart sheet + checkout ---------- */
 function isoLocal(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 /* delivery day and time follow Riyadh's clock, not the phone's: today only offers the slots we can still reach (about 4 hours to prepare and drive) */
-var SLOT_END = SLOTS.map((x, i) => i + 10), SLOT_LEAD = SLOTS.map((x, i) => i >= 10 ? 2 : 3);   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
+var SLOT_END = [21], SLOT_LEAD = [0];   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
 var SLOTCAP = { closed: [], full: {} };   // from the dashboard: days we don't deliver, and time slots already full
 /* express delivery by the delivery company: today, within EXP.km of the shop, during EXP.from – EXP.to Riyadh time; the customer pays EXP.fee (18 SAR + 15% VAT).
    Needs the location pinned on the map. The order system checks the same rules (worker EXP). */
@@ -2171,7 +2174,7 @@ function expOn(){ const b = $('#fExp'); return !!(b && b.checked && expAvail()) 
    Saved on the device, so it survives a reload and the switch between Arabic and English; checked again before payment. */
 var DLV = { m: '', date: '', slot: null }; try { const v = JSON.parse(store.get('awe_dlv2') || 'null'); if(v && typeof v === 'object') DLV = Object.assign(DLV, v, { edit: false }); } catch(e){}
 function dlvSave(){ try { store.set('awe_dlv2', JSON.stringify({ m: DLV.m, date: DLV.date, slot: DLV.slot })); } catch(e){} }
-function dlvValid(){ return DLV.m === 'sched' && !!DLV.date && DLV.slot != null && DLV.date >= ryToday() && slotOpen(DLV.slot, DLV.date); }
+function dlvValid(){ return DLV.m === 'sched' && !!DLV.date && DLV.slot != null && DLV.slot < SLOTS.length && DLV.date >= ryToday() && slotOpen(DLV.slot, DLV.date); }
 // express: the reasons that don't depend on the address (service on, the day, the hour)
 function expWhen(){ const h = ryNow().hour, today = ryToday();
   if(!(EXP_LIVE || PAY_TEST)) return 'Express delivery isn’t available right now.';
@@ -2194,12 +2197,12 @@ function paintDlv(){
   } else if(DLV.m === 'sched'){
     // a saved time that has passed or filled up moves to the earliest open slot (Khalid, 6 Dec 2026)
     if(DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit){ const d0 = dlvDays()[0]; if(d0){ DLV.date = d0.d; DLV.slot = d0.ok[0]; DLV.moved = true; dlvSave(); dlvToCart(); } }
-    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">Your earlier time has passed, so we picked the earliest available time.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div>`;
+    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">Your earlier time has passed, so we picked the earliest available time.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div><small class="dlv-note">${esc(SLOT_NOTE)}</small>`;
     else {
       const days = dlvDays(), day = days.find(x => x.d === DLV.date), gone = DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit;
       h = (gone ? '<span class="no">The time you picked is no longer available. Please pick another.</span>' : '')
         + `<div class="dlv-pick"><label>Day<select id="dlvDay"><option value="">Choose a day</option>${days.map(x => `<option value="${x.d}"${x.d === DLV.date ? ' selected' : ''}>${esc(dateLabel(x.d))}</option>`).join('')}</select></label>`
-        + `<label>Time<select id="dlvSlot"${day ? '' : ' disabled'}><option value="">Choose a time</option>${day ? day.ok.map(i => `<option value="${i}"${i === DLV.slot ? ' selected' : ''}>${esc(SLOTS[i] + (day.d === ryToday() ? ' · ' + SLOT_CUT[i] : ''))}</option>`).join('') : ''}</select></label></div>`;
+        + `<label>Time<select id="dlvSlot"${day ? '' : ' disabled'}><option value="">Choose a time</option>${day ? day.ok.map(i => `<option value="${i}"${i === DLV.slot ? ' selected' : ''}>${esc(SLOTS[i] + (day.d === ryToday() ? ' · ' + SLOT_CUT[i] : ''))}</option>`).join('') : ''}</select></label></div><small class="dlv-note">${esc(SLOT_NOTE)}</small>`;
     }
   }
   if(st._h !== h){ st._h = h; st.innerHTML = h; }   // unchanged: leave it, so an open list keeps its focus
@@ -2248,9 +2251,9 @@ function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZon
 function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month - 1, r.day)); }
 // manual pause: date → hours shut (index 0 = 9–10 am … 14 = 11–12 pm); past dates do nothing
 const SLOT_STOP = {};   // e.g. { '2026-12-01': [0, 1, 2] } shuts 9–10, 10–11 and 11–12 that day
-const slotFull = (i, date) => (SLOTCAP.full[date] || []).includes(i) || (SLOT_STOP[date] || []).includes(i);
+const slotFull = (i, date) => (SLOTCAP.full[date] || []).includes(SLOT_SRV[i]) || (SLOT_STOP[date] || []).includes(i);
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
-var DAY_GATE_H = 7, DAY_GATE_I = 11;
+var DAY_GATE_H = 7, DAY_GATE_I = 0;   // nothing gated now: the only scheduled window is the evening one
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
 function slotOpen(i, date){ return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
