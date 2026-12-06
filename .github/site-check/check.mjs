@@ -60,9 +60,9 @@ async function buy(label, pick) {
     if (gross < 65 && fee !== 10) fail(label + ': رسوم التوصيل ما طلعت لطلب ' + gross);
     if (gross >= 65 && fee !== 0) fail(label + ': رسوم توصيل على طلب ' + gross);
     // the form, like a customer: an order for themselves, Saudi mobile, tomorrow, first open hour, an address (the name is optional, under «إضافات»)
-    await p.waitForSelector('#fPhone', { state: 'visible', timeout: 10000 });
+    await p.waitForSelector('#checkout', { state: 'visible', timeout: 10000 });   // the phone sits on step 3 (d51ef69d), so wait for the form itself
     await p.evaluate(() => { const s = $('#whoSelf'); if (s && !s.checked) { s.checked = true; s.dispatchEvent(new Event('change', { bubbles: true })); } const n = $('#fName'); if (n) n.value = 'فحص الموقع'; });
-    await p.fill('#fPhone', '0500000000');
+    await p.evaluate(() => { const f = $('#fPhone'); f.value = '0500000000'; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); });   // hidden until step 3; typed for real there below
     await p.evaluate(() => {
       const d = $('#fDate'), t = new Date(Date.now() + 3 * 36e5 + 864e5).toISOString().slice(0, 10);
       d.value = t; d.dataset.touched = '1'; d.dispatchEvent(new Event('change', { bubbles: true })); d.dispatchEvent(new Event('input', { bubbles: true }));
@@ -86,6 +86,7 @@ async function buy(label, pick) {
     for (let i = 0; i < 2; i++) { const nx = await p.$('#stepNext:visible'); if (!nx) break; await nx.click(); await p.waitForTimeout(500); }
     const step = await p.evaluate(() => (document.querySelector('#checkout') || {}).dataset ? document.querySelector('#checkout').dataset.step : '');
     if (step && step !== '3') throw new Error('«التالي» ما وصل لخطوة الدفع (واقف على الخطوة ' + step + ')');
+    await p.fill('#fPhone', '0500000000', { timeout: 5000 }).catch(() => { throw new Error('خانة الجوال ما ظهرت في خطوة الدفع'); });   // a customer types it on the last step
     const btn = await p.$('#payBtn:not([hidden])');
     if (!btn) throw new Error('زر «ادفع الآن» ما ظهر');
     await btn.click();
