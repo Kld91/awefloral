@@ -3142,6 +3142,7 @@ function noteTr(){ const nt = (val('fNote') || '').replace(/\s*\n\s*/g, ' · ').
   noteTrP = fetch('/card/tr', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: nt }) }).then(r => r.json()).then(j => { if(NOTE_EN.src === nt && j && j.en) { NOTE_EN.en = String(j.en).slice(0, 300); try { refresh(); } catch(e){} } }).catch(() => {});
   return noteTrP; }
 { let tt; const f = $('#fNote'); if(f){ f.addEventListener('input', () => { clearTimeout(tt); tt = setTimeout(noteTr, 1200); }); f.addEventListener('change', noteTr); } }
+let DUP_OK = false;
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   const errs = validate(true), first = Object.keys(errs)[0];
@@ -3156,7 +3157,7 @@ $('#payBtn').addEventListener('click', async () => {
   try {
     const r = await fetch(apiURL('/pay'), { method:'POST', signal: tsig(25000), headers:{ 'content-type':'application/json' },
       body: JSON.stringify(Object.assign({ vid: VID, src: SRC, total, method: tm ? 'tamara' : 'tap', email: tm && emailOk(email) ? email : '', lang: document.documentElement.lang, acct: !!store.get('awe_acct'),
-        cart: cart.map(i => ({ pid: i.pid, color: i.color || '', qty: i.qty, food: !!i.food, adds: i.adds || [] })), coupon: offerPick().code || '', gc: gcPart() ? GC.code : '', order: orderData(msg, tm ? 'tamara' : 'tap') }, adIds())) });
+        dupOk: DUP_OK, cart: cart.map(i => ({ pid: i.pid, color: i.color || '', qty: i.qty, food: !!i.food, adds: i.adds || [] })), coupon: offerPick().code || '', gc: gcPart() ? GC.code : '', order: orderData(msg, tm ? 'tamara' : 'tap') }, adIds())) });
     const j = await r.json().catch(() => ({}));
     if(r.ok && j.url){ location.href = j.url; return; }
     payFail(j.error || (r.status >= 500 ? 'net' : ''), j);
@@ -3165,6 +3166,10 @@ $('#payBtn').addEventListener('click', async () => {
 function payFail(code, j){
   j = j || {};
   payReset();
+  // the same phone paid for the same product in the last 30 minutes: make sure before a second payment (customers who thought the first one failed paid twice)
+  if(code === 'dup'){ const en = document.documentElement.lang === 'en', mn = Math.max(1, +j.mins || 1);
+    if(confirm(en ? `You already have a paid order (${j.id || ''}) with the same item, ${mn} min ago.\nIf you were charged, we have your order and you do not need to pay again.\n\nPay for a second order?` : `عندك طلب مدفوع (${j.id || ''}) بنفس المنتج قبل ${mn} دقيقة.\nإذا انخصم المبلغ فطلبك وصلنا وما يحتاج تدفع مرة ثانية.\n\nتبي تدفع طلب ثاني؟`)){ DUP_OK = true; $('#payBtn').click(); }
+    return; }
   // express no longer possible (switched off, hours, distance): back to a scheduled day and time, nothing to send anywhere
   if(code === 'exp'){ try { sessionStorage.removeItem('awe_pm'); } catch(e){} const x = $('#fExp'); if(x){ x.checked = false; } DLV.m = 'sched'; dlvSave(); refresh(); const d = $('#fDate'); if(d) setTimeout(() => d.scrollIntoView({ block:'center' }), 60); }
   // prices or add-ons changed since this page loaded: fetch them again and let the customer look at the new total
