@@ -1998,9 +1998,9 @@ function payReturn(){
       const r = await fetch(apiURL('/pay/status?' + q), { cache:'no-store' }), j = await r.json();
       if(j.paid) return paidOk(j, t ? t[1] : '', pend);
       if(j.status === 'CAPTURED') return showPay('review', { id: mm[1] });
-      if(['INITIATED', 'IN_PROGRESS', 'PENDING', 'UNKNOWN', undefined].includes(j.status) && tries < (back ? 2 : 5)) return setTimeout(check, 2500);
+      if(['INITIATED', 'IN_PROGRESS', 'PENDING', 'UNKNOWN', undefined].includes(j.status) && tries < (back ? 2 : 24)) return setTimeout(check, 2500);
       gev('pay_fail', { reason: String(j.status || '') + ' ' + String(j.code || '') + (back ? ' ' + back : '') });
-      showPay(j.status && (j.status !== 'UNKNOWN' || back) ? 'fail' : 'unknown', { id: mm[1], msg: pend.id === mm[1] ? pend.msg : '', tok: pend.id === mm[1] && pend.pm !== 'acct' ? pend.tok : '', why: back && j.status === 'PENDING' ? (j.via === 'tamara' ? 'You cancelled the payment at Tamara' : 'You cancelled the payment') : [j.status, j.code, j.reason].filter(Boolean).join(' · ') });
+      showPay(j.status && (back || !['INITIATED', 'IN_PROGRESS', 'PENDING', 'UNKNOWN'].includes(j.status)) ? 'fail' : 'unknown', { id: mm[1], msg: pend.id === mm[1] ? pend.msg : '', tok: pend.id === mm[1] && pend.pm !== 'acct' ? pend.tok : '', why: back && j.status === 'PENDING' ? (j.via === 'tamara' ? 'You cancelled the payment at Tamara' : 'You cancelled the payment') : [j.status, j.code, j.reason].filter(Boolean).join(' · ') });
     } catch(e){ if(tries < 5) return setTimeout(check, 2500); showPay('unknown', { id: mm[1] }); }
   };
   check();
