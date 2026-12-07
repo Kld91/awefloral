@@ -953,7 +953,7 @@ var PCFG = null;
 const SEC = () => /^NL-/.test(ORDER_ID) ? 'nl' : 'bn';
 function b2bPct(){ return BIZ && BIZ.status === 'active' && PCFG && +PCFG.b2b > 0 ? +PCFG.b2b : 0; }
 const shopP = v => { const b = b2bPct(); return b ? Math.round(v * (100 - b)) / 100 : v; };
-const priceH = v => { const x = shopP(v); return x < v ? `${moneyH(x)} <s class="was-p">${moneyH(v)}</s>` : moneyH(v); };
+const priceH = (v, w) => { const x = shopP(v), ref = Math.max(v, +w || 0); return x < ref ? `${moneyH(x)} <s class="was-p">${moneyH(ref)}</s>` : moneyH(v); };   // w: the item's old price (a discount we chose), shown struck through
 function bulkCfg(){ const k = SEC(); if(b2bPct() && PCFG && !PCFG.stack) return null; const b = PCFG && PCFG[k] ? PCFG[k] : DATA.bulk; return b && +b.min > 0 && +b.pct > 0 ? b : null; }
 /* margins set in the dashboard re-price the catalogue by a multiplier per class (PCFG.mul: a = everyday Holland, b = special Holland,
    bn = Riyadh); the file prices stay as the base (_p1/_p2). Same rounding as the order system: up to the next 0.05 */
@@ -1105,7 +1105,7 @@ function rowHTML(it){
       <span class="en">${esc(it.n)}</span>
       <span class="sp">${[it.l ? esc(it.l) : '', headSize(it) ? 'حجم الرأس ' + headSize(it).txt.replace(' تقريباً', '') : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>
       <div class="tags"><span class="tag${it.x ? ' ex' : ''}">${esc(dayLabel(iso(deliverDate(it))))}</span>${it.dl ? '<span class="tag deal">عرض</span>' : ''}</div>
-      <span class="pr num">${priceH(it.p1)} <small>${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small>${it.s > 1 ? `<small class="bq"> · ${it.s} ${uPlural(it, it.s)} بـ ${moneyH(shopP(it.p1) * it.s)}</small>` : ''}</span>
+      <span class="pr num">${priceH(it.p1, it.w)} <small>${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small>${it.s > 1 ? `<small class="bq"> · ${it.s} ${uPlural(it, it.s)} بـ ${moneyH(shopP(it.p1) * it.s)}</small>` : ''}</span>
     </div>
     <button class="add" type="button" data-quick="${it.id}" aria-label="أضف"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>`;
@@ -1258,7 +1258,7 @@ function openProduct(id, opts){
     <div class="pv-head">
       <h3>${esc(name)}</h3>
       <div class="en">${esc(it.n)}${g && g.en ? ' · ' + esc(g.en) : ''}</div>
-      <div class="pv-price"><b class="num">${priceH(it.p1)}</b><span>${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}${b2bPct() ? ' · سعر المحل' : ''}</span></div>
+      <div class="pv-price"><b class="num">${priceH(it.p1, it.w)}</b><span>${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}${b2bPct() ? ' · سعر المحل' : ''}</span></div>
       ${it.m > it.s ? `<div class="hint">الربطة الكاملة (${it.m} ${uPlural(it, it.m)}): <b class="num">${moneyH(shopP(it.p2))}</b> ${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}${save ? ` <span class="save-tag num">وفّر ${save}%</span>` : ''}</div>` : ''}
       ${it.m > 1 && it.m === it.s ? `<div class="hint">أقل كمية ${it.m} ${uPlural(it, it.m)}: <b class="num">${moneyH(shopP(it.p1) * it.m)}</b></div>` : ''}
       ${LEAD_ON && Math.max(it.m, it.s) > 1 ? leadHTML(it) : ''}
