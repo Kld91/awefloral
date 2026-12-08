@@ -1,18 +1,39 @@
 {
  "day": "2026-12-08",
  "items": 20222,
- "not_in_florazul": 13527,
- "down": 5280,
- "up": 927,
- "held": 340,
- "same": 148,
+ "not_in_florazul": 3475,
+ "held": 721,
+ "down": 8305,
+ "up": 1225,
+ "same": 6496,
  "held_low": [
+  [
+   -0.806,
+   "9016b876",
+   "Pistacia Dyed",
+   31.5,
+   6.1
+  ],
+  [
+   -0.716,
+   "302c9b48",
+   "Betula Dyed",
+   16.35,
+   4.65
+  ],
   [
    -0.687,
    "7cdfb54e",
    "Malus Gorgeous",
    34.65,
    10.85
+  ],
+  [
+   -0.667,
+   "3be62cf6",
+   "Chrysanth San Ferry",
+   9.75,
+   3.25
   ],
   [
    -0.643,
@@ -36,77 +57,28 @@
    3.15
   ],
   [
+   -0.635,
+   "c8a9d6bc",
+   "Cymbidium Mini Red Beauty X Roy",
+   102.85,
+   37.55
+  ],
+  [
+   -0.615,
+   "bd3d85ba",
+   "Cymbidium Mini Rincon 'claris'",
+   70.6,
+   27.2
+  ],
+  [
    -0.605,
    "5bf5d5ac",
    "Hydrangea M Pinky Babypink",
    56.55,
    22.35
-  ],
-  [
-   -0.6,
-   "5bc6b483",
-   "Chrysanth  Santini Melissa",
-   11.75,
-   4.7
-  ],
-  [
-   -0.586,
-   "798d046b",
-   "Chrysanth  Santini Aaa Edvaldo",
-   9.3,
-   3.85
-  ],
-  [
-   -0.582,
-   "9bf515da",
-   "Chrysanth  Miller Orange",
-   11.0,
-   4.6
-  ],
-  [
-   -0.573,
-   "68e73761",
-   "Chr Madiba Aswad Purple",
-   8.55,
-   3.65
-  ],
-  [
-   -0.571,
-   "70556ca8",
-   "Chrysanth  Miller Cherry Red",
-   10.6,
-   4.55
   ]
  ],
  "held_high": [
-  [
-   3.145,
-   "7fa84c95",
-   "Dried Setaria Italica Light Pink Bunch",
-   11.35,
-   47.05
-  ],
-  [
-   3.145,
-   "aaf39738",
-   "Dried Setaria Italica Bleached Bunch",
-   11.35,
-   47.05
-  ],
-  [
-   3.145,
-   "cca673c8",
-   "Dried Setaria Italica Salmon Bunch",
-   11.35,
-   47.05
-  ],
-  [
-   3.145,
-   "decdcda7",
-   "Dried Setaria Italica Pink Bunch",
-   11.35,
-   47.05
-  ],
   [
    3.145,
    "ea14d7e5",
@@ -122,11 +94,32 @@
    47.05
   ],
   [
+   3.908,
+   "95b29a4c",
+   "Dried Setaria Bleached Bunch",
+   10.85,
+   53.25
+  ],
+  [
+   4.065,
+   "681e8681",
+   "Preserved Umbrella Fern Bleached Bunch",
+   12.4,
+   62.8
+  ],
+  [
    4.092,
    "ad0442ff",
    "Pres Erica Bleached Bunch",
    13.05,
    66.45
+  ],
+  [
+   4.457,
+   "a441b248",
+   "Preserved Erica Bleached Bunch",
+   12.35,
+   67.4
   ],
   [
    4.462,
@@ -141,6 +134,13 @@
    "Dried Setaria Bleached Bunch",
    8.5,
    47.05
+  ],
+  [
+   5.487,
+   "84d59954",
+   "Preserved Phoenix Yellow 10pcs Bunch",
+   9.95,
+   64.55
   ],
   [
    6.923,
