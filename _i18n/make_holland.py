@@ -198,7 +198,7 @@ S = 'https://www.awefloral.com'
 k = s
 SMALL = [
     ("const SMALL_MAX = 0;", "const SMALL_MAX = 20;"),
-    ("const MIN_ORDER = 3000;", "const MIN_ORDER = 150;"),   # small-orders page: 150 SAR minimum (Khalid, 9 Nov)
+    ("const MIN_ORDER = 3000;", "const MIN_ORDER = 3000;"),   # small-orders page: also 3,000 SAR (Khalid, 8 Dec: all Holland 3,000; was 150)
     (S + '/holland.html', S + '/holland-small.html'),
     (S + '/en/holland.html', S + '/en/holland-small.html'),
     ('href="/en/holland.html"', 'href="/en/holland-small.html"'),
