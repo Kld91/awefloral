@@ -1,0 +1,153 @@
+{
+ "day": "2026-12-08",
+ "items": 20222,
+ "not_in_florazul": 13527,
+ "down": 5280,
+ "up": 927,
+ "held": 340,
+ "same": 148,
+ "held_low": [
+  [
+   -0.687,
+   "7cdfb54e",
+   "Malus Gorgeous",
+   34.65,
+   10.85
+  ],
+  [
+   -0.643,
+   "b8144189",
+   "Hydrangea M Pinky Babypink X20",
+   34.9,
+   12.45
+  ],
+  [
+   -0.636,
+   "6ef9a751",
+   "Chrysanth  Fabiani Pink",
+   8.65,
+   3.15
+  ],
+  [
+   -0.636,
+   "e628dfe7",
+   "Chrysanth  Fabiani Pearl",
+   8.65,
+   3.15
+  ],
+  [
+   -0.605,
+   "5bf5d5ac",
+   "Hydrangea M Pinky Babypink",
+   56.55,
+   22.35
+  ],
+  [
+   -0.6,
+   "5bc6b483",
+   "Chrysanth  Santini Melissa",
+   11.75,
+   4.7
+  ],
+  [
+   -0.586,
+   "798d046b",
+   "Chrysanth  Santini Aaa Edvaldo",
+   9.3,
+   3.85
+  ],
+  [
+   -0.582,
+   "9bf515da",
+   "Chrysanth  Miller Orange",
+   11.0,
+   4.6
+  ],
+  [
+   -0.573,
+   "68e73761",
+   "Chr Madiba Aswad Purple",
+   8.55,
+   3.65
+  ],
+  [
+   -0.571,
+   "70556ca8",
+   "Chrysanth  Miller Cherry Red",
+   10.6,
+   4.55
+  ]
+ ],
+ "held_high": [
+  [
+   3.145,
+   "7fa84c95",
+   "Dried Setaria Italica Light Pink Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   3.145,
+   "aaf39738",
+   "Dried Setaria Italica Bleached Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   3.145,
+   "cca673c8",
+   "Dried Setaria Italica Salmon Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   3.145,
+   "decdcda7",
+   "Dried Setaria Italica Pink Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   3.145,
+   "ea14d7e5",
+   "Dried Setaria Italica Caramel Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   3.145,
+   "f8c9b657",
+   "Dried Setaria Italica Yellow Bunch",
+   11.35,
+   47.05
+  ],
+  [
+   4.092,
+   "ad0442ff",
+   "Pres Erica Bleached Bunch",
+   13.05,
+   66.45
+  ],
+  [
+   4.462,
+   "71f7423a",
+   "Pres Phoenix 10pc Yellow Bunch",
+   11.8,
+   64.45
+  ],
+  [
+   4.535,
+   "8717b7d3",
+   "Dried Setaria Bleached Bunch",
+   8.5,
+   47.05
+  ],
+  [
+   6.923,
+   "d8453327",
+   "Cymbidium Mixed",
+   33.15,
+   262.65
+  ]
+ ]
+}
