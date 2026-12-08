@@ -144,7 +144,7 @@ REPL = [
     ("fetch('catalog.json'", "fetch('holland.json'"),
     ("const newOrderId = () => { const d = new Date(); return 'BN-'", "const newOrderId = () => { const d = new Date(); return 'NL-'"),   # NL orders: no online payment, price confirmed first
     ("const PAGE_KEY = 'bunches';", "const PAGE_KEY = 'holland';"),
-    ("const MIN_ORDER = 0;", "const MIN_ORDER = 1000;"),   # Holland pre-orders: at least 1,000 SAR incl. VAT (Khalid, 28 Nov; was 300)
+    ("const MIN_ORDER = 0;", "const MIN_ORDER = 3000;"),   # Holland pre-orders: at least 3,000 SAR incl. VAT (Khalid, 8 Dec; was 1,000)
     # reserve-now-pay-later is off (Khalid, 8 Nov): Holland orders pay online at checkout
     ('🔒 دفع آمن · لو نقص صنف من طلبك نرجع قيمته كاملة · تحتاج مساعدة؟', '🔒 دفع آمن · لو ما وصلت الشحنة أو نقص صنف نرجع قيمته كاملة · تحتاج مساعدة؟'),   # book now, pay from the link once confirmed (Khalid, 2026-10-27)
     ("kind:'bunch'", "kind:'holland'"),
@@ -198,7 +198,7 @@ S = 'https://www.awefloral.com'
 k = s
 SMALL = [
     ("const SMALL_MAX = 0;", "const SMALL_MAX = 20;"),
-    ("const MIN_ORDER = 1000;", "const MIN_ORDER = 150;"),   # small-orders page: 150 SAR minimum (Khalid, 9 Nov)
+    ("const MIN_ORDER = 3000;", "const MIN_ORDER = 150;"),   # small-orders page: 150 SAR minimum (Khalid, 9 Nov)
     (S + '/holland.html', S + '/holland-small.html'),
     (S + '/en/holland.html', S + '/en/holland-small.html'),
     ('href="/en/holland.html"', 'href="/en/holland-small.html"'),
