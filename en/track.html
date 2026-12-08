@@ -496,6 +496,7 @@ async function payNow(btn, tm){
     if(j.error === 'tamara_email'){ paying = false; btn.disabled = false; btn.textContent = 'Split it with Tamara'; askTmEmail(btn); return; }   // no message to the shop: the customer types the email here
     if(j.error === 'coupon'){ paying = false; COUPON = ''; alertBox(j.dropped ? 'Discount code' + ' ' + j.dropped + ' ' + 'no longer applies, so we removed it and updated the total. Check the amount and tap Pay.' : cpnErr(j.why) + ' Type the code again or continue without it.'); load(); return; }
     alertBox(j.error === 'already_paid' ? 'This order is already paid.' : j.error === 'not_confirmed' ? 'الطلب تغيّر أو ما انؤكد للحين. حدّث الصفحة.' : j.error === 'date' ? 'That delivery time is no longer available. Pick a new day below, then pay.' : j.error === 'paying' ? PAYING_TX : j.error === 'item' ? '«' + (((CUR && CUR.items[j.idx]) || {}).n || '') + '» ' + 'is sold out today. Reduce or remove it in “Edit my order”, then pay.' : j.error === 'closed' ? 'Orders are paused for now. Message us on WhatsApp.'
+      : j.error === 'tap_down' ? 'Card payment is temporarily unavailable. Use the Tamara button, or message us on WhatsApp to pay by bank transfer.'
       : j.error === 'tamara_amount' ? 'This amount is outside Tamara’s limits. Pay with mada or Apple Pay.'
       : 'We couldn’t open the payment page right now. Try again shortly or message us on WhatsApp.');
   } catch(e){ alertBox('We couldn’t open the payment page right now. Check your connection and try again.'); }

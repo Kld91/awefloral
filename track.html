@@ -496,6 +496,7 @@ async function payNow(btn, tm){
     if(j.error === 'tamara_email'){ paying = false; btn.disabled = false; btn.textContent = 'قسّمها مع تمارا'; askTmEmail(btn); return; }   // no message to the shop: the customer types the email here
     if(j.error === 'coupon'){ paying = false; COUPON = ''; alertBox(j.dropped ? 'كود الخصم' + ' ' + j.dropped + ' ' + 'ما عاد صالح، شلناه وحدّثنا الإجمالي. راجع المبلغ واضغط ادفع.' : cpnErr(j.why) + ' اكتب الكود من جديد أو كمّل بدونه.'); load(); return; }
     alertBox(j.error === 'already_paid' ? 'الطلب مدفوع من قبل.' : j.error === 'not_confirmed' ? 'الطلب تغيّر أو ما انؤكد للحين. حدّث الصفحة.' : j.error === 'date' ? 'موعد التوصيل ما عاد متاح. اختر يوم جديد تحت، وبعدها ادفع.' : j.error === 'paying' ? PAYING_TX : j.error === 'item' ? '«' + (((CUR && CUR.items[j.idx]) || {}).n || '') + '» ' + 'خلص اليوم. قلّله أو شيله من «أعدّل طلبي» وكمّل الدفع.' : j.error === 'closed' ? 'الطلبات متوقفة مؤقتاً. كلمنا على الواتساب.'
+      : j.error === 'tap_down' ? 'الدفع بالبطاقة متوقف مؤقتاً من البنك. ادفع بزر «قسّمها مع تمارا»، أو كلّمنا على الواتساب للتحويل البنكي.'
       : j.error === 'tamara_amount' ? 'المبلغ خارج حدود تمارا. ادفع بمدى أو Apple Pay.'
       : 'ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي أو كلمنا على الواتساب.');
   } catch(e){ alertBox('ما قدرنا نفتح صفحة الدفع الحين. تأكد من الإنترنت وجرّب مرة ثانية.'); }
