@@ -3136,7 +3136,7 @@ function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []
    («موعد التوصيل … تعديل») and pressing pay with that line on screen is the customer's confirmation (Khalid, 9 Dec 2026) */
 function dlvAuto(){ try { const f = $('#fDate'), d = f.value; if(f.dataset.touched || DLV.m === 'sched' || DLV.m === 'exp' || expOn() || sgSkip() || !d) return -1;
   if(d < f.min || d < ryToday() || SLOTCAP.closed.includes(d)) return -1;
-  const sel = $('#fSlot').selectedIndex, i = sel >= 0 && slotOpen(sel, d) && !slotFull(sel, d) ? sel : SLOTS.findIndex((x, k) => slotOpen(k, d) && !slotFull(k, d)); return i; } catch(e){ return -1; } }
+  return SLOTS.findIndex((x, k) => slotOpen(k, d) && !slotFull(k, d)); } catch(e){ return -1; } }   // the customer picked nothing: the earliest open time
 function dlvConfirm(){ const i = dlvAuto(); if(i < 0) return; const f = $('#fDate'); $('#fSlot').selectedIndex = i; f.dataset.touched = '1'; DLV = { m: 'sched', date: f.value, slot: i, edit: false }; try { dlvSave(); } catch(e){} try { paintChips(); paintDlv(); } catch(e){} paintDlvSum(); }
 function paintDlvSum(){ const box = $('#dlvSum'); if(!box) return; const en = document.documentElement.lang === 'en';
   let d = '', i = -1, auto = false;
