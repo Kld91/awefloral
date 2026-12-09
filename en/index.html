@@ -490,6 +490,7 @@ html[lang="en"] .ft-logo::after{display:none}
 #cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
 .sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
 .sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
+.dlvsum{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 6px}.dlvsum[hidden]{display:none}.dlvsum small{display:block;color:#6b6b6b;font-weight:400;margin-top:2px}.dlvsum-e{background:none;border:0;color:#2F7A55;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;flex:none}
 .stback{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 0;text-decoration:underline;cursor:pointer}
 #checkout:not(.showopt) .optx{display:none!important}.optlink{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;padding:2px 0 0;text-align:start;cursor:pointer}.optlink small{color:var(--muted);font-weight:400}
 .sfoot{display:flex;align-items:center;gap:8px;padding:10px var(--gut) calc(10px + var(--bot));border-top:1px solid var(--line);background:var(--paper)}
@@ -878,6 +879,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <div class="field"><label for="fSlot">Time</label><select class="in" id="fSlot"></select></div>
           </div>
         </div>
+        <div class="box dlvsum" id="dlvSum" data-st="3" hidden><span id="dlvSumT"></span><button type="button" class="dlvsum-e" id="dlvSumEdit">Edit</button></div>
         <div class="field" id="cardMsgField" data-st="3">
           <label for="fCard">Card message <span class="free-tag">Free</span></label>
           <div class="ideas" id="cardIdeas"></div>
@@ -3118,8 +3120,26 @@ function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.datase
   $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'Next: delivery' : 'Next: card & pay';
   const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
   try { sessionStorage.setItem('awe_step', String(n)); } catch(e){}
+  try { paintDlvSum(); } catch(e){}
   try { beacon('step', { value: n, ref: IAB ? 'iab' : 'web' }); } catch(e){} }
-function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []).forEach(k => { if(all[k]) out[k] = all[k]; }); return out; }
+function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []).forEach(k => { if(all[k]) out[k] = all[k]; }); if(n === 2 && out.eDate && dlvAuto() >= 0) delete out.eDate; return out; }
+/* a delivery time the page filled in by itself (the customer never tapped a day): no dead-end error any more. Step 3 shows it on top
+   («موعد التوصيل … تعديل») and pressing pay with that line on screen is the customer's confirmation (Khalid, 9 Dec 2026) */
+function dlvAuto(){ try { const f = $('#fDate'), d = f.value; if(f.dataset.touched || DLV.m === 'sched' || DLV.m === 'exp' || expOn() || sgSkip() || !d) return -1;
+  if(d < f.min || d < ryToday() || SLOTCAP.closed.includes(d)) return -1;
+  const sel = $('#fSlot').selectedIndex, i = sel >= 0 && slotOpen(sel, d) && !slotFull(sel, d) ? sel : SLOTS.findIndex((x, k) => slotOpen(k, d) && !slotFull(k, d)); return i; } catch(e){ return -1; } }
+function dlvConfirm(){ const i = dlvAuto(); if(i < 0) return; const f = $('#fDate'); $('#fSlot').selectedIndex = i; f.dataset.touched = '1'; DLV = { m: 'sched', date: f.value, slot: i, edit: false }; try { dlvSave(); } catch(e){} try { paintChips(); paintDlv(); } catch(e){} paintDlvSum(); }
+function paintDlvSum(){ const box = $('#dlvSum'); if(!box) return; const en = document.documentElement.lang === 'en';
+  let d = '', i = -1, auto = false;
+  try { if(sgSkip() || DLV.m === 'exp' || expOn()){ box.hidden = true; return; } } catch(e){}
+  const a = dlvAuto(); if(a >= 0){ d = $('#fDate').value; i = a; auto = true; } else if($('#fDate').dataset.touched || DLV.m === 'sched'){ d = $('#fDate').value; i = $('#fSlot').selectedIndex; }
+  if(!d || i < 0 || !SLOTS[i]){ box.hidden = true; return; }
+  let day; if(d === dayIso(0)) day = en ? 'Today' : 'Day'; else if(d === dayIso(1)) day = en ? 'Tomorrow' : 'reel';
+  else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch(e){ day = d; } }
+  $('#dlvSumT').innerHTML = '<b>' + (en ? 'Delivery: ' : 'Delivery: ') + esc(day) + ' · <bdi>' + esc(SLOTS[i]) + '</bdi></b>' + (auto ? '<small>' + (en ? 'The earliest open time. Pay to confirm it, or change it.' : 'أقرب موعد متاح. اضغط ادفع لتأكيده، أو غيّره.') + '</small>' : '');
+  $('#dlvSumEdit').textContent = en ? 'Change' : 'Edit'; box.hidden = false; }
+document.addEventListener('click', e => { if(!e.target.closest('#dlvSumEdit')) return; setStep(2); setTimeout(() => { const w = $('#whenField'); if(w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); });
+document.addEventListener('change', e => { if(e.target && /^(fDate|fSlot|fExp)$/.test(e.target.id)) setTimeout(paintDlvSum, 0); });
 function showStepErrs(e){ const ks = Object.keys(e); ks.forEach(k => { const el = $('#' + k); if(el){ el.hidden = false; el.textContent = Array.isArray(e[k]) ? e[k].join(' ') : e[k]; } });
   const first = ks.length && $('#' + ks[0]); if(first){ const fld = first.closest('.field') || first; fld.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
 const sgSkip = () => { try { return sgOnly(); } catch(e){ return false; } };   // a subscription-only cart has no delivery step
@@ -3127,6 +3147,7 @@ $('#stepNext').addEventListener('click', () => { const e = stepErrs(STEP); if(Ob
 $('#stepBack').addEventListener('click', () => setStep(STEP === 3 && sgSkip() ? 1 : Math.max(1, STEP - 1)));
 $('#optMore').addEventListener('click', () => { $('#checkout').classList.add('showopt'); $('#optMore').hidden = true; });
 ['#payBtn', '#sendBtn', '#copyBtn'].forEach(sel => { const b = $(sel); if(b) b.addEventListener('click', ev => {   // something in an earlier step is missing: go back there instead of an error the customer can't see
+  if(STEP === 3 && !$('#dlvSum').hidden) dlvConfirm();   // the time on top of step 3 was on screen: paying confirms it
   for(const n of [1, 2]){ const e = stepErrs(n); if(Object.keys(e).length){ ev.preventDefault(); ev.stopImmediatePropagation(); setStep(n); setTimeout(() => showStepErrs(e), 60); return; } } }, true); });
 // a refresh or a closed sheet keeps the customer's place: the cart opens again on the step they were on, unless an earlier step is now missing something (Khalid, 3 Dec 2026)
 function stepResume(){ let n = 1; try { n = Math.min(3, Math.max(1, +sessionStorage.getItem('awe_step') || 1)); } catch(e){}
