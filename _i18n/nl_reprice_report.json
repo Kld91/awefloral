@@ -1,11 +1,11 @@
 {
- "day": "2026-12-08",
- "items": 20222,
- "not_in_florazul": 3475,
- "held": 721,
- "down": 8305,
- "up": 1225,
- "same": 6496,
+ "day": "2026-12-09",
+ "items": 16747,
+ "not_in_florazul": 109,
+ "same": 15800,
+ "held": 715,
+ "up": 72,
+ "down": 51,
  "held_low": [
   [
    -0.806,
@@ -36,11 +36,11 @@
    3.25
   ],
   [
-   -0.643,
+   -0.656,
    "b8144189",
    "Hydrangea M Pinky Babypink X20",
    34.9,
-   12.45
+   12
   ],
   [
    -0.636,
@@ -64,18 +64,18 @@
    37.55
   ],
   [
+   -0.628,
+   "5bf5d5ac",
+   "Hydrangea M Pinky Babypink",
+   56.55,
+   21.05
+  ],
+  [
    -0.615,
    "bd3d85ba",
    "Cymbidium Mini Rincon 'claris'",
    70.6,
    27.2
-  ],
-  [
-   -0.605,
-   "5bf5d5ac",
-   "Hydrangea M Pinky Babypink",
-   56.55,
-   22.35
   ]
  ],
  "held_high": [
