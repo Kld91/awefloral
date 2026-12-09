@@ -491,6 +491,19 @@ html[lang="en"] .ft-logo::after{display:none}
 #cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
 .sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
 .sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
+/* desktop (Khalid, 9 Dec 2026): a wider store column, 3 products a row, and the product page with its photo beside the details; the phone layout is unchanged */
+@media (min-width:1100px){
+  :root{--col:820px}
+  .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .slide{flex-basis:calc(50% - 8px)}
+  .strip .card{flex-basis:180px}
+  .rvc{flex-basis:320px}
+  .ugc{flex-basis:240px}
+  .p-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;padding-top:16px}
+  .p-top>#psArt{position:sticky;top:0;padding-inline-start:var(--gut)}
+}
+@media (max-width:1849px){.side{display:none!important}}
+
 .ps-ph{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:#2F7A55;font-size:14px;font-weight:600}
 .dlvsum{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 6px}.dlvsum[hidden]{display:none}.dlvsum small{display:block;color:#6b6b6b;font-weight:400;margin-top:2px}.dlvsum-e{background:none;border:0;color:#2F7A55;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;flex:none}
 .stback{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 0;text-decoration:underline;cursor:pointer}
@@ -799,7 +812,7 @@ html[lang="en"] .ft-logo::after{display:none}
     <button type="button" class="ask-inline ask-psb" data-askps hidden>اسأل عن هذه الباقة: الحجم، عمرها، ووقت التوصيل</button>
     <div class="sfoot">
       <button class="btn sq" type="button" id="psAdd" aria-label="أضف للسلة"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 12H6.6L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M12 11.5v5M9.5 14h5"/></svg></button>
-      <button class="btn grow" type="button" id="psGift">إهداء</button>
+      <button class="btn grow" type="button" id="psGift">أرسلها هدية</button>
       <button class="btn primary grow" type="button" id="psBuy">شراء</button>
     </div>
   </div>
@@ -1879,7 +1892,7 @@ function openProduct(pid, color){
   const sameCat = sameOf(p);
   const alts = avail(p) ? [] : altFor(pid);   // closed today: the closest open ones first, so the visit can still end in an order
   $('#psBody').innerHTML = `
-    <div id="psArt">${galHTML(pid, ps.color)}</div>
+    <div class="p-top"><div id="psArt">${galHTML(pid, ps.color)}</div><div class="p-info">
     <div class="p-head"><h1 id="psName">${esc(itemName(ps))}</h1><a class="rvline" id="psRvLine" href="#psRv" hidden></a><div class="pr">${priceH(p)}</div><p class="eta" id="psEta"></p><p class="ps-ph"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span>تشوف صورة طلبك قبل يطلع</span></p><p class="tm-line" id="psTm" hidden></p><div class="pay-strip"><span>الدفع</span><img class="pmk" src="/assets/pay/mada.svg" alt="مدى" width="51" height="17" decoding="async"><img class="pmk ap" src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" decoding="async"><img class="pmk tm" src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="تمارا" width="58" height="17" decoding="async"></div><p class="ps-grt"><b>وصلت تالفة أو غلط؟</b> نبدلها أو نرجع فلوسك كاملة</p><p class="p-off" id="psOff" hidden>غير متوفر حالياً</p><p class="p-left" id="psLeft" hidden></p></div>
     <div id="psAlt">${altHTML(alts)}</div>
     ${specHTML(pid)}
@@ -1900,6 +1913,7 @@ function openProduct(pid, color){
       <div class="field" id="psAdds" hidden></div>
       <div class="field"><span class="lbl">الكمية</span><div class="qty"><button type="button" id="psMinus" aria-label="أقل">−</button><output id="psQty" class="num">1</output><button type="button" id="psPlus" aria-label="أكثر">+</button></div></div>
     </div>
+    </div></div>
     ${sizeHTML(pid, ps.color)}
     <section class="sec" id="psRv" style="margin-top:28px" hidden></section>
     <div id="psSame">${sameHTML(sameCat)}</div>`;
@@ -1956,7 +1970,7 @@ function updatePs(){
   $('#psOff').hidden = !off; ['#psAdd', '#psGift', '#psBuy'].forEach(s => $(s).disabled = off);
   const left = LEFT[ps.pid + (ps.color ? ':' + ps.color : '')] || LEFT[ps.pid];
   $('#psLeft').hidden = off || !left; if(left) $('#psLeft').textContent = left === 1 ? 'باقي واحد بس' : `باقي ${left} بس`;
-  $('#psBuy').innerHTML = off ? 'غير متوفر' : `شراء · ${moneyH((p.price + (ps.food ? FOOD.price : 0) + addsPrice(ps.adds)) * ps.qty)}`;
+  $('#psBuy').innerHTML = off ? 'غير متوفر' : 'اطلبها لنفسك' + ' · ' + moneyH((p.price + (ps.food ? FOOD.price : 0) + addsPrice(ps.adds)) * ps.qty);
   paintTm();
 }
 /* when it arrives: today while a delivery slot is still reachable (Riyadh time), otherwise tomorrow */
@@ -1986,8 +2000,9 @@ function specHTML(pid){
   // no stem count: the delivery-app counts don't always match the photo, and a mismatch turns into a complaint
   return c.length ? `<div class="p-spec">${c.join('')}</div>` : '';
 }
-function etaText(){ if(SLOTS.some((x, i) => slotOpen(i, ryToday()))) return 'اطلب الحين ويوصل اليوم';
-  const h = ryNow().hour; return (EXP_LIVE || PAY_TEST) && h >= EXP.from && h < EXP.to ? 'يوصل بكرة، أو يطلع لك خلال ساعة بالتوصيل السريع ('  + EXP.fee + ' ريال)' : 'اطلب الحين ويوصل بكرة'; }
+function etaText(){ if(!SLOTCAP.closed.includes(ryToday()) && SLOTS.some((x, i) => slotOpen(i, ryToday()) && !slotFull(i, ryToday()))) return 'اطلب الحين ويوصل اليوم';
+  const h = ryNow().hour, t = ryToday(), shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;   // a closed day stops express too, same as the home card
+  return (EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to ? 'يوصل بكرة، أو يطلع لك خلال ساعة بالتوصيل السريع ('  + EXP.fee + ' ريال)' : 'اطلب الحين ويوصل بكرة'; }
 function paintTm(){   // "or N interest-free payments of X with Tamara" under the price, when Tamara takes this amount
   const gone = !ps.pid || !avail(PRODUCTS[ps.pid]) || offC(ps.pid, ps.color);
   const eta = $('#psEta'); if(eta) eta.textContent = gone ? '' : etaText();
