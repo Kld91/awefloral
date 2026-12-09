@@ -491,18 +491,7 @@ html[lang="en"] .ft-logo::after{display:none}
 #cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
 .sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
 .sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
-/* desktop (Khalid, 9 Dec 2026): a wider store column, 3 products a row, and the product page with its photo beside the details; the phone layout is unchanged */
-@media (min-width:1100px){
-  :root{--col:820px}
-  .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero .slide{flex-basis:calc(50% - 8px)}
-  .strip .card{flex-basis:180px}
-  .rvc{flex-basis:320px}
-  .ugc{flex-basis:240px}
-  .p-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;padding-top:16px}
-  .p-top>#psArt{position:sticky;top:0;padding-inline-start:var(--gut)}
-}
-@media (max-width:1849px){.side{display:none!important}}
+#psBuy{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;gap:1px}#psBuy .bp{font-size:12px;font-weight:500;opacity:.85}
 
 .ps-ph{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:#2F7A55;font-size:14px;font-weight:600}
 .dlvsum{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 6px}.dlvsum[hidden]{display:none}.dlvsum small{display:block;color:#6b6b6b;font-weight:400;margin-top:2px}.dlvsum-e{background:none;border:0;color:#2F7A55;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;flex:none}
@@ -1970,7 +1959,7 @@ function updatePs(){
   $('#psOff').hidden = !off; ['#psAdd', '#psGift', '#psBuy'].forEach(s => $(s).disabled = off);
   const left = LEFT[ps.pid + (ps.color ? ':' + ps.color : '')] || LEFT[ps.pid];
   $('#psLeft').hidden = off || !left; if(left) $('#psLeft').textContent = left === 1 ? 'باقي واحد بس' : `باقي ${left} بس`;
-  $('#psBuy').innerHTML = off ? 'غير متوفر' : 'اطلبها لنفسك' + ' · ' + moneyH((p.price + (ps.food ? FOOD.price : 0) + addsPrice(ps.adds)) * ps.qty);
+  $('#psBuy').innerHTML = off ? 'غير متوفر' : 'اطلبها لنفسك' + '<small class="bp">' + moneyH((p.price + (ps.food ? FOOD.price : 0) + addsPrice(ps.adds)) * ps.qty) + '</small>';
   paintTm();
 }
 /* when it arrives: today while a delivery slot is still reachable (Riyadh time), otherwise tomorrow */
