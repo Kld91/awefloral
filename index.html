@@ -144,6 +144,7 @@ main>*{min-width:0}
 .rvc.open blockquote,.rvc.open .rvit{-webkit-line-clamp:unset;display:block}
 /* customer photos: shared from the gift card's page (with the customer's OK), each tagged with the product */
 .strip .ugc{flex:0 0 min(62%,230px)}
+.strip.proof{align-items:flex-start}
 .ugc{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
 .ugc img{display:block;width:100%;height:100%;object-fit:cover}
 .ugc a.ugt{position:absolute;inset-inline:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:rgba(255,255,255,.95);color:#15201A;text-decoration:none;font-size:13px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.18)}
@@ -1568,6 +1569,7 @@ function viewHome(){
       `<a class="slide" href="#/sub"><img class="art" src="/img/p/sub-2-1.webp" alt="" loading="lazy" decoding="async"><div class="cap"><b>الاشتراك الأسبوعي</b><span>5 فازات على 5 أسابيع، تدفع 4</span></div>`].filter(Boolean);
       return sl.map((h, i) => h + `<i>${i + 1} / ${sl.length}</i></a>`).join(''); })()}
   </div>
+  <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">كيف تبي نوصل طلبك؟</h2>
     <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>توصيل سريع</b><small>يطلع خلال ساعة</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>حدد موعد التوصيل</b><small>اختر اليوم والفترة</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
@@ -1575,8 +1577,6 @@ function viewHome(){
   ${newP.length ? `<section class="sec"><div class="sh"><div><small class="kick">وصل حديثاً</small><h2>جديدنا</h2><p>باقات وفازات جديدة من المنسّق</p></div><a class="more" href="#/c/new">عرض الكل</a></div><div class="strip">${newP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>شاهدتها مؤخراً</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec"><div class="sh"><div><h2>مختارات المنسّق</h2><p>اللي نرشحه هالأسبوع</p></div></div><div class="grid2">${picks.map(p => cardHTML(p)).join('')}</div></section>
-  <section class="sec" id="rvHome" hidden></section>
-  <section class="sec" id="ugcHome" hidden></section>
   <section class="sec"><div class="sh"><div><h2>وش المناسبة؟</h2><p>ومعها كرت الإهداء، 14 تصميم</p></div><a class="more" href="#/occ">كل المناسبات</a></div>
     <div class="occ occ-cards">${occ.map(([k]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}"><img class="art" src="${cardImg(o)}" ${cardErr(o)} alt="كرت ${esc(o.card)}" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
   <section class="sec"><div class="sh"><div><h2>تسوّق حسب النوع</h2></div><a class="more" href="#/c/all">كل المنتجات</a></div>
@@ -1711,22 +1711,27 @@ document.addEventListener('click', e => { if(e.target.closest('#wBan')) cpnSave(
 setTimeout(wBanPaint, 0);
 /* customer photos (published from the dashboard, the customer agreed): a strip on the home page, each with a tag to its product */
 let UGCP = null;
-function ugcPaint(){
-  if(!API) return;
-  (UGCP || (UGCP = fetch(apiURL('/ugc')).then(r => r.ok ? r.json() : null).catch(() => null))).then(d => {
-    const box = $('#ugcHome'); if(!box || !d || !d.list || !d.list.length) return;
-    const L = d.list.filter(x => !x.pid || PRODUCTS['g' + x.pid] || PRODUCTS[x.pid]).slice(0, 12); if(!L.length) return;
-    box.innerHTML = `<div class="sh"><div><h2>صور من عملائنا</h2><p class="hint" style="margin:4px 0 0">صور الطلبات كما وصلت، يشاركونا فيها عملاؤنا</p></div></div><div class="strip">${L.map(x => {
-      const p = PRODUCTS['g' + x.pid] || PRODUCTS[x.pid], img = mediaURL('/ugc/img?k=' + encodeURIComponent(x.k));
-      return `<figure class="ugc"><img src="${esc(img)}" alt="${esc(p ? p.name + ' كما وصلت للعميل' : 'صورة طلب من عميل')}" loading="lazy" decoding="async">${p ? `<a class="ugt" href="${pHref(p)}"><b>${esc(p.name)}</b><span>${money(p.price)} ←</span></a>` : ''}</figure>`; }).join('')}</div>`;
+function ugcData(){ if(!API) return Promise.resolve(null); return UGCP || (UGCP = fetch(apiURL('/ugc')).then(r => r.ok ? r.json() : null).catch(() => null)); }
+function ugcFig(x){ const p = PRODUCTS['g' + x.pid] || PRODUCTS[x.pid], img = mediaURL('/ugc/img?k=' + encodeURIComponent(x.k));
+  return `<figure class="ugc"><img src="${esc(img)}" alt="${esc(p ? p.name + ' كما وصلت للعميل' : 'صورة طلب من عميل')}" loading="lazy" decoding="async">${p ? `<a class="ugt" href="${pHref(p)}"><b>${esc(p.name)}</b><span>${money(p.price)} ←</span></a>` : ''}</figure>`; }
+/* reviews and customer photos (site reviews + photos the dashboard published, e.g. from delivery-app orders) are one section,
+   right under the hero: photos first, mixed with the reviews that carry a photo, then the text-only reviews (Khalid, 9 Dec 2026) */
+function proofPaint(){
+  Promise.all([reviewsData().catch(() => null), ugcData()]).then(([d, u]) => {
+    const box = $('#rvHome'); if(!box) return;
+    const rv = d && d.count >= 5 && d.list && d.list.length ? d : null;
+    const ug = u && u.list ? u.list.filter(x => !x.pid || PRODUCTS['g' + x.pid] || PRODUCTS[x.pid]).slice(0, 12) : [];
+    if(!rv && !ug.length) return;
+    const withPh = rv ? rv.list.filter(v => v.ph).slice(0, 10) : [], noPh = rv ? rv.list.filter(v => !v.ph).slice(0, 6) : [];
+    const items = []; for(let k = 0; k < Math.max(withPh.length, ug.length); k++){ if(ug[k]) items.push(ugcFig(ug[k])); if(withPh[k]) items.push(rvCard(withPh[k])); }
+    noPh.forEach(v => items.push(rvCard(v)));
+    box.innerHTML = `<div class="sh"><div><h2>آراء وصور عملائنا</h2>${rv ? rvHeadHTML(rv) : '<p class="hint" style="margin:4px 0 0">صور الطلبات كما وصلت، يشاركونا فيها عملاؤنا</p>'}</div></div>${rv ? rvTopHTML(rv) : ''}<div class="strip proof">${items.slice(0, 18).join('')}</div>${rv ? '<p class="hint" style="margin:8px var(--gut) 0">نشكر كل من يقيّم طلبه بكود خصم على طلبه الجاي، مهما كان تقييمه.</p>' : ''}`;
     box.hidden = false; });
 }
 function homeAfter(){
   paintDlv(); loadSlots();
   wBanPaint();
-  reviewsData().then(d => { const box = $('#rvHome'); if(!box || !d || d.count < 5 || !d.list.length) return;
-    box.innerHTML = `<div class="sh"><div><h2>آراء عملائنا</h2>${rvHeadHTML(d)}</div></div>${rvTopHTML(d)}<div class="strip">${d.list.slice(0, 10).map(rvCard).join('')}</div><p class="hint" style="margin:8px var(--gut) 0">نشكر كل من يقيّم طلبه بكود خصم على طلبه الجاي، مهما كان تقييمه.</p>`; box.hidden = false; });
-  ugcPaint();
+  proofPaint();
   const ws = $$('[data-ws]'); if(!ws.length) return;
   fetch('/catalog.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if(!d.closed) ws.forEach(a => { a.hidden = false; }); }).catch(() => {});
 }
