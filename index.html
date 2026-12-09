@@ -1550,9 +1550,9 @@ function viewHome(){
   const minA = Math.min(...A.map(p => p.price));
   // each product shows once on the home page: a section skips what an earlier section already showed (Khalid, 9 Dec 2026)
   const SEEN = new Set(bestP.map(p => p.id)), uniq = (a, n) => { const o = a.filter(p => p && !SEEN.has(p.id)).slice(0, n || 99); o.forEach(p => SEEN.add(p.id)); return o; };
-  const newS = uniq(newP, 10), pickS = uniq(picks, 6), aS = uniq(A.filter(avail), 12);
   const mo = new Date().getMonth() + 1, MON = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const season = SEASON_SETS.find(x => x.ms.includes(mo)), seasonP = season ? season.ids.map(id => PRODUCTS[id]).filter(avail) : [];
+  const newS = uniq(newP, 10), pickS = uniq(picks, 6), seasonS = uniq(seasonP, 12), aS = uniq(A.filter(avail), 12);
   const inSeason0 = FLW_SEASON.filter(f => f.ms.includes(mo)), inSeason = inSeason0.length >= 2 ? inSeason0 : [];
   const occ = [['bday','g22347285',''],['love','g20973269',''],['babygirl','baby','lightpink'],['babyboy','baby','cream'],['grad','g20888056',''],['wedding','g22306584',''],['getwell','g21040015',''],['thanks','g22306479','']]
     .filter(([k, id]) => PRODUCTS[id] && OCCASIONS.some(o => o.k === k));
@@ -1585,7 +1585,7 @@ function viewHome(){
     <div class="occ occ-cards">${occ.map(([k]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}"><img class="art" src="${cardImg(o)}" ${cardErr(o)} alt="كرت ${esc(o.card)}" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
   <section class="sec"><div class="sh"><div><h2>تسوّق حسب النوع</h2></div><a class="more" href="#/c/all">كل المنتجات</a></div>
     <div class="types">${types.map(([u, n, id, ck]) => `<a href="${u}">${artHTML(id, ck, 'art')}<span>${n}</span></a>`).join('')}</div></section>
-  ${seasonP.length ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
+  ${seasonS.length >= 2 ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${aS.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>مجموعة أو فلورا</h2><p>تنسيقات المنسّق</p></div><a class="more" href="#/c/A">عرض الكل</a></div><div class="strip">${aS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${plantP.length ? `<section class="sec"><div class="sh"><div><small class="kick">جديد</small><h2>نباتات</h2><p>نباتات طبيعية في أصيص، توصل لباب البيت</p></div><a class="more" href="#/c/P">عرض الكل</a></div><div class="strip">${plantP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <a class="promo" href="#/sub"><span class="pt"><b>ورد جديد كل أسبوع</b><span>اشتراك أسبوعي: 5 فازات على 5 أسابيع، تدفع 4.</span><em>اعرف أكثر ←</em></span><img class="art" src="/img/p/sub-3-1s.webp" alt="" loading="lazy" decoding="async" width="112" height="140"></a>
