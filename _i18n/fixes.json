@@ -2162,7 +2162,7 @@
  "3992": "through a licensed payment gateway",
  "3993": "height approx.",
  "1102": "cm",
- "3994": "See a photo of your order before it leaves",
+ "3994": "You see a photo of your order before it leaves",
  "3995": "and the delivery photo, on your tracking link",
  "3996": "Before delivery",
  "3997": "You see a photo of your order before it leaves, on your tracking link",
@@ -3877,5 +3877,9 @@
  "5684": "White hydrangeas, white lilies, white carnations and ruscus in a glass vase",
  "5685": "Customer reviews & photos",
  "5686": "Delivery: ",
- "5687": "The earliest open time. Pay to confirm it, or change it."
+ "5687": "The earliest open time. Pay to confirm it, or change it.",
+ "5688": "Send it as a gift",
+ "5689": "Order it for yourself",
+ "5690": "Leaves within an hour · ",
+ "5691": "free"
 }

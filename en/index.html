@@ -491,6 +491,7 @@ html[lang="en"] .ft-logo::after{display:none}
 #cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
 .sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
 .sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
+.ps-ph{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:#2F7A55;font-size:14px;font-weight:600}
 .dlvsum{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 6px}.dlvsum[hidden]{display:none}.dlvsum small{display:block;color:#6b6b6b;font-weight:400;margin-top:2px}.dlvsum-e{background:none;border:0;color:#2F7A55;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;flex:none}
 .stback{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 0;text-decoration:underline;cursor:pointer}
 #checkout:not(.showopt) .optx{display:none!important}.optlink{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;padding:2px 0 0;text-align:start;cursor:pointer}.optlink small{color:var(--muted);font-weight:400}
@@ -834,8 +835,8 @@ html[lang="en"] .ft-logo::after{display:none}
         <div class="subhead" style="margin-inline:0" data-st="1">Who is it for?</div>
         <div class="field" id="whoField" data-st="1">
           <div class="seg">
-            <label><input type="radio" name="who" id="whoGift" value="gift" checked> Gift</label>
-            <label><input type="radio" name="who" id="whoSelf" value="self"> For me</label>
+            <label><input type="radio" name="who" id="whoGift" value="gift" checked> Send it as a gift</label>
+            <label><input type="radio" name="who" id="whoSelf" value="self"> Order it for yourself</label>
           </div>
         </div>
         <div class="field" data-st="3"><label for="fPhone">Your mobile</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx or +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
@@ -945,7 +946,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <div class="trust-box" data-st="3">
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Arrived damaged or wrong?</b> We replace it or refund you in full · <a href="/en/returns.html">Policy</a></span></p>
           <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Secure payment</b> through a licensed payment gateway</span></p>
-          <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span><b>See a photo of your order before it leaves</b> and the delivery photo, on your tracking link</span></p>
+          <p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span><b>You see a photo of your order before it leaves</b> and the delivery photo, on your tracking link</span></p>
           <div class="tb-logos"><img src="/assets/pay/mada.svg" alt="mada" width="51" height="17" loading="lazy"><img src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" loading="lazy"><img src="/assets/pay/visa.svg" alt="Visa" width="50" height="16" loading="lazy"><img src="/assets/pay/mastercard.svg" alt="Mastercard" width="37" height="26" loading="lazy"><img src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="Tamara" width="58" height="18" loading="lazy"></div>
         </div>
         <p class="hint" style="margin:0" data-st="3">By sending your order or paying, you agree to the  <a href="/en/terms.html">Terms and Conditions</a> and <a href="/en/returns.html">Replacement and refund policy</a>.</p>
@@ -1545,8 +1546,11 @@ function menuPrune(){   // hide menu links to categories with nothing in stock t
 function viewHome(){
   const A = ALL().filter(p => p.cat === 'A'), newP = ALL().filter(p => isNew(p) && avail(p) && p.cat !== 'P'), plantP = ALL().filter(p => p.cat === 'P' && avail(p) && p.price >= 59).sort((a, b) => b.price - a.price).slice(0, 8),
     bestP = [...new Set([...HOT.map(id => PRODUCTS[id]), ...ALL().filter(p => 'BVL'.includes(p.cat) && p.price >= 70 && p.price <= 160).sort((a, b) => a.price - b.price)])].filter(p => p && avail(p) && p.cat !== 'P').slice(0, 10);
-  const picks = [...new Set([...['g12617755','g91093565','g7480697','g20973269','g22347285','baby'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p)).slice(0, 6);
+  const picks = [...new Set([...['g12617755','g91093565','g7480697','g20973269','g22347285','baby'].map(id => PRODUCTS[id]), ...ALL().filter(p => 'AVB'.includes(p.cat))])].filter(p => p && avail(p));
   const minA = Math.min(...A.map(p => p.price));
+  // each product shows once on the home page: a section skips what an earlier section already showed (Khalid, 9 Dec 2026)
+  const SEEN = new Set(bestP.map(p => p.id)), uniq = (a, n) => { const o = a.filter(p => p && !SEEN.has(p.id)).slice(0, n || 99); o.forEach(p => SEEN.add(p.id)); return o; };
+  const newS = uniq(newP, 10), pickS = uniq(picks, 6), aS = uniq(A.filter(avail), 12);
   const mo = new Date().getMonth() + 1, MON = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const season = SEASON_SETS.find(x => x.ms.includes(mo)), seasonP = season ? season.ids.map(id => PRODUCTS[id]).filter(avail) : [];
   const inSeason0 = FLW_SEASON.filter(f => f.ms.includes(mo)), inSeason = inSeason0.length >= 2 ? inSeason0 : [];
@@ -1570,19 +1574,19 @@ function viewHome(){
       return sl.map((h, i) => h + `<i>${i + 1} / ${sl.length}</i></a>`).join(''); })()}
   </div>
   <section class="sec" id="rvHome" hidden></section>
-  <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small>Leaves within an hour</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Schedule delivery</b><small>Pick a day and time</small></span></label></div>
-    <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  ${newP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
+  <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(EXP.fee) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Schedule delivery</b><small>Pick a day and time</small></span></label></div>
+    <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
+  ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Recently viewed</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  <section class="sec"><div class="sh"><div><h2>Florist’s picks</h2><p>What we recommend this week</p></div></div><div class="grid2">${picks.map(p => cardHTML(p)).join('')}</div></section>
+  ${pickS.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Florist’s picks</h2><p>What we recommend this week</p></div></div><div class="grid2">${pickS.slice(0, pickS.length - pickS.length % 2).map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec"><div class="sh"><div><h2>What’s the occasion?</h2><p>With a greeting card, 14 designs</p></div><a class="more" href="#/occ">All occasions</a></div>
     <div class="occ occ-cards">${occ.map(([k]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}"><img class="art" src="${cardImg(o)}" ${cardErr(o)} alt="Card ${esc(o.card)}" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
   <section class="sec"><div class="sh"><div><h2>Shop by type</h2></div><a class="more" href="#/c/all">All products</a></div>
     <div class="types">${types.map(([u, n, id, ck]) => `<a href="${u}">${artHTML(id, ck, 'art')}<span>${n}</span></a>`).join('')}</div></section>
   ${seasonP.length ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
-  <section class="sec"><div class="sh"><div><h2>Awe Floral collection</h2><p>Our florist’s designs</p></div><a class="more" href="#/c/A">View all</a></div><div class="strip">${A.map(p => cardHTML(p)).join('')}</div></section>
+  ${aS.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Awe Floral collection</h2><p>Our florist’s designs</p></div><a class="more" href="#/c/A">View all</a></div><div class="strip">${aS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${plantP.length ? `<section class="sec"><div class="sh"><div><small class="kick">New</small><h2>Plants</h2><p>Real potted plants, delivered to your door</p></div><a class="more" href="#/c/P">View all</a></div><div class="strip">${plantP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <a class="promo" href="#/sub"><span class="pt"><b>Fresh flowers every week</b><span>Weekly subscription: 5 vases over 5 weeks, pay for 4.</span><em>Learn more →</em></span><img class="art" src="/img/p/sub-3-1s.webp" alt="" loading="lazy" decoding="async" width="112" height="140"></a>
   ${inSeason.length ? `<section class="sec"><div class="sh"><div><small class="kick">In season now</small><h2>Flowers of ${MON[mo]}</h2><p>At their best this month</p></div><a class="more" href="/en/flowers/">Flower guide</a></div><div class="strip">${inSeason.map(f => `<a class="card" href="/en/flowers/${f.k}.html"><img class="art" src="${f.i}" alt="${esc(f.n)}" loading="lazy" decoding="async" width="240" height="240"><span class="nm">${esc(f.n)}</span><span class="op">${esc(f.m)}</span></a>`).join('')}</div></section>` : ''}
@@ -1876,7 +1880,7 @@ function openProduct(pid, color){
   const alts = avail(p) ? [] : altFor(pid);   // closed today: the closest open ones first, so the visit can still end in an order
   $('#psBody').innerHTML = `
     <div id="psArt">${galHTML(pid, ps.color)}</div>
-    <div class="p-head"><h1 id="psName">${esc(itemName(ps))}</h1><a class="rvline" id="psRvLine" href="#psRv" hidden></a><div class="pr">${priceH(p)}</div><p class="eta" id="psEta"></p><p class="tm-line" id="psTm" hidden></p><div class="pay-strip"><span>Payment</span><img class="pmk" src="/assets/pay/mada.svg" alt="mada" width="51" height="17" decoding="async"><img class="pmk ap" src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" decoding="async"><img class="pmk tm" src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="Tamara" width="58" height="17" decoding="async"></div><p class="ps-grt"><b>Arrived damaged or wrong?</b> We replace it or refund you in full</p><p class="p-off" id="psOff" hidden>Not available right now</p><p class="p-left" id="psLeft" hidden></p></div>
+    <div class="p-head"><h1 id="psName">${esc(itemName(ps))}</h1><a class="rvline" id="psRvLine" href="#psRv" hidden></a><div class="pr">${priceH(p)}</div><p class="eta" id="psEta"></p><p class="ps-ph"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2F7A55" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg><span>You see a photo of your order before it leaves</span></p><p class="tm-line" id="psTm" hidden></p><div class="pay-strip"><span>Payment</span><img class="pmk" src="/assets/pay/mada.svg" alt="mada" width="51" height="17" decoding="async"><img class="pmk ap" src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" decoding="async"><img class="pmk tm" src="/assets/pay/tamara-ar.svg" data-en="/assets/pay/tamara-en.svg" alt="Tamara" width="58" height="17" decoding="async"></div><p class="ps-grt"><b>Arrived damaged or wrong?</b> We replace it or refund you in full</p><p class="p-off" id="psOff" hidden>Not available right now</p><p class="p-left" id="psLeft" hidden></p></div>
     <div id="psAlt">${altHTML(alts)}</div>
     ${specHTML(pid)}
     <ul class="p-rows">
