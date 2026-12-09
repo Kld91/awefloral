@@ -491,6 +491,7 @@ html[lang="en"] .ft-logo::after{display:none}
 #cartSheet:not([data-step="1"]):not([data-step="2"]) #cstep{display:block}#checkout[data-step="2"] #expMsg [data-xpmap],#checkout[data-step="2"] #expMsg [data-xpunk]{display:none}
 .sfoot[data-step="1"] #copyBtn,.sfoot[data-step="1"] #sendBtn,.sfoot[data-step="1"] #payBtn,.sfoot[data-step="2"] #copyBtn,.sfoot[data-step="2"] #sendBtn,.sfoot[data-step="2"] #payBtn{display:none!important}
 .sfoot:not([data-step="1"]):not([data-step="2"]) #stepNext{display:none}
+#psEta .eta-l{display:block}#psEta .eta-l+.eta-l{margin-top:2px}
 #psBuy{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;gap:1px}#psBuy .bp{font-size:12px;font-weight:500;opacity:.85}
 
 .ps-ph{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:#2F7A55;font-size:14px;font-weight:600}
@@ -1989,12 +1990,24 @@ function specHTML(pid){
   // no stem count: the delivery-app counts don't always match the photo, and a mismatch turns into a complaint
   return c.length ? `<div class="p-spec">${c.join('')}</div>` : '';
 }
-function etaText(){ if(!SLOTCAP.closed.includes(ryToday()) && SLOTS.some((x, i) => slotOpen(i, ryToday()) && !slotFull(i, ryToday()))) return 'Order now for delivery today';
-  const h = ryNow().hour, t = ryToday(), shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;   // a closed day stops express too, same as the home card
-  return (EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to ? 'Delivered tomorrow, or leaves within an hour by express ('  + EXP.fee + ' SAR)' : 'Order now for delivery tomorrow'; }
+function etaText(){ return etaLines().map(x => x[0] + ': ' + x[1]).join(' · '); }
+/* the product page shows both ways, each with its own state (Khalid, 9 Dec 2026): scheduled = the earliest open time (free from SMALL.min);
+   express = only while express itself can take orders now. A full or closed scheduled day says nothing about express on its own;
+   a day closed from the dashboard closes both (Khalid's call) */
+function etaLines(price){
+  const en = document.documentElement.lang === 'en', out = [], t = ryToday();
+  let d = t, i = -1; for(let k = 0; k < 14; k++){ if(!SLOTCAP.closed.includes(d)){ i = SLOTS.findIndex((x, n) => slotOpen(n, d) && !slotFull(n, d)); if(i >= 0) break; } d = nextIso(d); }
+  if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'Day'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'reel';
+    else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'en-GB', { weekday: 'long' }); } catch(e){ day = d; } }
+    const free = price == null || price >= SMALL.min;
+    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'Free scheduled delivery' : 'Scheduled delivery'), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
+  const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
+  if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, SAR ' + EXP.fee : 'توصيل سريع بـ' + EXP.fee + ' SAR', en ? 'leaves within an hour, subject to availability' : 'leaves within an hour, subject to availability']);
+  return out;
+}
 function paintTm(){   // "or N interest-free payments of X with Tamara" under the price, when Tamara takes this amount
   const gone = !ps.pid || !avail(PRODUCTS[ps.pid]) || offC(ps.pid, ps.color);
-  const eta = $('#psEta'); if(eta) eta.textContent = gone ? '' : etaText();
+  const eta = $('#psEta'); if(eta) eta.innerHTML = gone ? '' : etaLines(PRODUCTS[ps.pid] && PRODUCTS[ps.pid].price).map(x => '<span class="eta-l"><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</span>').join('');
   const el = $('#psTm'); if(!el || !ps.pid) return;
   const t = PRODUCTS[ps.pid].price * ps.qty, on = !gone && (PAY_ONLINE || PAY_TEST) && !!API && tmOK(t);
   el.hidden = !on;
@@ -2323,6 +2336,7 @@ function loadSlots(){
     let d = $('#fDate').value;
     if(d && !$('#fDate').dataset.touched && !room(d)){ for(let k = 0; k < 30 && !room(d); k++) d = nextIso(d); $('#fDate').value = d; }
     paintSlots(); if($('#eDate') && !$('#eDate').hidden) validate(true); paintDlv();
+    try { if(!$('#productSheet').hidden) paintTm(); } catch(e){}   // the delivery lines on an open product follow the days the dashboard closed
   }).catch(() => {});
 }
 
