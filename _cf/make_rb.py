@@ -149,12 +149,12 @@ def rebrand(h, rel):
     base = rel[3:] if en else rel
     ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
            ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى · يوصلك بكرة مجاناً، أو مستعجل خلال 3 إلى 4 ساعات',
-           ('holland.html', 0): 'مستورد · حجز مسبق · الحد الأدنى 1,000 ر.س · الحجز يُقفل الأحد 5 العصر',
-           ('holland-small.html', 0): 'كميات صغيرة · حجز مسبق · الحد الأدنى 150 ر.س · الحجز يُقفل الأحد 5 العصر',
+           ('holland.html', 0): 'مستورد · حجز مسبق · الحد الأدنى 3,000 ر.س · الحجز يُقفل الأحد 5 العصر',
+           ('holland-small.html', 0): 'كميات صغيرة · حجز مسبق · الحد الأدنى 3,000 ر.س · الحجز يُقفل الأحد 5 العصر',
            ('bunches.html', 1): 'Wholesale · No minimum, one bunch is fine · Free delivery in Riyadh, same day for morning orders',
            ('stock.html', 1): 'From our Riyadh stock · No minimum · Free next-day delivery, or urgent in 3 to 4 hours',
-           ('holland.html', 1): 'Imported · Pre-order · Minimum order 1,000 SAR · Booking closes Sunday 5 pm',
-           ('holland-small.html', 1): 'Small boxes · Pre-order · Minimum order 150 SAR · Booking closes Sunday 5 pm'}.get((base, int(en)))
+           ('holland.html', 1): 'Imported · Pre-order · Minimum order 3,000 SAR · Booking closes Sunday 5 pm',
+           ('holland-small.html', 1): 'Small boxes · Pre-order · Minimum order 3,000 SAR · Booking closes Sunday 5 pm'}.get((base, int(en)))
     if ann: h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ann + m.group(2), h, count=1)
     h = re.sub(r'(<a class="logo"[^>]*><b>[^<]*</b><span>)[^<]*(</span>)', lambda m: m.group(1) + ('Wholesale' if en else 'جملة') + m.group(2), h)
     # no «install Awe Floral» prompt on the wholesale site
@@ -182,8 +182,8 @@ def rebrand(h, rel):
     if base in ('holland.html', 'holland-small.html'):   # no dark top bar on the import pages: the pre-order note under the title says it (Khalid, 28 Nov)
         h = h.replace('</head>', '<style>#announce{display:none!important}</style></head>', 1)
     if base == 'holland-small.html':
-        h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>الحد الأدنى للسلة 150 ر.س شامل الضريبة</b> · ', 1)
-        h = h.replace('<h1>Imported flowers in small quantities</h1><p>', '<h1>Imported flowers in small quantities</h1><p><b>Basket minimum 150 SAR incl. VAT</b> · ', 1)
+        h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>الحد الأدنى للسلة 3,000 ر.س شامل الضريبة</b> · ', 1)
+        h = h.replace('<h1>Imported flowers in small quantities</h1><p>', '<h1>Imported flowers in small quantities</h1><p><b>Basket minimum 3,000 SAR incl. VAT</b> · ', 1)
     # nothing on this site points at the gift shop: its assets come from here, its pages and Instagram are not linked
     h = re.sub(re.escape(AWE) + r'/(img/|icon-|favicon|apple-touch|og\.jpg)', RB + r'/\1', h)
     h = h.replace('href="' + AWE + '/en/track.html', 'href="/en/track.html').replace('href="' + AWE + '/track.html', 'href="/track.html')
@@ -214,10 +214,10 @@ def rebrand(h, rel):
         h = h.replace('hreflang="en" href="' + RB + '/en/holland.html"', 'hreflang="en" href="' + RB + '/en/accessories.html"').replace('data-lang="en" href="/en/holland.html"', 'data-lang="en" href="/en/accessories.html"')
     if base == 'holland-small.html':   # the server checks this page's basket minimum (150 SAR) and sends the payer back here
         h = h.replace('JSON.stringify(Object.assign({ vid: VID, src: SRC,', "JSON.stringify(Object.assign({ vid: VID, pg: 'small', src: SRC,")
-    mn = {'holland.html': 1000, 'holland-small.html': 150}.get(base)
+    mn = {'holland.html': 3000, 'holland-small.html': 3000}.get(base)   # shown minimum = MIN_ORDER the page enforces (Khalid, 8 Dec: all Holland 3,000)
     if mn:
         # right under the page title, in the line about full bunches and prices
-        lead = ('<p>Full bunches · ', '<p>Basket minimum %d SAR incl. VAT, mix any varieties · Full bunches · ' % mn) if en else ('<p>بالربطة الكاملة · ', '<p><b>الحد الأدنى للسلة %d ر.س شامل الضريبة، وتقدر تجمع أكثر من صنف</b> · بالربطة الكاملة · ' % mn)
+        lead = ('<p>Full bunches · ', '<p>Basket minimum %s SAR incl. VAT, mix any varieties · Full bunches · ' % f'{mn:,}') if en else ('<p>بالربطة الكاملة · ', '<p><b>الحد الأدنى للسلة %s ر.س شامل الضريبة، وتقدر تجمع أكثر من صنف</b> · بالربطة الكاملة · ' % f'{mn:,}')
         h = h.replace(lead[0], lead[1], 1)
     # «see all varieties» on the type pages: ?t= must be the catalogue's own type name in that language, or the
     # catalogue opens on all types. The English pages kept the Arabic name; orchids have no single type (4 kinds): their group (29 Nov)
