@@ -3718,6 +3718,7 @@ function route(){
     try { history.replaceState({ aw: AWD }, '', location.pathname + location.search + '#/'); } catch(e){}
     openCart(); return;
   }
+  if(p[0] === 'p' && p[1] && !PRODUCTS[p[1]] && PRODUCTS['g' + p[1]]) p[1] = 'g' + p[1];   // ad links carry the bare gift code (#/p/22347332): open that product
   if(p[0] === 'p'){
     if(baseHash === null){ baseHash = '#/'; render(baseHash); cameIn = false; }
     openProduct(p[1], p[2]); setP(PRODUCTS[p[1]] ? p[1] : '');
