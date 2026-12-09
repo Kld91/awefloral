@@ -7,7 +7,7 @@ R = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '.
 CHECK = '--check' in sys.argv
 API = 'https://awe-dashboard.le77en.workers.dev/fz/prices'
 NL_B = {'مميز من هولندا', 'أوركيد واستوائي', 'بروتيا وجنوب أفريقيا', 'أغصان وتوت زينة', 'مجففات'}
-MAX_JUMP = 0.35 if '--first' in sys.argv else 0.15   # a price that moves more than 15% in one go waits for Khalid (listed in the report, old price kept)
+MAX_JUMP = next((float(a[6:]) for a in sys.argv if a.startswith('--max=')), None) or (0.35 if '--first' in sys.argv else 0.15)   # a price that moves more than 15% in one go waits for Khalid (listed in the report, old price kept)
 
 req = urllib.request.Request(API + '?v=' + str(int(datetime.datetime.now().timestamp())), headers={'user-agent': 'awe-nl-reprice'})
 D = json.load(urllib.request.urlopen(req, timeout=60))

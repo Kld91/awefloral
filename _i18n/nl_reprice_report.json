@@ -1,153 +1,152 @@
 {
  "day": "2026-12-09",
- "items": 16747,
- "not_in_florazul": 109,
- "same": 15800,
- "held": 715,
- "up": 72,
- "down": 51,
+ "items": 16638,
+ "up": 13750,
+ "same": 480,
+ "held": 2308,
+ "down": 100,
  "held_low": [
   [
-   -0.806,
-   "9016b876",
-   "Pistacia Dyed",
-   31.5,
-   6.1
+   2.002,
+   "17f1533e",
+   "Chrysanth Tutu Pink Dyed",
+   20.05,
+   60.2
   ],
   [
-   -0.716,
-   "302c9b48",
-   "Betula Dyed",
-   16.35,
-   4.65
+   2.002,
+   "2674fd1d",
+   "Chrysanth Tutu Red Dyed",
+   20.05,
+   60.2
   ],
   [
-   -0.687,
-   "7cdfb54e",
-   "Malus Gorgeous",
-   34.65,
-   10.85
+   2.002,
+   "57b2400b",
+   "Chrysanth Tutu Lavendel Dyed",
+   20.05,
+   60.2
   ],
   [
-   -0.667,
-   "3be62cf6",
-   "Chrysanth San Ferry",
-   9.75,
-   3.25
+   2.002,
+   "a2871440",
+   "Chrysanth Tutu Peach Dyed",
+   20.05,
+   60.2
   ],
   [
-   -0.656,
-   "b8144189",
-   "Hydrangea M Pinky Babypink X20",
-   34.9,
-   12
+   2.002,
+   "eb012e8b",
+   "Chrysanth Tutu Blue Dyed",
+   20.05,
+   60.2
   ],
   [
-   -0.636,
-   "6ef9a751",
-   "Chrysanth  Fabiani Pink",
-   8.65,
-   3.15
+   2.006,
+   "45a7d2ef",
+   "Chrysanth Superbowl Yellow",
+   8.25,
+   24.8
   ],
   [
-   -0.636,
-   "e628dfe7",
-   "Chrysanth  Fabiani Pearl",
-   8.65,
-   3.15
+   2.008,
+   "1d364a3e",
+   "Alstroemeria Charmelia Apricot",
+   5.9,
+   17.75
   ],
   [
-   -0.635,
-   "c8a9d6bc",
-   "Cymbidium Mini Red Beauty X Roy",
-   102.85,
-   37.55
+   2.008,
+   "44a19031",
+   "Hydrangea M Lolly Pop",
+   50.1,
+   150.7
   ],
   [
-   -0.628,
-   "5bf5d5ac",
-   "Hydrangea M Pinky Babypink",
-   56.55,
-   21.05
+   2.008,
+   "8206ffc9",
+   "Alstroemeria Florinca Charmelia",
+   5.9,
+   17.75
   ],
   [
-   -0.615,
-   "bd3d85ba",
-   "Cymbidium Mini Rincon 'claris'",
-   70.6,
-   27.2
+   2.009,
+   "41f0e704",
+   "Germini Blazon Diamond per kaart",
+   5.55,
+   16.7
   ]
  ],
  "held_high": [
   [
-   3.145,
-   "ea14d7e5",
-   "Dried Setaria Italica Caramel Bunch",
-   11.35,
-   47.05
+   11.59,
+   "eb47ffaf",
+   "Dried Cortaderia Lao Grass Bleached Milka P Stem",
+   15.6,
+   196.4
   ],
   [
-   3.145,
-   "f8c9b657",
-   "Dried Setaria Italica Yellow Bunch",
-   11.35,
-   47.05
+   11.59,
+   "edcdd817",
+   "Dried Cortaderia Lao Grass Bleached Yellow P Stem",
+   15.6,
+   196.4
   ],
   [
-   3.908,
-   "95b29a4c",
-   "Dried Setaria Bleached Bunch",
-   10.85,
-   53.25
-  ],
-  [
-   4.065,
-   "681e8681",
-   "Preserved Umbrella Fern Bleached Bunch",
-   12.4,
-   62.8
-  ],
-  [
-   4.092,
-   "ad0442ff",
-   "Pres Erica Bleached Bunch",
-   13.05,
-   66.45
-  ],
-  [
-   4.457,
-   "a441b248",
-   "Preserved Erica Bleached Bunch",
-   12.35,
-   67.4
-  ],
-  [
-   4.462,
-   "71f7423a",
-   "Pres Phoenix 10pc Yellow Bunch",
-   11.8,
-   64.45
-  ],
-  [
-   4.535,
-   "8717b7d3",
-   "Dried Setaria Bleached Bunch",
-   8.5,
-   47.05
-  ],
-  [
-   5.487,
+   12.643,
    "84d59954",
    "Preserved Phoenix Yellow 10pcs Bunch",
    9.95,
-   64.55
+   135.75
   ],
   [
-   6.923,
-   "d8453327",
-   "Cymbidium Mixed",
-   33.15,
-   262.65
+   13.868,
+   "1adb888d",
+   "Chrysanth Spray Mosaic Red",
+   10.95,
+   162.8
+  ],
+  [
+   13.868,
+   "9cdb2b26",
+   "Chrysanth Spray Mosaic Fuchsia",
+   10.95,
+   162.8
+  ],
+  [
+   13.868,
+   "dbe61d37",
+   "Chrysanth Spray Mosaic Blue",
+   10.95,
+   162.8
+  ],
+  [
+   14.197,
+   "098fef05",
+   "Heliconia Iris Banochie",
+   35.35,
+   537.2
+  ],
+  [
+   14.513,
+   "9e53ff6d",
+   "Heliconia Stricta Tropical",
+   20.65,
+   320.35
+  ],
+  [
+   16.058,
+   "d80c5403",
+   "Heliconia Wagneriana 'red Jewel'",
+   31.25,
+   533.05
+  ],
+  [
+   18.649,
+   "e2a0d873",
+   "Pinus Strobus",
+   19.4,
+   381.2
   ]
  ]
 }
