@@ -1,80 +1,80 @@
 {
  "day": "2026-12-09",
  "items": 16638,
- "up": 13750,
- "same": 480,
- "held": 2308,
- "down": 100,
+ "same": 14283,
+ "held": 2333,
+ "up": 12,
+ "down": 10,
  "held_low": [
   [
-   2.002,
-   "17f1533e",
-   "Chrysanth Tutu Pink Dyed",
-   20.05,
-   60.2
+   -0.277,
+   "66165737",
+   "Protea Brenda",
+   52.05,
+   37.65
   ],
   [
-   2.002,
-   "2674fd1d",
-   "Chrysanth Tutu Red Dyed",
-   20.05,
-   60.2
+   -0.273,
+   "a40f4038",
+   "Protea Grandicolor",
+   46.85,
+   34.05
   ],
   [
-   2.002,
-   "57b2400b",
-   "Chrysanth Tutu Lavendel Dyed",
-   20.05,
-   60.2
+   -0.246,
+   "e3c743f7",
+   "Protea Venus",
+   97.8,
+   73.75
   ],
   [
-   2.002,
-   "a2871440",
-   "Chrysanth Tutu Peach Dyed",
-   20.05,
-   60.2
+   -0.236,
+   "0893a1f7",
+   "Protea White Night",
+   65.05,
+   49.7
   ],
   [
-   2.002,
-   "eb012e8b",
-   "Chrysanth Tutu Blue Dyed",
-   20.05,
-   60.2
+   -0.175,
+   "f2abe38c",
+   "Leucadendron Sal Blush Spray",
+   20.0,
+   16.5
   ],
   [
-   2.006,
-   "45a7d2ef",
-   "Chrysanth Superbowl Yellow",
-   8.25,
-   24.8
+   -0.167,
+   "1b88b403",
+   "Dried Stypha Penata Naturel Bunch (10 Toef) Bunch",
+   67.55,
+   56.3
   ],
   [
-   2.008,
-   "1d364a3e",
-   "Alstroemeria Charmelia Apricot",
-   5.9,
-   17.75
+   -0.159,
+   "b93e0245",
+   "Protea Grandicolor",
+   55.7,
+   46.85
   ],
   [
-   2.008,
-   "44a19031",
-   "Hydrangea M Lolly Pop",
-   50.1,
-   150.7
+   -0.157,
+   "abb925e6",
+   "Protea White Night",
+   77.15,
+   65.05
   ],
   [
-   2.008,
-   "8206ffc9",
-   "Alstroemeria Florinca Charmelia",
-   5.9,
-   17.75
+   -0.15,
+   "1259c67f",
+   "Protea Pink Ice",
+   55.15,
+   46.85
   ],
   [
-   2.009,
-   "41f0e704",
-   "Germini Blazon Diamond per kaart",
-   5.55,
-   16.7
+   0.173,
+   "f2aaaf82",
+   "Protea Sharon",
+   54.1,
+   63.45
   ]
  ],
  "held_high": [
