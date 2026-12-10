@@ -3886,5 +3886,11 @@
  "5693": "Free scheduled delivery",
  "5694": "Scheduled delivery",
  "5695": "earliest ",
- "5696": "leaves within an hour, subject to availability"
+ "5696": "leaves within an hour, subject to availability",
+ "5697": "📅 Delivery time changed",
+ "5698": "Your order was express delivery; its time has changed to",
+ "5699": "New delivery time:",
+ "5700": ". We will deliver it at this time.",
+ "5701": "Delivery time changed",
+ "5702": "We will deliver it at this time."
 }

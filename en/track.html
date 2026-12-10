@@ -361,6 +361,7 @@ function render(j){
       <p class="sub" style="margin:0">Type this code in the discount code box: <b class="latin num" dir="ltr" style="letter-spacing:.06em">${esc(j.late.code)}</b></p></div>` : ''}
     ${j.cb ? `<div class="card"><h2>Your balance with us</h2><p class="sub" style="margin:0 0 8px">You earned <b class="num">${moneyH(j.cb.amt)}</b> cashback from this order. Your balance is now <b class="num">${moneyH(j.cb.bal)}</b>.</p>
       <p class="sub" style="margin:0">Type this code in the «Discount code» box on your next order: <b class="latin num" dir="ltr" style="letter-spacing:.06em">${esc(j.cb.code)}</b></p></div>` : ''}
+    ${j.moved && when && !delivered ? `<div class="card" style="border-color:#1F4D3F"><h2>📅 ${'Delivery time changed'}</h2><p class="sub" style="margin:0">${j.moved.exp ? 'Your order was express delivery; its time has changed to' : 'New delivery time:'} <b>${esc(when)}</b>. ${'We will deliver it at this time.'}</p></div>` : ''}
     <div class="card">
       <dl class="kv">
         ${when ? `<dt>Delivery</dt><dd>${esc(when)}</dd>` : ''}

@@ -361,6 +361,7 @@ function render(j){
       <p class="sub" style="margin:0">اكتب هذا الكود في خانة «كود الخصم»: <b class="latin num" dir="ltr" style="letter-spacing:.06em">${esc(j.late.code)}</b></p></div>` : ''}
     ${j.cb ? `<div class="card"><h2>رصيدك عندنا</h2><p class="sub" style="margin:0 0 8px">انضاف لك <b class="num">${moneyH(j.cb.amt)}</b> كاش باك من هذا الطلب. رصيدك الحين <b class="num">${moneyH(j.cb.bal)}</b>.</p>
       <p class="sub" style="margin:0">اكتب هذا الكود في خانة «كود الخصم» في طلبك الجاي: <b class="latin num" dir="ltr" style="letter-spacing:.06em">${esc(j.cb.code)}</b></p></div>` : ''}
+    ${j.moved && when && !delivered ? `<div class="card" style="border-color:#1F4D3F"><h2>📅 ${'تغيّر موعد التوصيل'}</h2><p class="sub" style="margin:0">${j.moved.exp ? 'طلبك كان توصيل سريع، وتغيّر موعده إلى' : 'موعد التوصيل الجديد:'} <b>${esc(when)}</b>. ${'نوصله لك في هذا الوقت إن شاء الله.'}</p></div>` : ''}
     <div class="card">
       <dl class="kv">
         ${when ? `<dt>التوصيل</dt><dd>${esc(when)}</dd>` : ''}
