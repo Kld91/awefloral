@@ -2003,7 +2003,7 @@ function etaLines(price){
     const free = price == null || price >= SMALL.min;
     out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'توصيل مجدول مجاني' : 'توصيل مجدول'), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
-  if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, SAR ' + EXP.fee : 'توصيل سريع بـ' + EXP.fee + ' ريال', en ? 'leaves within an hour, subject to availability' : 'يطلع خلال ساعة، حسب التوفر']);
+  if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, SAR ' + EXP.fee : 'توصيل سريع بـ' + EXP.fee + ' ريال', en ? 'leaves within an hour' : 'يطلع خلال ساعة']);
   return out;
 }
 function paintTm(){   // "or N interest-free payments of X with Tamara" under the price, when Tamara takes this amount
