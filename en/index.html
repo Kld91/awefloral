@@ -1640,7 +1640,7 @@ if(GPT) setTimeout(() => { try { if(sessionStorage.getItem('awe_gpt_note')) retu
   const en = document.documentElement.lang === 'en', d = document.createElement('div');
   d.className = 'gpt-note'; d.setAttribute('role', 'status');
   d.innerHTML = en ? '<span>Browsing inside ChatGPT? Open the shop in Safari so Apple Pay works.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>'
-                   : '<span>فاتح الموقع من داخل ChatGPT؟ افتحه في سفاري عشان يشتغل أبل باي.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>';
+                   : '<span>Browsing inside ChatGPT? Open it in Safari so Apple Pay works.</span><button type="button">Open in Safari</button><button type="button" class="x" aria-label="Close">✕</button>';
   d.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.classList.contains('x')){ d.remove(); return; }
     beacon('iab_go', { value: cartTotal(), ref: 'gpt-note' });
     if(cart.length){ d.remove(); iabGo(); return; }
@@ -2442,11 +2442,11 @@ function bvErr(){ const b = bvOf(); if(!b) return '';
 document.addEventListener('change', e => { if(e.target && e.target.id === 'fBv'){ $('#bvBox').hidden = !e.target.checked; if(typeof refresh === 'function') refresh(); } });
 function validate(show){
   const errs = {};
-  if(!phoneOk(val('fPhone')) && !intlOk(val('fPhone'))) errs.ePhone = /^\s*(\+|00)/.test(val('fPhone')) ? 'اكتب الرقم مع رمز الدولة، مثال: +44xxxxxxxxxx' : 'Enter your Saudi mobile starting 05, or your international number with + and the country code';
+  if(!phoneOk(val('fPhone')) && !intlOk(val('fPhone'))) errs.ePhone = /^\s*(\+|00)/.test(val('fPhone')) ? 'Enter the number with the country code, for example: +44xxxxxxxxxx' : 'Enter your Saudi mobile starting 05, or your international number with + and the country code';
   { const e = bvErr(); if(e) errs.eBv = e; }
   const d = $('#fDate').value;
   if(expOn() || sgOnly()){}
-  else if(!d) errs.eDate = 'اختر يوم التوصيل.';
+  else if(!d) errs.eDate = 'Pick a delivery day.';
   else if(d < $('#fDate').min || d < ryToday()) errs.eDate = 'Pick today or a later day.';
   else if(SLOTCAP.closed.includes(d)) errs.eDate = 'We do not deliver on this day. Please pick another day.';
   else if(slotFull($('#fSlot').selectedIndex, d)) errs.eDate = 'This time is fully booked. Please pick another time or day.';
@@ -2521,7 +2521,7 @@ function refresh(){
   if(!paying) $('#payBtn').textContent = tmSel ? 'Pay with Tamara' : 'Pay now';
   send.classList.toggle('primary', !online); send.classList.toggle('grow', !online);
   send.textContent = online ? 'WhatsApp' : 'Send on WhatsApp';
-  $('#payHint').innerHTML = tmSel ? `Split ${moneyH(tot)} over ${tmN()} interest-free payments of about ${moneyH(tot / tmN())}. تكمل في صفحة تمارا وبعدها نؤكد لك الطلب.`
+  $('#payHint').innerHTML = tmSel ? `Split ${moneyH(tot)} over ${tmN()} interest-free payments of about ${moneyH(tot / tmN())}. You finish on Tamara’s page, then we confirm your order.`
     : online ? 'Pay on the secure payment page and your order is confirmed right after payment.'
     : $('#payBank').checked ? 'We’ll send you the account number on WhatsApp once your order is confirmed.' : 'We’ll send you the payment link on WhatsApp once your order is confirmed.';
   if(!$('#copyBox').hidden) $('#copyText').textContent = msg;
@@ -3200,7 +3200,7 @@ $('#payBtn').addEventListener('click', async () => {
     try { beacon('step_err', { value: 9, ref: 'pay:' + first }); } catch(e){}
     if(st && st !== STEP) setStep(st);
     setTimeout(() => { const f = el && (el.closest('.field') || el); if(f) f.scrollIntoView({ block:'center', behavior:'smooth' }); }, 120);
-    toast((el && el.textContent) || 'أكمل البيانات الناقصة'); return; }
+    toast((el && el.textContent) || 'Please fill in the missing details'); return; }
   const tm = $('#payTamara').checked, email = val('fEmail');
   if(tm && TM_EMAIL && !emailOk(email)){ $('#fEmail').focus(); toast('Enter your email for Tamara'); return; }
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = tm ? 'Opening Tamara…' : 'Opening the payment page…';
@@ -3890,7 +3890,7 @@ loadAvail();
   const save = () => { try { sessionStorage.setItem('awe_ask', JSON.stringify(M.slice(-20))); } catch(e){} };
   const fmt = t => esc(t).replace(/\[([^\]]{1,80})\]\((#\/p\/[\w:-]{1,60}|https:\/\/wa\.me\/966539804321)\)/g, (m, x, u) => u[0] === '#' ? `<a class="pl" href="${u}">${x}</a>` : `<a href="${u}" target="_blank" rel="noopener">${x}</a>`).replace(/\*\*([^*]{1,80})\*\*/g, '$1').replace(/\n/g, '<br>');
   const pcard = id => { const p = PRODUCTS[id]; if(!p || !avail(p)) return ''; const ck = p.colors ? okColors(p)[0] : ''; const img = gallery(id, ck)[0] || '';
-    return `<a class="ask-pc" href="#/p/${esc(id)}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span></span>'}<span><b>${esc(p.name)}</b><small>${money(p.price)}</small></span><em>شوف واطلب</em></a>`; };
+    return `<a class="ask-pc" href="#/p/${esc(id)}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span></span>'}<span><b>${esc(p.name)}</b><small>${money(p.price)}</small></span><em>View and order</em></a>`; };
   const TAG = /\[\[(add|gift|msg|card|track|cart|wa|addon|food)(?::([^\]]{0,600}))?\]\]/g;
   const ordOf = id => MY.all().find(o => o.id === String(id || '').trim());
   // actions the assistant asks for: run on the customer's own device; nothing is paid or sent without their tap
@@ -3899,15 +3899,15 @@ loadAvail();
     while((m = TAG.exec(t))){ const k = m[1], v = (m[2] || '').trim();
       if(k === 'add'){ const [pid, col, qn] = v.split(':'); const p = PRODUCTS[pid]; if(!p || !avail(p)) continue; const c = p.colors ? (p.colors.includes(col) && !offC(pid, col) ? col : okColors(p)[0]) : ''; const n = Math.max(1, Math.min(9, +qn || 1));
         if(live){ addToCart(pid, c, false, n, '', []); } out.push(`<span class="ask-done">✓ أضفت «${esc(p.name)}» لسلتك</span>`); }
-      else if(k === 'gift'){ const [rn, rp] = v.split('|'); if(live){ const g = $('#whoGift'); if(g && !g.checked){ g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); } const a1 = $('#fRName'), a2 = $('#fRPhone'); if(a1 && rn){ a1.value = rn.trim().slice(0, 60); a1.dispatchEvent(new Event('input', { bubbles: true })); } if(a2 && rp){ a2.value = rp.replace(/[^\d+]/g, '').slice(0, 15); a2.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ عبّيت بيانات المستلم</span>'); }
-      else if(k === 'msg'){ if(live){ const f = $('#fCard'); if(f){ f.value = v.slice(0, 200); f.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ كتبت رسالة الكرت في طلبك</span>'); }
-      else if(k === 'card'){ const i = v.indexOf('|'), o = ordOf(v.slice(0, i)), txt = v.slice(i + 1).trim().slice(0, 200); if(o && o.tok && txt) out.push(`<button type="button" data-askcard="${esc(o.tok)}" data-txt="${esc(txt)}">اعتمد تعديل الكرت</button>`); }
-      else if(k === 'track'){ const o = ordOf(v); if(o && o.tok) out.push(`<a class="sec" href="${TRACK}?t=${encodeURIComponent(o.tok)}" target="_blank" rel="noopener">افتح صفحة الطلب</a>`); }
+      else if(k === 'gift'){ const [rn, rp] = v.split('|'); if(live){ const g = $('#whoGift'); if(g && !g.checked){ g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); } const a1 = $('#fRName'), a2 = $('#fRPhone'); if(a1 && rn){ a1.value = rn.trim().slice(0, 60); a1.dispatchEvent(new Event('input', { bubbles: true })); } if(a2 && rp){ a2.value = rp.replace(/[^\d+]/g, '').slice(0, 15); a2.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ Filled in the recipient’s details</span>'); }
+      else if(k === 'msg'){ if(live){ const f = $('#fCard'); if(f){ f.value = v.slice(0, 200); f.dispatchEvent(new Event('input', { bubbles: true })); } } out.push('<span class="ask-done">✓ Wrote the card message in your order</span>'); }
+      else if(k === 'card'){ const i = v.indexOf('|'), o = ordOf(v.slice(0, i)), txt = v.slice(i + 1).trim().slice(0, 200); if(o && o.tok && txt) out.push(`<button type="button" data-askcard="${esc(o.tok)}" data-txt="${esc(txt)}">Confirm the card change</button>`); }
+      else if(k === 'track'){ const o = ordOf(v); if(o && o.tok) out.push(`<a class="sec" href="${TRACK}?t=${encodeURIComponent(o.tok)}" target="_blank" rel="noopener">Open the order page</a>`); }
       else if(k === 'addon' || k === 'food'){ const it = cart[cart.length - 1], ad = k === 'addon' ? addOf(v) : null; if(!it || (k === 'addon' && !ad)) continue;
         if(live){ if(k === 'food') it.food = true; else it.adds = [...new Set([...(it.adds || []), v])].sort(); it.key = it.pid + '|' + (it.color || '') + '|' + (it.food ? 1 : 0) + (it.note ? '|' + it.note : '') + (it.adds && it.adds.length ? '|+' + it.adds.join(',') : ''); saveCart(); syncBadges(); try { renderCart(); refresh(); } catch(e){} }
         out.push(`<span class="ask-done">✓ أضفت ${esc(k === 'food' ? FOOD.name : ad.ar)} لطلبك</span>`); }
-      else if(k === 'cart'){ out.push('<button type="button" data-askcart>كمّل الطلب</button>'); }
-      else if(k === 'wa'){ out.push(`<a class="wa" href="https://wa.me/966539804321?text=%24%7BencodeURIComponent%28v.slice%280%2C 400))}" target="_blank" rel="noopener">أرسل للفريق واتساب</a>`); }
+      else if(k === 'cart'){ out.push('<button type="button" data-askcart>Complete the order</button>'); }
+      else if(k === 'wa'){ out.push(`<a class="wa" href="https://wa.me/966539804321?text=%24%7BencodeURIComponent%28v.slice%280%2C 400))}" target="_blank" rel="noopener">Send to our team on WhatsApp</a>`); }
     }
     return out.join('');
   }
@@ -3922,20 +3922,20 @@ loadAvail();
     t = String(t || '').trim(); if(!t || busy) return; busy = true; chips.hidden = true; q.value = '';
     const img = PEND_IMG; PEND_IMG = '';
     { const d = add('u', t); if(img){ const im = document.createElement('img'); im.className = 'uimg'; im.src = img; im.alt = ''; d.prepend(im); } } M.push({ r: 'u', t: img ? '📷 ' + t : t }); save();
-    const w = add('a', 'لحظة…', 'wait'); form.querySelector('button').disabled = true;
+    const w = add('a', 'One moment…', 'wait'); form.querySelector('button').disabled = true;
     let reply = '';
     try { const r = await fetch('/card/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: M.slice(-10), p: (location.hash.slice(0, 40) || 'home') + (GPT ? ' [يتصفح داخل ChatGPT: أبل باي يحتاج سفاري]' : ''), c: cart.map(i => ({ n: (PRODUCTS[i.pid] || {}).name || '', q: i.qty })), o: await myOrders().catch(() => []), a: ADDONS.slice(0, 12).map(x => ({ k: x.k, n: x.ar, p: x.p })), h: MY.all().filter(o => o.lines && o.lines.length).slice(0, 3).map(o => ({ d: o.date || '', l: o.lines.map(l => ({ n: l.n, pid: l.pid, c: l.color, q: l.q })) })), e: pageErrs(), img: img || undefined }) });
       const j = await r.json(); reply = (j && j.reply) || ''; } catch(e){}
-    if(!reply) reply = 'ما وصلني رد. جرّب مرة ثانية، أو راسلنا [WhatsApp](https://wa.me/966539804321).';
+    if(!reply) reply = 'No reply came through. Try again, or message us on [WhatsApp](https://wa.me/966539804321).';
     w.remove(); add('a', reply, '', true); M.push({ r: 'a', t: reply }); save();
     busy = false; form.querySelector('button').disabled = false;
   }
   form.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
   body.addEventListener('click', async e => {
     if(e.target.closest('[data-askcart]')){ closeSheet(sh); openCart(); return; }
-    const b = e.target.closest('[data-askcard]'); if(!b || b.disabled) return; b.disabled = true; b.textContent = 'لحظة…';
+    const b = e.target.closest('[data-askcard]'); if(!b || b.disabled) return; b.disabled = true; b.textContent = 'One moment…';
     try { const r = await fetch(API.replace(/\/$/, '') + '/track/card', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: b.dataset.askcard, text: b.dataset.txt }) }); const j = await r.json().catch(() => ({}));
-      b.textContent = r.ok && !j.error ? '✓ تعدّل الكرت' : 'ما تعدّل، افتح صفحة الطلب'; } catch(err){ b.textContent = 'ما تعدّل، جرّب مرة ثانية'; b.disabled = false; }
+      b.textContent = r.ok && !j.error ? '✓ Card updated' : 'Not updated, open your order page'; } catch(err){ b.textContent = 'Not updated, please try again'; b.disabled = false; }
   });
   // the customer's recent orders on this device: their live status goes with each question (their own data only)
   let ORD = null, ordAt = 0;
@@ -3958,16 +3958,16 @@ loadAvail();
   if(nudgeEl) nudgeEl.addEventListener('click', () => { nudgeEl.hidden = true; openAsk(); if(nudgeQ) send(nudgeQ); });
   document.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(!rm) return; const it = cart[+rm.dataset.rm], p = it && PRODUCTS[it.pid]; if(!p) return;
     setTimeout(() => nudge(`شلت «${p.name}»؟ أقدر أرشح لك بديلاً قريباً بسعر أقل`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
-  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; if(STEP === 3) nudge('باقي ضغطة وحدة. تبي أوضح لك شي عن الدفع أو تمارا؟', 'عندي سؤال عن الدفع: وش طرق الدفع المتاحة، وكيف تمارا؟'); else nudge('تحتاج مساعدة لإكمال طلبك؟', 'ساعدني أكمل طلبي اللي في السلة.'); } }, STEP === 3 ? 40000 : 45000); };
+  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; if(STEP === 3) nudge('Just one tap left. Any question about payment or Tamara?', 'I have a question about payment: which payment methods do you take, and how does Tamara work?'); else nudge('Need help finishing your order?', 'Help me finish the order in my basket.'); } }, STEP === 3 ? 40000 : 45000); };
     ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, reset, true)); const c = $('#cartSheet'); if(c) new MutationObserver(reset).observe(c, { attributes: true, attributeFilter: ['hidden'] }); }
   { let pt = 0, seen = new Set(); const psEl = $('#productSheet'); if(psEl) new MutationObserver(() => { clearTimeout(pt); if(!psEl.hidden && ps && ps.pid && !seen.has(ps.pid)){ const pid = ps.pid; pt = setTimeout(() => { if(!psEl.hidden && ps.pid === pid){ seen.add(pid); const p = PRODUCTS[pid]; if(p) nudge(`عندك سؤال عن «${p.name}»?`, `عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`, 10000); } }, 25000); } }).observe(psEl, { attributes: true, attributeFilter: ['hidden'] }); }
   // the order form shows an error: the assistant offers to explain exactly what is missing (twice a visit at most)
-  { let n = 0; const sn = $('#stepNext'); if(sn) sn.addEventListener('click', () => setTimeout(() => { if(n >= 2 || !pageErrs().length) return; n++; nudge('فيه شي ناقص في الطلب؟ أوضح لك', 'ظهر لي خطأ في صفحة الطلب، وش الناقص وكيف أصلحه؟', 12000); }, 350)); }
+  { let n = 0; const sn = $('#stepNext'); if(sn) sn.addEventListener('click', () => setTimeout(() => { if(n >= 2 || !pageErrs().length) return; n++; nudge('Something missing in the order? Let me explain', 'I got an error on the order page. What is missing and how do I fix it?', 12000); }, 350)); }
   $$('[data-askps]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { const p = PRODUCTS[ps.pid]; openAsk(); if(p) send(`عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`); }); });
   // a photo of a bouquet seen elsewhere: the assistant finds the closest ones on our site
   { const fi = $('#askImg'); if(fi) fi.addEventListener('change', async () => { const f = fi.files && fi.files[0]; fi.value = ''; if(!f) return;
     try { const bmp = await createImageBitmap(f); const k = Math.min(1, 768 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-      PEND_IMG = cv.toDataURL('image/jpeg', 0.8); send(q.value.trim() || 'وش أقرب شي لهالباقة عندكم؟'); } catch(e){ toast('ما قدرت أفتح الصورة'); } }); }
+      PEND_IMG = cv.toDataURL('image/jpeg', 0.8); send(q.value.trim() || 'What do you have that is closest to this bouquet?'); } catch(e){ toast('Couldn’t open the photo'); } }); }
   $$('[data-askopen]').forEach(b => { b.hidden = false; b.addEventListener('click', () => { openAsk(); const t = b.dataset.askopen; if(t) send(t); }); });
   fab.addEventListener('click', () => { openSheet(sh); setTimeout(() => { body.scrollTop = body.scrollHeight; }, 50); });
   const up = () => { const cart = $('#cartSheet'), ps2 = $('#productSheet'); fab.hidden = !!(cart && !cart.hidden) || !sh.hidden; if(fab.hidden && tip) tip.hidden = true; fab.classList.toggle('on-ps', !!(ps2 && !ps2.hidden)); };
