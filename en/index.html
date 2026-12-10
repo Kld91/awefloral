@@ -1577,6 +1577,7 @@ function viewHome(){
       `<a class="slide" href="#/sub"><img class="art" src="/img/p/sub-2-1.webp" alt="" loading="lazy" decoding="async"><div class="cap"><b>Weekly subscription</b><span>5 vases over 5 weeks, pay for 4</span></div>`].filter(Boolean);
       return sl.map((h, i) => h + `<i>${i + 1} / ${sl.length}</i></a>`).join(''); })()}
   </div>
+  ${seasonS.length >= 2 ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
@@ -1589,7 +1590,6 @@ function viewHome(){
     <div class="occ occ-cards">${occ.map(([k]) => { const o = OCCASIONS.find(x => x.k === k); return `<a href="#/occ/${k}"><img class="art" src="${cardImg(o)}" ${cardErr(o)} alt="Card ${esc(o.card)}" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a>`; }).join('')}</div></section>
   <section class="sec"><div class="sh"><div><h2>Shop by type</h2></div><a class="more" href="#/c/all">All products</a></div>
     <div class="types">${types.map(([u, n, id, ck]) => `<a href="${u}">${artHTML(id, ck, 'art')}<span>${n}</span></a>`).join('')}</div></section>
-  ${seasonS.length >= 2 ? `<section class="sec season"><div class="sh"><div><small class="kick">${MON[mo]}</small><h2>${season.t}</h2><p>${season.s}</p></div></div><div class="strip">${seasonS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${aS.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Awe Floral collection</h2><p>Our florist’s designs</p></div><a class="more" href="#/c/A">View all</a></div><div class="strip">${aS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${plantP.length ? `<section class="sec"><div class="sh"><div><small class="kick">New</small><h2>Plants</h2><p>Real potted plants, delivered to your door</p></div><a class="more" href="#/c/P">View all</a></div><div class="strip">${plantP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <a class="promo" href="#/sub"><span class="pt"><b>Fresh flowers every week</b><span>Weekly subscription: 5 vases over 5 weeks, pay for 4.</span><em>Learn more →</em></span><img class="art" src="/img/p/sub-3-1s.webp" alt="" loading="lazy" decoding="async" width="112" height="140"></a>
