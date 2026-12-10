@@ -270,6 +270,7 @@ textarea{resize:vertical;min-height:76px}
 .unk-pay{margin:0 0 10px;padding:10px 12px;background:#F3F6F2;border-radius:8px;color:var(--ink);font-size:13.5px;line-height:1.6}.unk-pay[hidden]{display:none}
 .pay-iab{font-size:13.5px;color:var(--ink);margin:6px 0}
 .err{font-size:12.5px;font-weight:600;color:var(--rose)}
+.field:has(.err:not([hidden])) :is(input:not([type=radio]):not([type=checkbox]),textarea,select){border-color:var(--rose)!important;background:#FFF6F7;box-shadow:0 0 0 2px #F3C9CF}
 .xpc{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #E8C547;background:#FFFBEA;cursor:pointer}
 .xpc:has(input:checked){border-color:var(--ink);background:#FFF4C2}.xpc input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
 .xpc:has(input:disabled){cursor:default;background:#FAFAF7;border-color:#E2E2E2}.xpc:has(input:disabled) .xpt b,.xpc:has(input:disabled) .xpf{color:#8A8A8A}
