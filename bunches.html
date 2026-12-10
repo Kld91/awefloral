@@ -598,9 +598,9 @@ const PAY_ONLINE = true;    // online payment at checkout (Tap: mada, Apple Pay,
 const PAY_OK_NOTE = 'نجهّزه ونوصله في الموعد، ولو احتجنا شي نتواصل معك على الواتساب.';
 const CUTOFF = 13;         // (kept for the Holland pages' code; Riyadh stock now always arrives the next day, see deliverDate)
 const SAME_DAY = true;     // Riyadh stock: show the delivery promise (next day 9 am – 10 pm, free; urgent in 3–4 hours for a fee)
-// urgent delivery (Express only, Khaled 2 Dec 2026): 30 SAR incl. VAT, out within 3–4 hours. Ordered from 9 am to 7 pm Riyadh time; after 7 pm it waits for tomorrow (Khaled 3 Dec 2026).
+// urgent delivery (Express only, Khaled 2 Dec 2026): 30 SAR incl. VAT, out within 3–4 hours. Ordered from 9 am to 9 pm Riyadh time; after 9 pm it waits for tomorrow (Khaled 3 Dec 2026; 9 pm from 10 Dec).
 // The fee is a catalog item (fee: 1) added as one more order line, so the payment worker prices it like any item.
-const URG_FROM = 9, URG_TO = 19;
+const URG_FROM = 9, URG_TO = 21;
 let URGENT = false;
 const feeItem = () => OWN_ONLY && typeof DATA !== 'undefined' && DATA && DATA.items ? DATA.items.find(it => it.fee) || null : null;
 function urgOpen(){ const h = ryNow().hour; return h >= URG_FROM && h < URG_TO; }
@@ -879,7 +879,7 @@ const GUIDE = {
 const FAQ = [
   ['فيه حد أدنى للطلب؟', 'ما فيه حد أدنى لقيمة الطلب. بس كل صنف ينباع بالربطة الكاملة، وعدد أغصانها مكتوب عليه.'],
   ['متى يوصل الطلب؟', 'يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت. ونوصل كل أيام الأسبوع، حتى الجمعة.'],
-  ['أبيه مستعجل؟', 'اختر «مستعجل» في صفحة الطلب، ويطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال. متاح للطلبات من 9 الصبح لين 7 الليل.'],
+  ['أبيه مستعجل؟', 'اختر «مستعجل» في صفحة الطلب، ويطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال. متاح للطلبات من 9 الصبح لين 9 الليل.'],
   ['كم رسوم التوصيل؟', 'التوصيل في اليوم التالي مجاني داخل الرياض، والمستعجل 30 ريال.'],
   ['كيف أدفع؟', 'تدفع من الموقع وقت الطلب: مدى أو Apple Pay أو بطاقة، أو تقسّمها مع تمارا.'],
   ['اللون بيكون نفس الصورة؟', 'الورد طبيعي، فاللون والشكل ممكن يختلف شوي حسب الموسم والشحنة. الصورة توضح الصنف.'],
@@ -1460,7 +1460,7 @@ function openProduct(id, opts){
         ${SAME_DAY ? '<li>يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت.</li>' : ''}
         <li>نوصل داخل الرياض كل أيام الأسبوع، حتى الجمعة.</li>
         <li>التوصيل مجاني، بدون رسوم إضافية.</li>
-        ${OWN_ONLY ? '<li>تبيه مستعجل؟ يطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال، للطلبات من 9 الصبح لين 7 الليل.</li>' : ''}
+        ${OWN_ONLY ? '<li>تبيه مستعجل؟ يطلع لك خلال 3 إلى 4 ساعات برسوم 30 ريال، للطلبات من 9 الصبح لين 9 الليل.</li>' : ''}
         <li>إذا وصلك الطلب ${kind === 'supply' ? 'تالف' : 'مكسور أو ذابل'} أو غير اللي طلبته، صوّره وأرسله لنا خلال 6 ساعات من الاستلام، ونبدله أو نرجع لك المبلغ.</li>
         ${kind === 'supply' ? '' : '<li>الاختلاف البسيط في اللون أو الفتحة طبيعي في الورد، وما يعتبر عيب.</li>'}
       </ul>
@@ -1611,7 +1611,7 @@ function paintCartAcct(){
   box.innerHTML = on ? '✓ ينحفظ طلبك في حسابك' : 'عندك حساب؟ <a href="/#/orders">سجّل دخول</a> عشان ينحفظ طلبك ويطلع لك من أي جهاز.';
 }
 // the delivery time by the policy, kept with the order: the team's order sheet (slot), the WhatsApp message and the thank-you screen (Khalid, 6 Dec 2026)
-// urgent: 3 to 4 hours from now (ordered 9 am – 7 pm) · next day: the chosen date, 9 am to 10 pm. Holland orders: no window ('').
+// urgent: 3 to 4 hours from now (ordered 9 am – 9 pm) · next day: the chosen date, 9 am to 10 pm. Holland orders: no window ('').
 function dlvSlot(){
   if(!OWN_ONLY) return '';
   const EN = document.documentElement.lang === 'en';
@@ -1628,7 +1628,7 @@ function dlvSlot(){
 function paintUrg(){   // Express: next day (free, no time slot) or urgent within 3–4 hours for the fee
   const f = $('#urgF'); if(!f) return; const fee = feeItem(); f.hidden = !fee; if(!fee) return;
   const open = urgOpen(); $('#dlvUrg').disabled = !open; if(!open && URGENT){ URGENT = false; $('#dlvStd').checked = true; }
-  $('#urgHint').textContent = !open ? 'المستعجل للطلبات من 9 الصبح لين 7 الليل، والطلب بعدها يوصلك بكرة.' : URGENT ? 'يطلع لك طلبك خلال 3 إلى 4 ساعات من الدفع.' : 'يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت.';
+  $('#urgHint').textContent = !open ? 'المستعجل للطلبات من 9 الصبح لين 9 الليل، والطلب بعدها يوصلك بكرة.' : URGENT ? 'يطلع لك طلبك خلال 3 إلى 4 ساعات من الدفع.' : 'يوصلك في اليوم التالي من 9 الصبح إلى 10 الليل، بدون تحديد وقت.';
   $('#dateF').hidden = urgOn();
   const dh = $('#dateHint'); if(dh) dh.textContent = 'من 9 الصبح إلى 10 الليل، كل أيام الأسبوع';
 }
