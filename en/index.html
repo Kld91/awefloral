@@ -3194,8 +3194,13 @@ function noteTr(){ const nt = (val('fNote') || '').replace(/\s*\n\s*/g, ' · ').
 let DUP_OK = false;
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
+  if(STEP === 3 && !$('#dlvSum').hidden) dlvConfirm();
   const errs = validate(true), first = Object.keys(errs)[0];
-  if(first){ $('#'+first).scrollIntoView({ block:'center', behavior:'smooth' }); return; }
+  if(first){ const el = $('#'+first), host = el && el.closest('[data-st]'), st = host ? +host.dataset.st : 0;
+    try { beacon('step_err', { value: 9, ref: 'pay:' + first }); } catch(e){}
+    if(st && st !== STEP) setStep(st);
+    setTimeout(() => { const f = el && (el.closest('.field') || el); if(f) f.scrollIntoView({ block:'center', behavior:'smooth' }); }, 120);
+    toast((el && el.textContent) || 'أكمل البيانات الناقصة'); return; }
   const tm = $('#payTamara').checked, email = val('fEmail');
   if(tm && TM_EMAIL && !emailOk(email)){ $('#fEmail').focus(); toast('Enter your email for Tamara'); return; }
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = tm ? 'Opening Tamara…' : 'Opening the payment page…';
