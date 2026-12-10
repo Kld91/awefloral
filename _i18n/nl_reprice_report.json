@@ -1,80 +1,81 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "items": 16638,
- "same": 14283,
- "held": 2333,
- "up": 12,
- "down": 10,
+ "same": 9643,
+ "up": 1604,
+ "down": 2015,
+ "not_in_florazul": 987,
+ "held": 2389,
  "held_low": [
   [
-   -0.277,
-   "66165737",
-   "Protea Brenda",
-   52.05,
-   37.65
+   -0.527,
+   "e164ef2d",
+   "Rozenbottel Autumn Rosefruits",
+   40.35,
+   19.1
   ],
   [
-   -0.273,
-   "a40f4038",
-   "Protea Grandicolor",
-   46.85,
-   34.05
+   -0.408,
+   "047abaaa",
+   "Asparagus Setaceus",
+   10.65,
+   6.3
   ],
   [
-   -0.246,
-   "e3c743f7",
-   "Protea Venus",
-   97.8,
-   73.75
+   -0.407,
+   "f31887c4",
+   "Eryngium Orion",
+   12.4,
+   7.35
   ],
   [
-   -0.236,
-   "0893a1f7",
-   "Protea White Night",
-   65.05,
-   49.7
+   -0.401,
+   "a4771459",
+   "Calla Paco",
+   29.65,
+   17.75
   ],
   [
-   -0.175,
-   "f2abe38c",
-   "Leucadendron Sal Blush Spray",
-   20.0,
-   16.5
+   -0.4,
+   "543b6065",
+   "Protea Cynaroides Madiba",
+   172.8,
+   103.75
   ],
   [
-   -0.167,
-   "1b88b403",
-   "Dried Stypha Penata Naturel Bunch (10 Toef) Bunch",
-   67.55,
-   56.3
+   -0.4,
+   "566f495d",
+   "Protea Cynaroides Madiba",
+   172.8,
+   103.75
   ],
   [
-   -0.159,
-   "b93e0245",
-   "Protea Grandicolor",
-   55.7,
-   46.85
+   -0.4,
+   "c5d04eb0",
+   "Calla Cantor",
+   30.15,
+   18.1
   ],
   [
-   -0.157,
-   "abb925e6",
-   "Protea White Night",
-   77.15,
-   65.05
+   -0.394,
+   "2498d690",
+   "Eryngium Magical Blue Lagoon",
+   11.8,
+   7.15
   ],
   [
-   -0.15,
-   "1259c67f",
-   "Protea Pink Ice",
-   55.15,
-   46.85
+   -0.384,
+   "c4332f58",
+   "Cymbidium Mini Santa's Express 'tessa'",
+   91.7,
+   56.45
   ],
   [
-   0.173,
-   "f2aaaf82",
-   "Protea Sharon",
-   54.1,
-   63.45
+   -0.369,
+   "4d70c507",
+   "Limonium Saf Classic Blue",
+   7.45,
+   4.7
   ]
  ],
  "held_high": [
