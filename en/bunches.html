@@ -1572,7 +1572,7 @@ function cpnOff(o, ls){
   const L = o.cats && o.cats.length ? ls.filter(l => o.cats.includes(l.cat)) : ls;
   const amt = Math.round(L.reduce((t, l) => t + l.amt, 0) * 100) / 100, q = L.reduce((t, l) => t + l.q, 0);
   if(!(amt > 0) || amt < (o.min || 0) || q < (o.mq || 0)) return 0;
-  let off = o.t === 'amt' ? Math.min(o.v, amt) : Math.round(amt * o.v) / 100;
+  let off = o.t === 'amt' ? Math.min(o.v, amt) : Math.round(amt / 1.15 * o.v) / 100;   // % codes come off the price before VAT
   if(o.cap > 0) off = Math.min(off, o.cap);
   return Math.round(off * 100) / 100;
 }
