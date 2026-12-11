@@ -1278,6 +1278,8 @@ function filtered(){
 function imgFb(el){ if(el.dataset.fb) return; el.dataset.fb = 1; const c = el.dataset.c, t = TYPE_IMG[el.dataset.t];
   if(c){ el.setAttribute('style', dotStyle(c) + ';opacity:.45'); el.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; }   // a photo of another colour would mislead: a tile in the item's colour
   else if(t) el.src = SM(t); else el.style.opacity = 0; }
+// the product sheet: the large photo, then the small one, then the same fallback as the list (some grower photos are missing)
+function pvFb(el){ if(!el.dataset.s2){ el.dataset.s2 = 1; const sm = el.dataset.sm; if(sm && el.src.indexOf(sm) < 0){ el.src = sm; return; } } imgFb(el); }
 function rowHTML(it){
   const img = it.i ? `<img data-src="${esc(SM(it.i))}" alt="" decoding="async" data-t="${esc(it.ca||it.ga||'')}" data-c="${esc(it.c||'')}" onerror="imgFb(this)">` : `<span class="ph" style="${it.c ? dotStyle(it.c) + ';opacity:.45' : ''}"></span>`;
   return `<div class="row" data-id="${it.id}" role="button" tabindex="0" aria-label="${esc((it.ca||it.ga) + ' ' + it.n)}">
@@ -1520,7 +1522,7 @@ function openProduct(id, opts){
   const cautions = [...((g && g.caution) || []), ...(pets && pets.warn ? [pets.d] : [])];
   $('#pTitle').textContent = (g && g.name) || it.ca || it.ga;
   $('#pBody').innerHTML = `
-    <div class="pv-media">${it.i ? `<img class="pimg" src="${esc(LG(it.i))}" onerror="this.onerror=null;this.src='${esc(SM(it.i))}'" alt="${esc(name + ' ' + it.n)}">` : `<div class="ph-big">بدون صورة</div>`}
+    <div class="pv-media">${it.i ? `<img class="pimg" src="${esc(LG(it.i))}" data-sm="${esc(SM(it.i))}" data-t="${esc(it.ca||it.ga||'')}" data-c="${esc(it.c||'')}" onerror="pvFb(this)" alt="${esc(name + ' ' + it.n)}">` : `<div class="ph-big">بدون صورة</div>`}
       <span class="pv-badge${it.x ? ' ex' : ''}">${esc(nlTag())}</span></div>
     <div class="pv-head">
       <h3>${esc(name)}</h3>
@@ -1711,7 +1713,7 @@ function renderCart(){
   const t = total();
   $('#cLines').innerHTML = L.map(({c,it},i) => {
     const q = fitQ(it, c.q), up = unitPrice(it, q);
-    return `<div class="line">${it.i ? `<img src="${esc(SM(it.i))}" alt="" data-co="${esc(it.id)}">` : '<span class="ph"></span>'}
+    return `<div class="line">${it.i ? `<img src="${esc(SM(it.i))}" alt="" data-co="${esc(it.id)}" data-t="${esc(it.ca||it.ga||'')}" data-c="${esc(it.c||'')}" onerror="imgFb(this)">` : '<span class="ph"></span>'}
       <div class="t"><b data-co="${esc(it.id)}">${esc(itName(it))}</b><span class="hint"><bdi>${esc(it.n)}</bdi> · <bdi>${q} ${uPlural(it, q)}</bdi> × ${moneyH(up)}</span>
         <span class="lqty" role="group" aria-label="الكمية"><button type="button" data-lq="-1" data-i="${i}" aria-label="أنقص ربطة"${q - it.s < it.s ? ' disabled' : ''}>−</button><b>${q}</b><button type="button" data-lq="1" data-i="${i}" aria-label="زد ربطة"${q + it.s > it.st - it.st % it.s ? ' disabled' : ''}>+</button></span></div>
       <div class="r"><strong class="num">${moneyH(up*q)}</strong><button class="link-btn" type="button" data-co="${esc(it.id)}">التفاصيل</button><button class="link-btn" type="button" data-rm="${i}">حذف</button></div></div>`;
