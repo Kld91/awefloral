@@ -3989,6 +3989,14 @@ document.addEventListener('DOMContentLoaded', () => { { const g = $('#iabGo'); i
 document.addEventListener('click', e => { if(e.target.closest('[data-payiab]')) iabGo(); });   // back from an unpaid payment in Instagram's browser: carry the cart to Safari
 document.addEventListener('DOMContentLoaded', () => { if(window.MapPick){ MapPick.attach($('#mapBtn'), $('#mapOut'), () => { refresh(); paintXp(); }); if(MapPick.link()) refresh(); } });
 setAnnounce(); setInterval(setAnnounce, 60000);
+// a Google/Apple Maps link pasted into the card message belongs in the address: move it there
+{ const MAPRX = /https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.apple\.com)[^\s«»"]*/i;
+  const moveLink = el => { const m = el.value.match(MAPRX); if(!m) return; el.value = el.value.replace(m[0], '').replace(/[«»]/g, '').trim();
+    const k = $('#addrKnown'); if(k && !k.checked){ k.checked = true; k.dispatchEvent(new Event('change', { bubbles: true })); }
+    const a = $('#fAddr'); if(a && !a.value.includes(m[0])){ a.value = (a.value.trim() + ' ' + m[0]).trim(); a.dispatchEvent(new Event('input', { bubbles: true })); }
+    let n = $('#mapMoved'); if(!n){ n = document.createElement('p'); n.id = 'mapMoved'; n.className = 'hint'; n.style.color = '#2e7d32'; el.insertAdjacentElement('afterend', n); }
+    n.textContent = 'حطّينا رابط الموقع في خانة العنوان ✓ وهنا اكتب رسالة الكرت بس.'; el.dispatchEvent(new Event('input', { bubbles: true })); };
+  ['fCard', 'fNote'].forEach(id => { const el = $('#' + id); if(el) el.addEventListener('input', () => moveLink(el)); }); }
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintAll());
 beacon('visit', { ref: (document.referrer || '').slice(0, 120) });
 </script>
