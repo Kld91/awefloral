@@ -1,38 +1,53 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "items": 13521,
- "same": 11286,
- "held": 2210,
- "up": 13,
- "down": 12,
+ "same": 6901,
+ "not_in_florazul": 914,
+ "down": 675,
+ "up": 2880,
+ "held": 2151,
  "held_low": [
   [
-   -0.458,
-   "6790989f",
-   "Cymbidium Mini 'teeflor'",
-   132.65,
-   71.85
+   -0.63,
+   "d1a17fb0",
+   "Cymbidium White Crystal",
+   219.65,
+   81.25
   ],
   [
-   -0.456,
-   "4b385f14",
-   "Hypericum Coco Diablo",
-   13.15,
-   7.15
+   -0.613,
+   "c17eddd1",
+   "Cymbidium Barolo",
+   249.65,
+   96.65
   ],
   [
-   -0.43,
+   -0.601,
+   "6624c5a3",
+   "Eryngium Mag Blue Lagoon",
+   16.05,
+   6.4
+  ],
+  [
+   -0.522,
+   "e164ef2d",
+   "Rozenbottel Autumn Rosefruits",
+   40.35,
+   19.3
+  ],
+  [
+   -0.483,
    "4a7851f3",
    "Leucadendron Sal Blush Spray",
    20.0,
-   11.4
+   10.35
   ],
   [
-   -0.407,
-   "f31887c4",
-   "Eryngium Orion",
-   12.4,
-   7.35
+   -0.403,
+   "af4057db",
+   "Calla Call Ceara",
+   34.85,
+   20.8
   ],
   [
    -0.394,
@@ -42,25 +57,11 @@
    7.15
   ],
   [
-   -0.384,
-   "c4332f58",
-   "Cymbidium Mini Santa's Express 'tessa'",
-   91.7,
-   56.45
-  ],
-  [
-   -0.384,
-   "e6703501",
-   "Cymbidium Mini Santa's Express 'tessa'",
-   91.7,
-   56.45
-  ],
-  [
-   -0.376,
-   "4425697f",
-   "Astrantia Billion Star Xl",
-   8.9,
-   5.55
+   -0.373,
+   "94c2b2f8",
+   "Leucadendron Sal Blush Spray",
+   16.5,
+   10.35
   ],
   [
    -0.369,
@@ -70,11 +71,11 @@
    4.7
   ],
   [
-   -0.358,
-   "a3283cae",
-   "Cymbidium Mini Santa's Express 'tessa'",
-   112.0,
-   71.85
+   -0.345,
+   "d9305745",
+   "Hypericum Smiley Romance",
+   7.1,
+   4.65
   ]
  ],
  "held_high": [
@@ -107,6 +108,13 @@
    135.75
   ],
   [
+   12.931,
+   "d80c5403",
+   "Heliconia Wagneriana 'red Jewel'",
+   31.25,
+   435.35
+  ],
+  [
    13.868,
    "1adb888d",
    "Chrysanth Spray Mosaic Red",
@@ -133,13 +141,6 @@
    "Heliconia Stricta Tropical",
    20.65,
    320.35
-  ],
-  [
-   16.058,
-   "d80c5403",
-   "Heliconia Wagneriana 'red Jewel'",
-   31.25,
-   533.05
   ],
   [
    18.649,
