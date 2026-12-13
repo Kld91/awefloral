@@ -405,6 +405,10 @@ function render(j){
       <button class="btn" type="button" id="cpnApply">تطبيق</button></div>
       <p class="sub" id="cpnMsg" style="margin:7px 0 0"></p></div>` : ''}
     ${j.cpn ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ تم تطبيق كود الخصم <b dir="ltr">${esc(j.cpn)}</b>${j.cpd ? ' · وفّرت ' + moneyH(j.cpd) : ''}</p>` : ''}
+    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin-top:12px;border-color:#E9C46A;background:#FFF9EC">⚡ <b>المستلم حدد موقعه (${j.xq.km} كم بالطريق)</b><br>رسوم التوصيل السريع <b>${moneyH(j.xq.amt)}</b>. ادفعها قبل الساعة ${xfTime(j.xq.until)} ويطلع طلبك سريع، وإذا ما اندفعت يوصل مجدول بدون رسوم.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">ادفع رسوم السريع · ${moneyH(j.xq.amt)}</button></div>` : ''}
+    ${j.xpend ? `<p class="sub" style="margin-top:12px">⚡ رسوم السريع تتحدد بعد ما يحدد المستلم موقعه، وتدفعها من هنا.</p>` : ''}
+    ${j.xpaid ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ اندفعت رسوم التوصيل السريع: ${moneyH(j.xpaid)}.</p>` : ''}
+    ${j.xconv ? `<p class="sub" style="margin-top:12px">🗓 ما اندفعت رسوم السريع، فصار التوصيل مجدول بدون رسوم: ${esc(fmtDay(j.xconv.day))} · ${esc(j.xconv.slot)}</p>` : ''}
     <div class="acts" id="mainActs">
       ${!EDIT && j.can_pay ? `<button class="btn primary" type="button" id="payNow">ادفع الآن · <span class="num" id="payAmt">${moneyH(j.total)}</span></button><span class="sub" style="display:flex;align-items:center;justify-content:center;gap:8px"><img class="pmk" style="height:15px;width:auto" src="/assets/pay/mada.svg" alt="مدى" width="51" height="17" decoding="async"><img class="pmk ap" style="height:20px;width:auto" src="/assets/pay/apple-pay.svg" alt="Apple Pay" width="34" height="22" decoding="async"><img style="height:13px;width:auto" src="/assets/pay/visa.svg" alt="Visa" width="50" height="16" decoding="async"><img style="height:24px;width:auto" src="/assets/pay/mastercard.svg" alt="Mastercard" width="37" height="26" decoding="async"></span>` : ''}
       ${!EDIT && j.can_tamara ? `<button class="btn${j.can_pay ? '' : ' primary'}" type="button" id="payTm">قسّمها مع تمارا · <span class="num" id="payAmtTm">${j.tm_n || 4} × ${moneyH(j.total / (j.tm_n || 4))}</span></button><span class="sub" style="display:flex;align-items:center;justify-content:center;gap:6px">${j.tm_n || 4} دفعات بدون فوائد، عن طريق <img src="${document.documentElement.lang === 'en' ? '/assets/pay/tamara-en.svg' : '/assets/pay/tamara-ar.svg'}" alt="تمارا" width="51" height="15" style="height:15px;width:auto"></span>` : ''}
@@ -516,6 +520,13 @@ async function afterPay(){   // returned from Tap: let the server check the char
   try { await tfetch(API + '/pay/status?tap_id=' + encodeURIComponent(CHG), { cache:'no-store' }, 6000); } catch(e){}
   try { history.replaceState(null, '', location.pathname + '#' + tok); } catch(e){}
 }
+
+// the express fee for a gift whose address the buyer didn't know: its own Tap payment (Khalid, 14 Dec 2026)
+const xfTime = ms => { try { return new Date(ms).toLocaleTimeString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', hour: 'numeric', minute: '2-digit' }); } catch(e){ return ''; } };
+document.addEventListener('click', async e => { const b = e.target.closest('#xfPay'); if(!b || b.disabled) return; b.disabled = true; const t0 = b.textContent; b.textContent = 'نفتح صفحة الدفع…';
+  try { const r = await tfetch(API + '/track/xfee', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, lang: document.documentElement.lang }) }, 20000); const j = await r.json().catch(() => ({}));
+    if(r.ok && j.url){ location.href = j.url; return; } alertBox(j.error === 'late' ? 'انتهت مهلة الـ90 دقيقة، والطلب يوصل مجدول بدون رسوم.' : j.error === 'already_paid' ? '✓' : 'ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); } catch(x){ alertBox('ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); }
+  b.disabled = false; b.textContent = t0; load(); });
 let busy = false;
 async function load(){
   if(busy) return; busy = true;

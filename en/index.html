@@ -2236,7 +2236,7 @@ function expWhen(){ const h = ryNow().hour, today = ryToday();
   if(h < EXP.from) return 'Express delivery starts at 9 am.';
   if(h >= EXP.to) return 'Express delivery is over for today; the last order is at 11 pm.';
   return ''; }
-function expFeeTxt(){ return cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(expFeeNow()) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
+function expFeeTxt(){ return xfPend() ? 'Set by the recipient\'s location' : cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(expFeeNow()) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
 function dlvDays(){ const out = []; let d = ryToday(); for(let k = 0; k < 10; k++){ const ok = SLOTS.map((x, i) => i).filter(i => slotOpen(i, d)); if(ok.length) out.push({ d, ok }); d = nextIso(d); } return out; }
 function paintDlv(){
   const card = $('#dlvCard'); if(!card) return;
@@ -2304,7 +2304,8 @@ function expFee(){ return expOn() && !expFree() ? expFeeNow() : 0; }
 // a gift whose address the buyer doesn't know stays on the first tier until the recipient sets it
 const XF_KM = { base: 21, upto: 15, per: 2 };
 function xfFor(km){ return !(km >= 0) ? EXP.fee : Math.round(XF_KM.base + Math.max(0, km - XF_KM.upto) * XF_KM.per); }
-function expFeeNow(){ try { if(who() === 'gift' && !addrKnown()) return EXP.fee; const g = expGeo(); return g ? xfFor(expKm(g)) : EXP.fee; } catch(e){ return EXP.fee; } }
+function xfPend(){ try { return who() === 'gift' && !addrKnown(); } catch(e){ return false; } }   // unknown address: the fee is paid later, by road km, once the recipient sets the spot
+function expFeeNow(){ try { if(xfPend()) return 0; const g = expGeo(); return g ? xfFor(expKm(g)) : EXP.fee; } catch(e){ return EXP.fee; } }
 async function rkReady(){ const g = expGeo(); if(!g) return; const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); if(typeof RK[key] === 'number') return;
   try { const j = await (await fetch(API + '/roadkm?lat=' + g.lat + '&lng=' + g.lng, { signal: tsig(6000) })).json(); if(j && typeof j.km === 'number') RK[key] = j.km; } catch(e){} }
 function expFree(){ return EXP.free > 0 && cartGross() - offerPick().off >= EXP.free; }   // big orders: express on us
@@ -2441,7 +2442,7 @@ function buildMessage(paidRef, noPay){
   L.push(`Gift card: ${occ ? occ.card : ownCard() ? 'My own card design (uploaded with the order, my message is on it; print it as it is)' : plain ? 'Plain card (Awe Floral)' : 'No card'}`);
   if(occ && $('#fRemind').checked) L.push(`Remind me about «${occ.name}» next year`);
   const date = $('#fDate').value;
-  L.push(expOn() ? `Delivery: express today, leaves within an hour (${expFee() ? '+' + expFeeNow() + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
+  L.push(expOn() ? `Delivery: express today, leaves within an hour (${xfPend() ? 'fee after the recipient sets the location' : expFee() ? '+' + expFeeNow() + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
   if(who() === 'gift'){
     L.push(`Gift to: ${val('fRName') || '—'} · ${val('fRPhone') || '—'}`);
     if($('#fAnon').checked) L.push('Secret gift: do not tell the recipient who sent it');
@@ -2523,9 +2524,9 @@ function refresh(){
   else if(DLV.m === 'exp' && !$('#fExp').checked) $('#fExp').checked = true;   // chosen on the home page: on as soon as the address allows it
   const xo = expOn();
   $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
-  $('#expFeeL').innerHTML = expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
+  $('#expFeeL').innerHTML = xfPend() ? 'Set by the recipient\'s location' : expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only. The express fee is worked out from their location (SAR 21 up to 15 km, then SAR 2 per km) and you pay it after they set it, within 90 minutes; if not paid, it is delivered scheduled at no fee.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
