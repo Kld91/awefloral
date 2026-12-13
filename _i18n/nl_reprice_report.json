@@ -1,11 +1,11 @@
 {
- "day": "2026-12-12",
- "items": 13521,
- "same": 6901,
- "not_in_florazul": 914,
- "down": 675,
- "up": 2880,
- "held": 2151,
+ "day": "2026-12-13",
+ "items": 12607,
+ "same": 10150,
+ "held": 2136,
+ "up": 89,
+ "down": 109,
+ "not_in_florazul": 123,
  "held_low": [
   [
    -0.63,
@@ -29,25 +29,25 @@
    6.4
   ],
   [
-   -0.522,
-   "e164ef2d",
-   "Rozenbottel Autumn Rosefruits",
-   40.35,
-   19.3
-  ],
-  [
-   -0.483,
+   -0.51,
    "4a7851f3",
    "Leucadendron Sal Blush Spray",
    20.0,
-   10.35
+   9.8
   ],
   [
-   -0.403,
-   "af4057db",
-   "Calla Call Ceara",
-   34.85,
-   20.8
+   -0.406,
+   "94c2b2f8",
+   "Leucadendron Sal Blush Spray",
+   16.5,
+   9.8
+  ],
+  [
+   -0.397,
+   "87482468",
+   "Nutan Succession",
+   39.65,
+   23.9
   ],
   [
    -0.394,
@@ -57,17 +57,17 @@
    7.15
   ],
   [
-   -0.373,
-   "94c2b2f8",
-   "Leucadendron Sal Blush Spray",
-   16.5,
-   10.35
-  ],
-  [
    -0.369,
    "4d70c507",
    "Limonium Saf Classic Blue",
    7.45,
+   4.7
+  ],
+  [
+   -0.356,
+   "c8518f79",
+   "Limonium Piuma Dark Blue",
+   7.3,
    4.7
   ],
   [
