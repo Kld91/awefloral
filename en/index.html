@@ -1602,7 +1602,7 @@ function viewHome(){
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(EXP.fee) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Schedule delivery</b><small>Pick a day and time</small></span></label></div>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Schedule delivery</b><small>Pick a day and time</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Recently viewed</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
@@ -2031,7 +2031,7 @@ function etaLines(price){
     const free = price == null || price >= SMALL.min;
     out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery, SAR ' + SMALL.fee) : (free ? 'Free scheduled delivery' : 'Scheduled delivery, SAR ' + SMALL.fee), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
-  if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, SAR ' + EXP.fee : 'توصيل سريع بـ' + EXP.fee + ' SAR', en ? 'leaves within an hour' : 'Leaves within an hour']);
+  if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, from SAR ' + EXP.fee : 'Express, from SAR ' + EXP.fee, en ? 'leaves within an hour' : 'Leaves within an hour']);
   return out;
 }
 function paintTm(){   // "or N interest-free payments of X with Tamara" under the price, when Tamara takes this amount
@@ -2236,7 +2236,7 @@ function expWhen(){ const h = ryNow().hour, today = ryToday();
   if(h < EXP.from) return 'Express delivery starts at 9 am.';
   if(h >= EXP.to) return 'Express delivery is over for today; the last order is at 11 pm.';
   return ''; }
-function expFeeTxt(){ return cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(EXP.fee) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
+function expFeeTxt(){ return cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(expFeeNow()) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
 function dlvDays(){ const out = []; let d = ryToday(); for(let k = 0; k < 10; k++){ const ok = SLOTS.map((x, i) => i).filter(i => slotOpen(i, d)); if(ok.length) out.push({ d, ok }); d = nextIso(d); } return out; }
 function paintDlv(){
   const card = $('#dlvCard'); if(!card) return;
@@ -2299,7 +2299,14 @@ document.addEventListener('click', e => {
 });
 // why the express choice can't be kept for this cart, in plain words (checkout)
 function expWhyTxt(){ const w = expWhen(); if(w) return w; if(who() === 'gift' && !addrKnown()) return 'Express delivery needs the recipient’s address.'; const g = expGeo(); if(!g) return 'Pin the location on the map so we can check express delivery reaches it.'; if(expKm(g) > EXP.km) return 'The location is outside the express delivery area.'; return ''; }
-function expFee(){ return expOn() && !expFree() ? EXP.fee : 0; }
+function expFee(){ return expOn() && !expFree() ? expFeeNow() : 0; }
+// express fee by road distance from the shop (Khalid, 14 Dec 2026): up to 25 km 21, 25–50 km 41, past 50 km 82; same tiers on the server.
+// a gift whose address the buyer doesn't know stays on the first tier until the recipient sets it
+const XF_TIERS = [[25, 21], [50, 41], [Infinity, 82]];
+function xfFor(km){ for(const [k, f] of XF_TIERS) if(km <= k) return f; return XF_TIERS[XF_TIERS.length - 1][1]; }
+function expFeeNow(){ try { if(who() === 'gift' && !addrKnown()) return EXP.fee; const g = expGeo(); return g ? xfFor(expKm(g)) : EXP.fee; } catch(e){ return EXP.fee; } }
+async function rkReady(){ const g = expGeo(); if(!g) return; const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); if(typeof RK[key] === 'number') return;
+  try { const j = await (await fetch(API + '/roadkm?lat=' + g.lat + '&lng=' + g.lng, { signal: tsig(6000) })).json(); if(j && typeof j.km === 'number') RK[key] = j.km; } catch(e){} }
 function expFree(){ return EXP.free > 0 && cartGross() - offerPick().off >= EXP.free; }   // big orders: express on us
 function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } return p; }
 function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month - 1, r.day)); }
@@ -2434,7 +2441,7 @@ function buildMessage(paidRef, noPay){
   L.push(`Gift card: ${occ ? occ.card : ownCard() ? 'My own card design (uploaded with the order, my message is on it; print it as it is)' : plain ? 'Plain card (Awe Floral)' : 'No card'}`);
   if(occ && $('#fRemind').checked) L.push(`Remind me about «${occ.name}» next year`);
   const date = $('#fDate').value;
-  L.push(expOn() ? `Delivery: express today, leaves within an hour (${expFee() ? '+' + EXP.fee + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
+  L.push(expOn() ? `Delivery: express today, leaves within an hour (${expFee() ? '+' + expFeeNow() + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
   if(who() === 'gift'){
     L.push(`Gift to: ${val('fRName') || '—'} · ${val('fRPhone') || '—'}`);
     if($('#fAnon').checked) L.push('Secret gift: do not tell the recipient who sent it');
@@ -2516,9 +2523,9 @@ function refresh(){
   else if(DLV.m === 'exp' && !$('#fExp').checked) $('#fExp').checked = true;   // chosen on the home page: on as soon as the address allows it
   const xo = expOn();
   $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
-  $('#expFeeL').innerHTML = expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(EXP.fee);
+  $('#expFeeL').innerHTML = expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(EXP.fee) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
@@ -3267,6 +3274,7 @@ let DUP_OK = false;
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   if(STEP === 3 && !$('#dlvSum').hidden) dlvConfirm();
+  if(expOn()){ const t0 = cartTotal(); await rkReady(); try { refresh(); } catch(e){} if(Math.abs(cartTotal() - t0) > 0.009){ toast('Express to your location is SAR ' + expFeeNow() + '. Check the total.'); return; } }   // the road distance decides the tier: never send a total the server will refuse
   const errs = validate(true), first = Object.keys(errs)[0];
   if(first){ const el = $('#'+first), host = el && el.closest('[data-st]'), st = host ? +host.dataset.st : 0;
     try { beacon('step_err', { value: 9, ref: 'pay:' + first }); } catch(e){}
