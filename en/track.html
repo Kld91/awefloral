@@ -525,7 +525,7 @@ async function afterPay(){   // returned from Tap: let the server check the char
 const xfTime = ms => { try { return new Date(ms).toLocaleTimeString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', hour: 'numeric', minute: '2-digit' }); } catch(e){ return ''; } };
 document.addEventListener('click', async e => { const b = e.target.closest('#xfPay'); if(!b || b.disabled) return; b.disabled = true; const t0 = b.textContent; b.textContent = 'Opening the payment page…';
   try { const r = await tfetch(API + '/track/xfee', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, lang: document.documentElement.lang }) }, 20000); const j = await r.json().catch(() => ({}));
-    if(r.ok && j.url){ location.href = j.url; return; } alertBox(j.error === 'late' ? 'The 90 minutes are over, so the order goes scheduled at no fee.' : j.error === 'already_paid' ? '✓' : 'We couldn\'t open the payment now. Try again in a moment.'); } catch(x){ alertBox('We couldn\'t open the payment now. Try again in a moment.'); }
+    if(r.ok && j.url){ location.href = j.url; return; } alertBox(j.error === 'late' ? 'The 60 minutes are over, so the order goes scheduled at no fee.' : j.error === 'already_paid' ? '✓' : 'We couldn\'t open the payment now. Try again in a moment.'); } catch(x){ alertBox('We couldn\'t open the payment now. Try again in a moment.'); }
   b.disabled = false; b.textContent = t0; load(); });
 let busy = false;
 async function load(){

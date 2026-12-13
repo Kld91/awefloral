@@ -525,7 +525,7 @@ async function afterPay(){   // returned from Tap: let the server check the char
 const xfTime = ms => { try { return new Date(ms).toLocaleTimeString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', hour: 'numeric', minute: '2-digit' }); } catch(e){ return ''; } };
 document.addEventListener('click', async e => { const b = e.target.closest('#xfPay'); if(!b || b.disabled) return; b.disabled = true; const t0 = b.textContent; b.textContent = 'نفتح صفحة الدفع…';
   try { const r = await tfetch(API + '/track/xfee', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, lang: document.documentElement.lang }) }, 20000); const j = await r.json().catch(() => ({}));
-    if(r.ok && j.url){ location.href = j.url; return; } alertBox(j.error === 'late' ? 'انتهت مهلة الـ90 دقيقة، والطلب يوصل مجدول بدون رسوم.' : j.error === 'already_paid' ? '✓' : 'ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); } catch(x){ alertBox('ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); }
+    if(r.ok && j.url){ location.href = j.url; return; } alertBox(j.error === 'late' ? 'انتهت مهلة الـ60 دقيقة، والطلب يوصل مجدول بدون رسوم.' : j.error === 'already_paid' ? '✓' : 'ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); } catch(x){ alertBox('ما قدرنا نفتح صفحة الدفع الحين. جرّب بعد شوي.'); }
   b.disabled = false; b.textContent = t0; load(); });
 let busy = false;
 async function load(){
