@@ -2300,10 +2300,10 @@ document.addEventListener('click', e => {
 // why the express choice can't be kept for this cart, in plain words (checkout)
 function expWhyTxt(){ const w = expWhen(); if(w) return w; if(who() === 'gift' && !addrKnown()) return 'التوصيل السريع يحتاج عنوان المستلم.'; const g = expGeo(); if(!g) return 'حدّد الموقع على الخريطة عشان نتأكد إن التوصيل السريع يوصلك.'; if(expKm(g) > EXP.km) return 'الموقع خارج نطاق التوصيل السريع.'; return ''; }
 function expFee(){ return expOn() && !expFree() ? expFeeNow() : 0; }
-// express fee by road distance from the shop (Khalid, 14 Dec 2026): up to 25 km 21, 25–50 km 41, past 50 km 82; same tiers on the server.
+// express fee by road distance from the shop (Khalid, 14 Dec 2026): 21 SAR up to 15 km, then +2 SAR per road km, rounded to the riyal; same rule on the server.
 // a gift whose address the buyer doesn't know stays on the first tier until the recipient sets it
-const XF_TIERS = [[25, 21], [50, 41], [Infinity, 82]];
-function xfFor(km){ for(const [k, f] of XF_TIERS) if(km <= k) return f; return XF_TIERS[XF_TIERS.length - 1][1]; }
+const XF_KM = { base: 21, upto: 15, per: 2 };
+function xfFor(km){ return !(km >= 0) ? EXP.fee : Math.round(XF_KM.base + Math.max(0, km - XF_KM.upto) * XF_KM.per); }
 function expFeeNow(){ try { if(who() === 'gift' && !addrKnown()) return EXP.fee; const g = expGeo(); return g ? xfFor(expKm(g)) : EXP.fee; } catch(e){ return EXP.fee; } }
 async function rkReady(){ const g = expGeo(); if(!g) return; const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); if(typeof RK[key] === 'number') return;
   try { const j = await (await fetch(API + '/roadkm?lat=' + g.lat + '&lng=' + g.lng, { signal: tsig(6000) })).json(); if(j && typeof j.km === 'number') RK[key] = j.km; } catch(e){} }
