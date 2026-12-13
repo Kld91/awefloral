@@ -1644,7 +1644,7 @@ async function iabGo(){
   const g = window.MapPick && MapPick.parseLink(MapPick.link());
   let id = '';
   try { const r = await fetch(apiURL('/handoff'), { method:'POST', headers:{ 'content-type':'application/json' }, signal: tsig(8000),
-    body: JSON.stringify({ v: VID, c: cart, f, k, g: g && g.lat != null ? { lat: g.lat, lng: g.lng } : null, cpn: cpnSaved() || (CPN && CPN.code) || '' }) });
+    body: JSON.stringify({ v: VID, c: cart, f, k, dlv: { m: DLV.m, date: DLV.date, slot: DLV.slot }, x: !!($('#fExp') && $('#fExp').checked), g: g && g.lat != null ? { lat: g.lat, lng: g.lng } : null, cpn: cpnSaved() || (CPN && CPN.code) || '' }) });
     id = (await r.json()).id || ''; } catch(e){}
   b.disabled = false;
   if(!id){ m.hidden = false; m.textContent = 'ما قدرنا ننقل السلة الحين. كمّل من هنا بمدى أو تمارا.'; return; }
@@ -1682,6 +1682,7 @@ async function iabBack(){   // the phone's browser opened with ?ho=: bring the c
     if(d.f && d.f.fDate){ $('#fDate').dataset.touched = '1'; paintSlots(); }
     if(d.f && d.f.fSlot){ const o = [...$('#fSlot').options].find(o => o.value === d.f.fSlot && !o.disabled); if(o) $('#fSlot').value = o.value; }
     Object.entries(d.k || {}).forEach(([k, v]) => { const e = $('#'+k); if(e) e.checked = !!v; });
+    if(d.dlv && typeof d.dlv === 'object'){ DLV = Object.assign(DLV, { m: d.dlv.m || '', date: d.dlv.date || '', slot: d.dlv.slot, edit: false }); dlvSave(); }   // express or the chosen day and hour come along (the fee follows the choice)
     if(d.g && window.MapPick && !MapPick.link()) MapPick.set(d.g);
     if(d.cpn && !cpnSaved()) cpnSave(d.cpn);
     if(typeof renderCardPick === 'function') renderCardPick();
@@ -2028,7 +2029,7 @@ function etaLines(price){
   if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'اليوم'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'بكرة';
     else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long' }); } catch(e){ day = d; } }
     const free = price == null || price >= SMALL.min;
-    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'توصيل مجدول مجاني' : 'توصيل مجدول'), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
+    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'توصيل مجدول مجاني' : 'توصيل مجدول بـ' + SMALL.fee + ' ريال'), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
   if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, SAR ' + EXP.fee : 'توصيل سريع بـ' + EXP.fee + ' ريال', en ? 'leaves within an hour' : 'يطلع خلال ساعة']);
   return out;
@@ -2306,12 +2307,12 @@ function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month 
 const SLOT_STOP = {};   // e.g. { '2026-12-01': [0, 1, 2] } shuts 9–10, 10–11 and 11–12 that day
 const slotFull = (i, date) => (SLOTCAP.full[date] || []).includes(i) || (SLOT_STOP[date] || []).includes(i);
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
-var DAY_GATE_H = 7, DAY_GATE_I = 11;
+var DAY_GATE_H = 7, DAY_GATE_I = 9;   // 9 = the 6–7 pm slot, the first scheduled one on the same day (Khalid, 30 Nov 2026; was 11 = 8 pm by mistake)
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
 function slotOpen(i, date){ return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
   const sel = $('#fSlot'), date = $('#fDate').value; if(!sel || !sel.options.length) return;
-  [...sel.options].forEach((o, i) => { o.disabled = !slotOpen(i, date); o.textContent = SLOTS[i] + (slotFull(i, date) || dayGated(i, date) ? ' · ممتلئ' : date === ryToday() && slotOpen(i, date) ? ' · ' + SLOT_CUT[i] : ''); });
+  [...sel.options].forEach((o, i) => { o.disabled = !slotOpen(i, date); o.textContent = SLOTS[i] + (slotFull(i, date) ? ' · ممتلئ' : dayGated(i, date) ? ' · اليوم بالسريع فقط' : date === ryToday() && slotOpen(i, date) ? ' · ' + SLOT_CUT[i] : ''); });
   if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled){ const f = [...sel.options].find(o => !o.disabled); if(f) sel.value = f.value; }
 }
 function dateLabel(iso){
@@ -2397,8 +2398,11 @@ function openCart(mode){
   { const h = $('#inAppHint'); if(h) h.hidden = !GPT; const b = $('#iabBox'); if(b) b.hidden = !GPT || !cart.length || !/iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }   // the Safari handoff is for Apple Pay, an iPhone thing   // in-app browsers block Google sign-in and often Apple Pay
   { const x = $('#xtras'); if(x && ($('#fCpn').value || ($('#fBv') && $('#fBv').checked))) x.open = true; }
   paintCartAcct(); if(store.get('awe_acct')) fbLoad().catch(() => {});   // sign-in loads it on tap; others skip 90 KB at checkout
-  if(cart.length){ track('checkout', cartTotal(), cartItems()); beacon('checkout', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); }
+  if(cart.length) beacon('cart_open', { value: cartTotal(), ref: IAB ? 'iab' : 'web' });   // opening the cart is not starting the order (InitiateCheckout fired on every open: 135 a week)
 }
+// the order really starts when the customer moves on to delivery: once per cart, not on every cart open or step back
+function ckStart(){ if(!cart.length) return; const sig = cart.map(i => i.pid + ':' + (i.color || '') + ':' + i.qty).join('|'); try { if(sessionStorage.getItem('awe_ck') === sig) return; sessionStorage.setItem('awe_ck', sig); } catch(e){}
+  track('checkout', cartTotal(), cartItems()); beacon('checkout', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); }
 
 const val = id => toLatin($('#'+id).value.trim());
 function who(){ return $('#whoGift').checked ? 'gift' : 'self'; }   // a declaration, not a const: the saved delivery choice calls it while the page is still loading (a refresh with express on blanked the page, 3 Dec 2026)
@@ -3216,7 +3220,8 @@ function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.datase
   const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
   try { sessionStorage.setItem('awe_step', String(n)); } catch(e){}
   try { paintDlvSum(); } catch(e){}
-  try { beacon('step', { value: n, ref: IAB ? 'iab' : 'web' }); } catch(e){} }
+  try { beacon('step', { value: n, ref: IAB ? 'iab' : 'web' }); } catch(e){}
+  if(n >= 2) try { ckStart(); } catch(e){} }
 function stepErrs(n){ const all = validate(false), out = {}; (STEP_ERRS[n] || []).forEach(k => { if(all[k]) out[k] = all[k]; }); if(n === 2 && out.eDate && dlvAuto() >= 0) delete out.eDate; return out; }
 /* a delivery time the page filled in by itself (the customer never tapped a day): no dead-end error any more. Step 3 shows it on top
    («موعد التوصيل … تعديل») and pressing pay with that line on screen is the customer's confirmation (Khalid, 9 Dec 2026) */
@@ -3351,8 +3356,8 @@ function showPay(kind, d){
   if(kind === 'fail'){ PAY_FAILED = true; beacon('pay_cancel', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); try { refresh(); } catch(e){} }   // back from a failed payment: WhatsApp in the cart again
   if(kind === 'fail') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>ما اكتمل الدفع</h3>${d.lead ? `<p><b>${esc(d.lead)}</b></p>` : ''}
     <p>${d.tok ? `طلبك محفوظ. ادفع الحين من نفس الطلب، أو أرسله على الواتساب ومعه رابط الدفع.` : (document.documentElement.lang === 'en' ? `Your order isn’t confirmed yet. Try again, or send your order on WhatsApp and we’ll send you a payment link.` : `الطلب ما انؤكد. تقدر تجرّب مرة ثانية، أو ترسل الطلب على الواتساب ونرسل لك رابط دفع.`)}</p>
-    ${IAB ? `<p class="pay-iab">${document.documentElement.lang === 'en' ? 'Payment works better in Safari, with Apple Pay. Open it there and your cart moves with you.' : 'صفحة الدفع تشتغل أحسن في سفاري، وفيها Apple Pay. افتحها هناك وسلتك تنتقل معك.'}</p>` : ''}${$('#payTmL') && !$('#payTmL').hidden ? `<p class="pay-iab">أو قسّطه على 4 دفعات بدون فوائد مع تمارا: اضغط «عدّل الطلب» واختر تمارا.</p>` : ''}
-    <div class="btns">${IAB ? `<button class="btn primary" type="button" data-payiab>افتح في سفاري</button>` : ''}${d.tok ? `<button class="btn ${IAB ? '' : 'primary'}" type="button" data-paynow="${esc(d.tok)}">ادفع الآن</button>` : ''}<button class="btn ${d.tok ? '' : 'primary'}" type="button" data-payretry>${d.tok ? `عدّل الطلب` : `جرّب الدفع مرة ثانية`}</button>${waBtn('أرسل الطلب على الواتساب', false)}</div>
+    ${GPT ? `<p class="pay-iab">${document.documentElement.lang === 'en' ? 'Payment works better in Safari, with Apple Pay. Open it there and your cart moves with you.' : 'صفحة الدفع تشتغل أحسن في سفاري، وفيها Apple Pay. افتحها هناك وسلتك تنتقل معك.'}</p>` : ''}${$('#payTmL') && !$('#payTmL').hidden ? `<p class="pay-iab">أو قسّطه على 4 دفعات بدون فوائد مع تمارا: اضغط «عدّل الطلب» واختر تمارا.</p>` : ''}
+    <div class="btns">${GPT ? `<button class="btn primary" type="button" data-payiab>افتح في سفاري</button>` : ''}${d.tok ? `<button class="btn ${GPT ? '' : 'primary'}" type="button" data-paynow="${esc(d.tok)}">ادفع الآن</button>` : ''}<button class="btn ${d.tok ? '' : 'primary'}" type="button" data-payretry>${d.tok ? `عدّل الطلب` : `جرّب الدفع مرة ثانية`}</button>${waBtn('أرسل الطلب على الواتساب', false)}</div>
     <span class="ref latin">${esc(d.why || '')}</span>`;
   if(kind === 'unknown') body.innerHTML = `<div class="mark bad">${ICON_BAD}</div><h3>ما قدرنا نتأكد من الدفع الحين</h3>
     <p>${d.tok ? 'افتح صفحة طلبك، تبيّن لك إذا اكتمل الدفع، وتقدر تدفع منها.' : 'إذا انخصم المبلغ فطلبك محفوظ عندنا ونتواصل معك. وإذا عندك سؤال كلمنا على الواتساب برقم الطلب'} <b class="latin num">${esc(d.id || '')}</b></p>
