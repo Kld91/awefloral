@@ -3056,6 +3056,8 @@ async function cdExport(){
   for(const L of CD.layers) if(L.t !== 'p') await draw(L);
   let q = 0.9, blob = null;
   do { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); q -= 0.08; } while(blob && blob.size > 1150000 && q > 0.4);
+  if(blob && blob.type !== 'image/jpeg'){   // some in-app browsers ignore the JPEG request: encode again through a data URL
+    const d = c.toDataURL('image/jpeg', 0.7); if(d.startsWith('data:image/jpeg')){ const bin = atob(d.split(',')[1]), u = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); blob = new Blob([u], { type: 'image/jpeg' }); } }
   for(let k = 0.85; blob && blob.size > 1150000 && k > 0.3; k -= 0.15){   // a grainy photo can stay too big at any quality: shrink it instead
     const z = document.createElement('canvas'); z.width = Math.round(CD_W * k); z.height = Math.round(CD_H * k); z.getContext('2d').drawImage(c, 0, 0, z.width, z.height);
     blob = await new Promise(r => z.toBlob(r, 'image/jpeg', 0.8)); }
@@ -3070,7 +3072,7 @@ $('#cdSave').addEventListener('click', async () => {
     if(!blob || !API) throw new Error('blob');
     const r = await fetch(API.replace(/\/$/, '') + '/card/upload', { method:'POST', headers:{ 'content-type':'image/jpeg' }, body: blob });
     const j = await r.json().catch(() => ({}));
-    if(!r.ok || !j.id) throw new Error(j.error || r.status);
+    if(!r.ok || !j.id) throw new Error((j.error || r.status) + (j.head ? ' ' + j.head : '') + ' ' + (blob.type || '?') + ' ' + blob.size);
     const mtxt = (CD.layers.find(L => L.m) || {}).alt || '';
     CIMG = { id: j.id, thumb, t: Date.now(), msg: mtxt }; store.set('awe_cimg', JSON.stringify(CIMG));
     if(mtxt){ $('#fCard').value = mtxt; $('#fCard').dispatchEvent(new Event('input', { bubbles: true })); }
