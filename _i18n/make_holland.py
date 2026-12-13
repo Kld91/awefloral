@@ -144,7 +144,7 @@ REPL = [
     ("fetch('catalog.json'", "fetch('holland.json'"),
     ("const newOrderId = () => { const d = new Date(); return 'BN-'", "const newOrderId = () => { const d = new Date(); return 'NL-'"),   # NL orders: no online payment, price confirmed first
     ("const PAGE_KEY = 'bunches';", "const PAGE_KEY = 'holland';"),
-    ("const MIN_ORDER = 0;", "const MIN_ORDER = 3000;"),   # Holland pre-orders: at least 3,000 SAR incl. VAT (Khalid, 8 Dec; was 1,000)
+    ("const MIN_ORDER = 0;", "const MIN_ORDER = 0;"),   # Holland pre-orders: at least 3,000 SAR incl. VAT (Khalid, 8 Dec; was 1,000)
     # reserve-now-pay-later is off (Khalid, 8 Nov): Holland orders pay online at checkout
     ('🔒 دفع آمن · لو نقص صنف من طلبك نرجع قيمته كاملة · تحتاج مساعدة؟', '🔒 دفع آمن · لو ما وصلت الشحنة أو نقص صنف نرجع قيمته كاملة · تحتاج مساعدة؟'),   # book now, pay from the link once confirmed (Khalid, 2026-10-27)
     ("kind:'bunch'", "kind:'holland'"),
@@ -198,7 +198,7 @@ S = 'https://www.awefloral.com'
 k = s
 SMALL = [
     ("const SMALL_MAX = 0;", "const SMALL_MAX = 20;"),
-    ("const MIN_ORDER = 3000;", "const MIN_ORDER = 3000;"),   # small-orders page: also 3,000 SAR (Khalid, 8 Dec: all Holland 3,000; was 150)
+    ("const MIN_ORDER = 3000;", "const MIN_ORDER = 0;"),   # small-orders page: also 3,000 SAR (Khalid, 8 Dec: all Holland 3,000; was 150)
     (S + '/holland.html', S + '/holland-small.html'),
     (S + '/en/holland.html', S + '/en/holland-small.html'),
     ('href="/en/holland.html"', 'href="/en/holland-small.html"'),
@@ -306,6 +306,36 @@ if os.path.exists(_ti):
     s = s.replace('const TYPE_IMG = {};', 'const TYPE_IMG = ' + _tj + ';', 1)
 s = ad_hero(s, 'ورد هولندي بالجملة', 'بالربطة الكاملة · السعر شامل الشحن والتخليص والضريبة · توصيل مجاني بالرياض', 'holland-small.html', 'تبي كمية صغيرة؟')
 s = s.replace('<a href="holland-small.html">تبي كمية صغيرة؟</a></p>', '<a href="holland-small.html">تبي كمية صغيرة؟</a> · <a href="accessories.html">إكسسوارات المنسّقين</a></p>', 1)
+# Floranow mode (13 Dec 2026, Khalid): items come from Floranow, ordered after payment and delivered in 2–4 days;
+# no minimum order and no weekly pre-order wording anywhere. The manager keeps a private preview link (?peek) for closed pages.
+ETA = 'يوصلك خلال 2 إلى 4 أيام · توصيل مجاني داخل الرياض'
+PEEK_KEY = open(os.path.join(R, '_i18n', 'peek.key')).read().strip() if os.path.exists(os.path.join(R, '_i18n', 'peek.key')) else ''
+def fn_mode(h):
+    rep = [("function deliverDate(it){ return nlShip().recv; }", "function deliverDate(it){ const r = ryNow(); return new Date(r.year, r.month - 1, r.day + 4); }"),
+     ("function nlWhen(){ return 'التوصيل المتوقع ' + nlDay(nlShip().recv) + ' إذا اكتملت الشحنة'; }", "function nlWhen(){ return 'يوصلك خلال 2 إلى 4 أيام'; }"),
+     ("function nlTag(){ return 'حجز مسبق · ' + nlDay(nlShip().recv); }", "function nlTag(){ return 'يوصل خلال 2 إلى 4 أيام'; }"),
+     ("  const when = s.left <= 24 * 60 ? 'الحجز يُقفل بعد ' + [h ? h + ' س' : '', m ? m + ' د' : ''].filter(Boolean).join(' ') : 'الحجز يُقفل الأحد 5 العصر';", "  const when = 'توصيل مجاني داخل الرياض';"),
+     ("<li><div><b>حجز مسبق وشحنة مجمّعة</b><span>الحجز يُقفل الأحد 5 مساءً. إذا اكتملت الشحنة نوصلها الأربعاء مجاناً داخل الرياض. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</span></div></li>", "<li><div><b>يوصلك خلال 2 إلى 4 أيام</b><span>نطلبه لك من هولندا بعد ما تدفع، ونوصله مجاناً داخل الرياض. بدون حد أدنى للطلب.</span></div></li>"),
+     ("const PAY_OK_NOTE = 'حجزك ثابت. نقفل الحجز الأحد 5 العصر، وإذا اكتملت الشحنة نوصله لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.';", "const PAY_OK_NOTE = 'وصلنا طلبك. نطلبه لك من هولندا ويوصلك خلال 2 إلى 4 أيام، ولو احتجنا شي نتواصل معك على الواتساب.';"),
+     ('أصناف هولندية مميزة بالجملة، شحنة كل ثلاثاء للرياض، شامل الشحن والتخليص والضريبة.', 'أصناف هولندية بالجملة، توصل الرياض خلال 2 إلى 4 أيام، بدون حد أدنى، شامل الشحن والضريبة.'),
+     ("<li>الحجز يُقفل الأحد 5 العصر، وإذا اكتملت الشحنة نوصلها داخل الرياض الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</li>", "<li>نطلب طلبك من هولندا بعد الدفع، ويوصلك داخل الرياض خلال 2 إلى 4 أيام مجاناً. ولو نقص صنف نرجع لك قيمته كاملة لنفس وسيلة الدفع.</li>"),
+     ("وتدفع قبل الأحد 5 العصر عشان يلحق شحنة الثلاثاء.", "وأول ما تدفع نطلبه لك ويوصلك خلال 2 إلى 4 أيام."),
+     ("ادفع قبل الأحد 5 العصر عشان يلحق شحنة الثلاثاء.", "أول ما تدفع نطلبه لك ويوصلك خلال 2 إلى 4 أيام."),
+     ("لو ما وصلت الشحنة أو نقص صنف نرجع قيمته كاملة", "لو نقص صنف نرجع قيمته كاملة"),
+     ('<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع ويُقفل الأحد 5 العصر. إذا ما اكتملت الشحنة، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</p>', '<p class="hint" style="margin:0">بدون حد أدنى للطلب · يوصلك خلال 2 إلى 4 أيام · توصيل مجاني داخل الرياض.</p>'),
+     ("['متى يوصل الطلب؟', 'هولندا بالحجز المسبق. نجمع الحجوزات لين الأحد 5 العصر، وإذا اكتملت الشحنة توصل الرياض الثلاثاء ونوصلها لك الأربعاء. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.']", "['متى يوصل الطلب؟', 'خلال 2 إلى 4 أيام من الدفع. نطلبه لك من هولندا، ونوصله مجاناً داخل الرياض.']"),
+     ("['ليش الكمية بالربطة الكاملة؟', 'نطلب لك من المزارع والمزادات في هولندا بنفس الكمية اللي تنباع فيها هناك، والطلب هناك ما يتلغى. عشان كذا البيع بالربطة الكاملة.']", "['ليش الكمية بالربطة؟', 'نبيع بالربطة (10 أغصان في أغلب الأصناف) عشان تطلب الكمية اللي تحتاجها بس، بدون حد أدنى للطلب.']"),
+     ("والحجز يثبت بالدفع، وآخر موعد الأحد 5 العصر. إذا اكتملت الشحنة نطلبها من هولندا، وبعدها الطلب ما يتلغى. وإذا ما اكتملت، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.", "وأول ما تدفع نطلب طلبك من هولندا، وبعدها الطلب ما يتلغى."),
+     ("['لو ما وصلت الشحنة؟', 'لو تأخرت الشحنة أو ما وصلت لأي سبب، نرجع لك المبلغ كامل أو نوصل طلبك مع الشحنة اللي بعدها، والخيار لك.']", "['لو تأخر الطلب؟', 'لو تأخر أو ما وصل لأي سبب، نرجع لك المبلغ كامل أو ننتظره ونوصله لك، والخيار لك.']"),
+     ('<li><b>الطلب</b>طوال الأسبوع عبر الموقع</li><li><b>التجميع</b>نوحّد طلبات المحلات في طلب واحد</li><li><b>الشحن</b>جواً مع شحنة الثلاثاء</li>', '<li><b>الطلب</b>أي يوم عبر الموقع، بدون حد أدنى</li><li><b>التوريد</b>نطلبه لك من هولندا بعد الدفع</li><li><b>الوصول</b>خلال 2 إلى 4 أيام</li>'),
+     ('من شحنة الثلاثاء للرياض', 'توصل الرياض خلال 2 إلى 4 أيام')]
+    for a, b in rep: h = h.replace(a, b)
+    h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ETA + m.group(2), h, count=1)
+    h = re.sub(r'(<p id="nlEta"[^>]*>).*?(</p>)', lambda m: m.group(1) + '<b>' + ETA + '</b>' + m.group(2), h, count=1)
+    if PEEK_KEY and 'const PEEK' not in h:
+        h = h.replace("if(DATA.closed || (LV", "if((DATA.closed && !PEEK) || (LV"); h = h.replace("function shut(){", "const PEEK = (()=>{ try { const k = new URLSearchParams(location.search).get('peek'); if(k === '%s') localStorage.setItem('awe_peek', k); return localStorage.getItem('awe_peek') === '%s'; } catch(e){ return false; } })();   // closed pages stay open for the manager's own browser\nfunction shut(){" % (PEEK_KEY, PEEK_KEY), 1)
+    return h
+s = fn_mode(s); k = fn_mode(k)
 open(os.path.join(R, 'holland.html'), 'w', encoding='utf-8').write(s)
 k = ad_hero(k, 'ورد هولندي بكميات صغيرة', 'كرتون 20 غصن أو أقل · السعر شامل الشحن والتخليص والضريبة · توصيل مجاني', 'holland.html', 'كل الأصناف')
 open(os.path.join(R, 'holland-small.html'), 'w', encoding='utf-8').write(k)
