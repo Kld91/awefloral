@@ -3,7 +3,7 @@ Kept apart from merchant-feed.xml (gift bouquets; also read by the Instagram cat
 One item = the smallest quantity a customer can buy (the full bunch), priced as on the site (VAT included), with the
 price per stem as unit pricing. Items: the main Holland types (make_holland_types.TYPES), a spread of colours each.
 Run after every holland.json update (make_holland.py runs it).   usage: python3 _i18n/make_holland_feed.py [SITE_DIR]"""
-import os, sys, html, datetime
+import os, sys, html, datetime, json
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_holland_types as T
@@ -23,6 +23,7 @@ def pick(its):
 
 def run():
     items = []
+    if json.load(open(os.path.join(R, 'holland.json'), encoding='utf-8')).get('closed'): T.TYPES = []   # page closed: empty feed
     for key, ar, en, slug, guide in T.TYPES:
         for it in pick(T.items_of(key)):
             q = int(it.get('s') or it.get('m') or 1)

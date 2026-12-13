@@ -1042,6 +1042,7 @@ const unitPrice = (it, q) => shopP(q >= it.m ? it.p2 : it.p1);
 const fitQ = (it, q) => Math.min(it.st - it.st % it.s, Math.max(it.s, Math.ceil(q / it.s) * it.s));   // whole steps, within stock
 
 /* ---------- load ---------- */
+const PEEK = (()=>{ try { const k = new URLSearchParams(location.search).get('peek'); if(k === 'NbKEAIlqK5bz') localStorage.setItem('awe_peek', k); return localStorage.getItem('awe_peek') === 'NbKEAIlqK5bz'; } catch(e){ return false; } })();   // closed pages stay open for the manager's own browser
 function shut(){   // ordering paused ("closed": true in the data file): no browsing or checkout, point to the Holland catalogue
   document.body.classList.add('closed'); $('#shut').hidden = false;
   $('#announce').textContent = 'جملة الرياض متوقفة مؤقتاً · لمعرفة المتاح راسلنا';
@@ -1057,7 +1058,7 @@ async function load(){
     if(DATA.more && DATA.more.photo) PH = DATA.more.photo;   // featured items can carry "@" photo codes too
   } catch(e){ $('#list').innerHTML = '<p class="empty">ما قدرنا نحمّل الأصناف الحين. حدّث الصفحة بعد شوي.</p>'; return; }
   const LV = await Promise.race([live, new Promise(res => setTimeout(() => res(null), 2500))]);   // paused from the dashboard?
-  if(DATA.closed || (LV && LV[SHUT_KEY] && LV[SHUT_KEY].closed) || (OWN_ONLY && LV && LV.own && LV.own.closed)){ shut(); return; }
+  if((DATA.closed && !PEEK) || (LV && LV[SHUT_KEY] && LV[SHUT_KEY].closed) || (OWN_ONLY && LV && LV.own && LV.own.closed)){ shut(); return; }
   if(!LV && SHUT_KEY) live.then(L => { if(L && L[SHUT_KEY] && L[SHUT_KEY].closed) shut(); });   // a slow answer still closes the page
   const today = iso(new Date());
   // our own stock: the dashboard's lock (the whole section or one item) and its stock count
