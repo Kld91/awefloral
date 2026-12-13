@@ -1743,7 +1743,7 @@ function ugcData(){ if(!API) return Promise.resolve(null); return UGCP || (UGCP 
 function ugcFig(x){ const p = PRODUCTS['g' + x.pid] || PRODUCTS[x.pid], img = mediaURL('/ugc/img?k=' + encodeURIComponent(x.k));
   return `<figure class="ugc"><img src="${esc(img)}" alt="${esc(p ? p.name + ' as it arrived to the customer' : 'Order photo from a customer')}" loading="lazy" decoding="async">${p ? `<a class="ugt" href="${pHref(p)}"><b>${esc(p.name)}</b><span>${money(p.price)} →</span></a>` : ''}</figure>`; }
 /* a review's photo as a tile: the home photos row and the product page use the same tile */
-function phFig(v) { const src = esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph))); return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(rvItem(v) || '')}" loading="lazy" decoding="async"></a><figcaption class="pcap">${starsHTML(v.stars)}<b>${esc(v.name || 'Customer')}</b>${rvItem(v) ? `<span dir="auto" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">${esc(rvItem(v))}</span>` : ''}</figcaption></figure>`; }
+function phFig(v) { const src = esc(mediaURL('/card/img?id=' + encodeURIComponent(v.ph))); return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(rvItem(v) || '')}" loading="lazy" decoding="async"></a><figcaption class="pcap">${starsHTML(v.stars)}<b>${esc(v.name || 'Awe Floral customer')}</b>${rvItem(v) ? `<span dir="auto" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">${esc(rvItem(v))}</span>` : ''}</figcaption></figure>`; }
 /* reviews and customer photos (site reviews + photos the dashboard published, e.g. from delivery-app orders) are one section,
    right under the hero: photos first, mixed with the reviews that carry a photo, then the text-only reviews (Khalid, 9 Dec 2026) */
 function proofPaint(){
@@ -1754,7 +1754,7 @@ function proofPaint(){
     if(!rv && !ug.length) return;
     // row 1: photos, one size (dashboard photos mixed with the reviews' photos); row 2: the written reviews, one size (their photo is already in row 1)
     const withPh = rv ? rv.list.filter(v => v.ph).slice(0, 10) : [];
-    const ugFig = x => { const p = PRODUCTS['g' + x.pid] || PRODUCTS[x.pid], src = esc(mediaURL('/ugc/img?k=' + encodeURIComponent(x.k))); return `<figure><img src="${src}" alt="${esc(p ? p.name : '')}" loading="lazy" decoding="async"><figcaption class="pcap">${p ? `<a href="${pHref(p)}"><b>${esc(p.name)}</b><span>${money(p.price)} →</span></a>` : `<span>${'Customer photo'}</span>`}</figcaption></figure>`; };
+    const ugFig = x => { const p = PRODUCTS['g' + x.pid] || PRODUCTS[x.pid], src = esc(mediaURL('/ugc/img?k=' + encodeURIComponent(x.k))); return `<figure><img src="${src}" alt="${esc(p ? p.name : '')}" loading="lazy" decoding="async"><figcaption class="pcap">${p ? `<a href="${pHref(p)}"><b>${esc(p.name)}</b><span>${money(p.price)} →</span></a>` : `<span>${'صورة من عميل'}</span>`}</figcaption></figure>`; };
     // the row opens with the bouquets and vases: a review's photo first, then a dashboard photo tied to a product; photos with no product (e.g. a plant) go to the end (Khalid, 13 Dec 2026)
     const ugP = ug.filter(x => x.pid), ugN = ug.filter(x => !x.pid);
     const pics = []; for(let k = 0; k < Math.max(withPh.length, ugP.length); k++){ if(withPh[k]) pics.push(phFig(withPh[k])); if(ugP[k]) pics.push(ugFig(ugP[k])); }
@@ -3076,12 +3076,46 @@ $('#cdSave').addEventListener('click', async () => {
     const mtxt = (CD.layers.find(L => L.m) || {}).alt || '';
     CIMG = { id: j.id, thumb, t: Date.now(), msg: mtxt }; store.set('awe_cimg', JSON.stringify(CIMG));
     if(mtxt){ $('#fCard').value = mtxt; $('#fCard').dispatchEvent(new Event('input', { bubbles: true })); }
-    closeSheet($('#cdSheet')); pickCard('own'); renderCardPick(); toast('Your card is saved ✓');
+    closeSheet($('#cdSheet')); pickCard('own'); renderCardPick(); toast('Your card is saved ✓'); clearTimeout(cdDraftT); cdIdbDo('readwrite', x => x.delete('draft')).catch(() => {});
     gev('card_design', { value: 1, style: CD.theme || (cdIsBgImg() && CD.bg.startsWith('data:') ? 'ready' : 'plain') });
   } catch(err){ try { beacon('err', { pn: 'cdSave', ref: String(err && err.message || err).slice(0, 120) }); } catch(e){}
     toast(String(err.message) === 'busy' ? 'Too many tries, try again shortly' : 'We could not save the card. Please try again'); }
   b.disabled = false; b.textContent = 'Save the card';
 });
+// The design in progress is kept on the phone (IndexedDB: photos are too big for localStorage), so a reload, a lost
+// connection or a closed tab doesn't lose it. Cleared once the card is saved, or after 3 days.
+const cdIdb = () => new Promise((ok, no) => { try { const q = indexedDB.open('awe_cd', 1); q.onupgradeneeded = () => q.result.createObjectStore('d'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); } catch(e){ no(e); } });
+const cdIdbDo = (mode, f) => cdIdb().then(db => new Promise((ok, no) => { const t = db.transaction('d', mode), s = t.objectStore('d'), r = f(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }));
+let cdDraftT = 0, cdDraftReady = false;
+async function cdDraftNow(){
+  if(!cdDraftReady) return;
+  try {
+    if(!CD.layers.length && !cdIsBgImg() && !CD.theme) return await cdIdbDo('readwrite', s => s.delete('draft'));
+    const d = { t: Date.now(), bg: CD.bg, fit: CD.fit, theme: CD.theme, layers: CD.layers.map(L => { const o = Object.assign({}, L); delete o.img; return o; }), cdm: CDM, msg: $('#cdMsg').value };
+    await cdIdbDo('readwrite', s => s.put(d, 'draft'));
+  } catch(e){}
+}
+function cdDraftSave(){ clearTimeout(cdDraftT); cdDraftT = setTimeout(cdDraftNow, 400); }
+async function cdDraftLoad(){
+  if(cdDraftReady) return; cdDraftReady = true;
+  if(CD.layers.length || cdIsBgImg() || CD.theme) return;
+  try {
+    const d = await cdIdbDo('readonly', s => s.get('draft'));
+    if(!d || Date.now() - d.t > 3 * 864e5) return;
+    const layers = [];
+    for(const L of d.layers || []){ try { layers.push(Object.assign({}, L, { img: await cdImg(L.src) })); } catch(e){} }
+    Object.assign(CD, { bg: d.bg || '#FFFFFF', fit: d.fit || 'cover', theme: d.theme || '', layers, sel: -1 });
+    if(d.cdm) Object.assign(CDM, d.cdm);
+    if(d.msg) $('#cdMsg').value = d.msg;
+    toast('We brought back your unsaved design');
+  } catch(e){}
+}
+{ const r0 = cdRender, o0 = openCd;
+  cdRender = function(){ r0.apply(this, arguments); cdDraftSave(); };
+  openCd = async function(){ await cdDraftLoad(); o0.apply(this, arguments); };
+  document.addEventListener('pointerup', e => { if(e.target.closest && e.target.closest('#cdSheet')) cdDraftSave(); });
+  addEventListener('pagehide', () => { clearTimeout(cdDraftT); cdDraftNow(); });
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ clearTimeout(cdDraftT); cdDraftNow(); } }); }
 cdPickHTML(); cdPreview(); cardMsgField();
 
 function renderCardPick(){

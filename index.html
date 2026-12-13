@@ -3076,12 +3076,46 @@ $('#cdSave').addEventListener('click', async () => {
     const mtxt = (CD.layers.find(L => L.m) || {}).alt || '';
     CIMG = { id: j.id, thumb, t: Date.now(), msg: mtxt }; store.set('awe_cimg', JSON.stringify(CIMG));
     if(mtxt){ $('#fCard').value = mtxt; $('#fCard').dispatchEvent(new Event('input', { bubbles: true })); }
-    closeSheet($('#cdSheet')); pickCard('own'); renderCardPick(); toast('انحفظ كرتك ✓');
+    closeSheet($('#cdSheet')); pickCard('own'); renderCardPick(); toast('انحفظ كرتك ✓'); clearTimeout(cdDraftT); cdIdbDo('readwrite', x => x.delete('draft')).catch(() => {});
     gev('card_design', { value: 1, style: CD.theme || (cdIsBgImg() && CD.bg.startsWith('data:') ? 'ready' : 'plain') });
   } catch(err){ try { beacon('err', { pn: 'cdSave', ref: String(err && err.message || err).slice(0, 120) }); } catch(e){}
     toast(String(err.message) === 'busy' ? 'محاولات كثيرة، جرّب بعد شوي' : 'ما قدرنا نحفظ الكرت، جرّب مرة ثانية'); }
   b.disabled = false; b.textContent = 'احفظ الكرت';
 });
+// The design in progress is kept on the phone (IndexedDB: photos are too big for localStorage), so a reload, a lost
+// connection or a closed tab doesn't lose it. Cleared once the card is saved, or after 3 days.
+const cdIdb = () => new Promise((ok, no) => { try { const q = indexedDB.open('awe_cd', 1); q.onupgradeneeded = () => q.result.createObjectStore('d'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); } catch(e){ no(e); } });
+const cdIdbDo = (mode, f) => cdIdb().then(db => new Promise((ok, no) => { const t = db.transaction('d', mode), s = t.objectStore('d'), r = f(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }));
+let cdDraftT = 0, cdDraftReady = false;
+async function cdDraftNow(){
+  if(!cdDraftReady) return;
+  try {
+    if(!CD.layers.length && !cdIsBgImg() && !CD.theme) return await cdIdbDo('readwrite', s => s.delete('draft'));
+    const d = { t: Date.now(), bg: CD.bg, fit: CD.fit, theme: CD.theme, layers: CD.layers.map(L => { const o = Object.assign({}, L); delete o.img; return o; }), cdm: CDM, msg: $('#cdMsg').value };
+    await cdIdbDo('readwrite', s => s.put(d, 'draft'));
+  } catch(e){}
+}
+function cdDraftSave(){ clearTimeout(cdDraftT); cdDraftT = setTimeout(cdDraftNow, 400); }
+async function cdDraftLoad(){
+  if(cdDraftReady) return; cdDraftReady = true;
+  if(CD.layers.length || cdIsBgImg() || CD.theme) return;
+  try {
+    const d = await cdIdbDo('readonly', s => s.get('draft'));
+    if(!d || Date.now() - d.t > 3 * 864e5) return;
+    const layers = [];
+    for(const L of d.layers || []){ try { layers.push(Object.assign({}, L, { img: await cdImg(L.src) })); } catch(e){} }
+    Object.assign(CD, { bg: d.bg || '#FFFFFF', fit: d.fit || 'cover', theme: d.theme || '', layers, sel: -1 });
+    if(d.cdm) Object.assign(CDM, d.cdm);
+    if(d.msg) $('#cdMsg').value = d.msg;
+    toast('رجّعنا تصميمك اللي ما انحفظ');
+  } catch(e){}
+}
+{ const r0 = cdRender, o0 = openCd;
+  cdRender = function(){ r0.apply(this, arguments); cdDraftSave(); };
+  openCd = async function(){ await cdDraftLoad(); o0.apply(this, arguments); };
+  document.addEventListener('pointerup', e => { if(e.target.closest && e.target.closest('#cdSheet')) cdDraftSave(); });
+  addEventListener('pagehide', () => { clearTimeout(cdDraftT); cdDraftNow(); });
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ clearTimeout(cdDraftT); cdDraftNow(); } }); }
 cdPickHTML(); cdPreview(); cardMsgField();
 
 function renderCardPick(){
