@@ -330,6 +330,7 @@ def fn_mode(h):
      ('<li><b>الطلب</b>طوال الأسبوع عبر الموقع</li><li><b>التجميع</b>نوحّد طلبات المحلات في طلب واحد</li><li><b>الشحن</b>جواً مع شحنة الثلاثاء</li>', '<li><b>الطلب</b>أي يوم عبر الموقع، بدون حد أدنى</li><li><b>التوريد</b>نطلبه لك من هولندا بعد الدفع</li><li><b>الوصول</b>خلال 3 إلى 5 أيام</li>'),
      ('من شحنة الثلاثاء للرياض', 'توصل الرياض خلال 3 إلى 5 أيام')]
     for a, b in rep: h = h.replace(a, b)
+    h = re.sub(r'\n\s*<img class="adx-ph"[^>]*>', '', h, count=1)   # no banner photo on the import pages (Khalid, 13 Dec)
     h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ETA + m.group(2), h, count=1)
     h = re.sub(r'(<p id="nlEta"[^>]*>).*?(</p>)', lambda m: m.group(1) + '<b>' + ETA + '</b>' + m.group(2), h, count=1)
     if PEEK_KEY and 'const PEEK' not in h:
