@@ -1041,10 +1041,10 @@ const PIXELS = { snap:'', meta:'2899070727159254', ga:'', tt:'' }   // TikTok ad
 const AW_ORDER = 'AW-18476739669/YNwsCMfD-IYdENXYsupE';  // Google Ads conversion: order sent on WhatsApp
 const AW_BUY = 'AW-18476739669/BcHICNan4ZwdENXYsupE';   // Google Ads conversion 'paid purchase on the site' (paid orders only; empty = paid orders go to AW_ORDER above)
 const FOOD = { name: 'Flower food', price: 4.95 };
-// flexible delivery (Khalid, 14 Dec 2026): one choice, the day; it arrives by midnight on our round (noon round, or 8:30 pm for same-day orders after 11 am).
+// flexible delivery (Khalid, 14 Dec 2026): one choice, the day; it goes on our round (morning round, or 8:30 pm for same-day orders). No hour is promised.
 // same day until 8 pm; after that the earliest day is tomorrow, or paid express. Orders placed before keep their hour.
-const SLOTS = ['مرن · يوصل لين 12 الليل'];
-if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Flexible · by midnight');
+const SLOTS = ['توصيل مرن'];   // no hour promised to the customer (Khalid, 14 Dec 2026)
+if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Flexible delivery');
 const SLOT_CUT = ['order by 8 pm'];
 const COLORS = [
   { k:'red',       name:'red',        c:'#B3152E', wrap:'#EDDCD8' },
@@ -1604,7 +1604,7 @@ function viewHome(){
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Flexible delivery</b><small>Pick the day, it arrives by midnight</small></span></label></div>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Flexible delivery</b><small>Pick the day</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Recently viewed</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
@@ -2031,7 +2031,7 @@ function etaLines(price){
   if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'Day'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'reel';
     else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'en-GB', { weekday: 'long' }); } catch(e){ day = d; } }
     const free = price == null || price >= SMALL.min;
-    out.push([en ? (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee) : (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee), (en ? 'arrives ' : 'يوصل ') + day + (en ? ' by midnight' : ' لين 12 الليل')]); }
+    out.push([en ? (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee) : (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee), (en ? 'arrives ' : 'يوصل ') + day]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
   if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, from SAR ' + EXP.fee : 'Express, from SAR ' + EXP.fee, en ? 'leaves within an hour' : 'Leaves within an hour']);
   return out;
