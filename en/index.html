@@ -1041,9 +1041,11 @@ const PIXELS = { snap:'', meta:'2899070727159254', ga:'', tt:'' }   // TikTok ad
 const AW_ORDER = 'AW-18476739669/YNwsCMfD-IYdENXYsupE';  // Google Ads conversion: order sent on WhatsApp
 const AW_BUY = 'AW-18476739669/BcHICNan4ZwdENXYsupE';   // Google Ads conversion 'paid purchase on the site' (paid orders only; empty = paid orders go to AW_ORDER above)
 const FOOD = { name: 'Flower food', price: 4.95 };
-const SLOTS = ['9 – 10 صباحاً', '10 – 11 صباحاً', '11 – 12 صباحاً', '12 – 1 ظهراً', '1 – 2 ظهراً', '2 – 3 عصراً', '3 – 4 عصراً', '4 – 5 عصراً', '5 – 6 مساءً', '6 – 7 مساءً', '7 – 8 مساءً', '8 – 9 مساءً', '9 – 10 مساءً', '10 – 11 مساءً', '11 – 12 ليلاً'];   // hourly, 9 am – 12 midnight; each closes 2 hours before it starts (from 7 pm on, 1 hour)
-if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, '9 – 10 am', '10 – 11 am', '11 – 12 noon', '12 – 1 pm', '1 – 2 pm', '2 – 3 pm', '3 – 4 pm', '4 – 5 pm', '5 – 6 pm', '6 – 7 pm', '7 – 8 pm', '8 – 9 pm', '9 – 10 pm', '10 – 11 pm', '11 – 12 midnight');   // the English page: the hours in English
-const SLOT_CUT = ['order by 7 am', 'order by 8 am', 'order by 9 am', 'order by 10 am', 'order by 11 am', 'order by 12 pm', 'order by 1 pm', 'order by 2 pm', 'order by 3 pm', 'order by 4 pm', 'order by 6 pm', 'order by 7 pm', 'order by 8 pm', 'order by 9 pm', 'order by 10 pm'];   // shown next to today's hours
+// flexible delivery (Khalid, 14 Dec 2026): one choice, the day; it arrives by midnight on our round (noon round, or 8:30 pm for same-day orders after 11 am).
+// same day until 8 pm; after that the earliest day is tomorrow, or paid express. Orders placed before keep their hour.
+const SLOTS = ['مرن · يوصل لين 12 الليل'];
+if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Flexible · by midnight');
+const SLOT_CUT = ['order by 8 pm'];
 const COLORS = [
   { k:'red',       name:'red',        c:'#B3152E', wrap:'#EDDCD8' },
   { k:'pink',      name:'pink',        c:'#E77D9D', wrap:'#F2D2DC' },
@@ -1602,7 +1604,7 @@ function viewHome(){
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Schedule delivery</b><small>Pick a day and time</small></span></label></div>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Flexible delivery</b><small>Pick the day, it arrives by midnight</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Recently viewed</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
@@ -2029,7 +2031,7 @@ function etaLines(price){
   if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'Day'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'reel';
     else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'en-GB', { weekday: 'long' }); } catch(e){ day = d; } }
     const free = price == null || price >= SMALL.min;
-    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery, SAR ' + SMALL.fee) : (free ? 'Free scheduled delivery' : 'Scheduled delivery, SAR ' + SMALL.fee), (en ? 'earliest ' : 'أقرب موعد ') + day + ' ' + SLOTS[i]]); }
+    out.push([en ? (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee) : (free ? 'Free flexible delivery' : 'Flexible delivery, SAR ' + SMALL.fee), (en ? 'arrives ' : 'يوصل ') + day + (en ? ' by midnight' : ' لين 12 الليل')]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
   if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, from SAR ' + EXP.fee : 'Express, from SAR ' + EXP.fee, en ? 'leaves within an hour' : 'Leaves within an hour']);
   return out;
@@ -2156,7 +2158,7 @@ function itemPhoto(i){ const p = PRODUCTS[i.pid]; const u = String((p.img && (p.
 /* ---------- cart sheet + checkout ---------- */
 function isoLocal(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 /* delivery day and time follow Riyadh's clock, not the phone's: today only offers the slots we can still reach (about 4 hours to prepare and drive) */
-var SLOT_END = SLOTS.map((x, i) => i + 10), SLOT_LEAD = SLOTS.map((x, i) => i >= 10 ? 2 : 3);   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
+var SLOT_END = [24], SLOT_LEAD = [4];   // flexible: same day until 8 pm   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
 var SLOTCAP = { closed: [], full: {} };   // from the dashboard: days we don't deliver, and time slots already full
 /* express delivery by the delivery company: today, within EXP.km of the shop, during EXP.from – EXP.to Riyadh time; the customer pays EXP.fee (18 SAR + 15% VAT).
    Needs the location pinned on the map. The order system checks the same rules (worker EXP). */
@@ -2256,7 +2258,7 @@ function paintDlv(){
       const days = dlvDays(), day = days.find(x => x.d === DLV.date), gone = DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit;
       h = (gone ? '<span class="no">The time you picked is no longer available. Please pick another.</span>' : '')
         + `<div class="dlv-pick"><label>Day<select id="dlvDay"><option value="">Choose a day</option>${days.map(x => `<option value="${x.d}"${x.d === DLV.date ? ' selected' : ''}>${esc(dateLabel(x.d))}</option>`).join('')}</select></label>`
-        + `<label>Time<select id="dlvSlot"${day ? '' : ' disabled'}><option value="">Choose a time</option>${day ? day.ok.map(i => `<option value="${i}"${i === DLV.slot ? ' selected' : ''}>${esc(SLOTS[i] + (day.d === ryToday() ? ' · ' + SLOT_CUT[i] : ''))}</option>`).join('') : ''}</select></label></div>`;
+        + `<label${SLOTS.length > 1 ? '' : ' hidden'}>Time<select id=\"dlvSlot\"${day ? '' : ' disabled'}><option value="">Choose a time</option>${day ? day.ok.map(i => `<option value="${i}"${i === DLV.slot ? ' selected' : ''}>${esc(SLOTS[i] + (day.d === ryToday() ? ' · ' + SLOT_CUT[i] : ''))}</option>`).join('') : ''}</select></label></div>`;
     }
   }
   if(st._h !== h){ st._h = h; st.innerHTML = h; }   // unchanged: leave it, so an open list keeps its focus
@@ -2282,6 +2284,7 @@ function xpOnWhenReady(n){ n = n || 0; setTimeout(() => { try { if(expAvail()){ 
 document.addEventListener('change', e => {
   const t = e.target;
   if(t.name === 'dlvm' && t.closest('#dlvCard')){ dlvPick(t.value); if(t.value === 'sched') { const d = $('#dlvDay'); if(d) d.focus(); } return; }
+  if(t.id === 'dlvDay' && SLOTS.length === 1 && t.value){ DLV.date = t.value; DLV.slot = 0; DLV.edit = false; DLV.moved = false; dlvSave(); dlvToCart(); paintDlv(); return; }   // flexible: the day is the whole choice
   if(t.id === 'dlvDay'){ DLV.date = t.value; DLV.slot = null; DLV.edit = true; paintDlv(); const s = $('#dlvSlot'); if(s && !s.disabled) s.focus(); return; }
   if(t.id === 'dlvSlot'){ if(t.value === '') return; DLV.slot = +t.value; DLV.edit = false; DLV.moved = false; dlvSave(); dlvToCart(); paintDlv(); const c = $('#dlvCard [data-dlvchange]'); if(c) c.focus(); return; }
   // the cart's own controls update the same choice
@@ -2313,9 +2316,9 @@ function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZon
 function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month - 1, r.day)); }
 // manual pause: date → hours shut (index 0 = 9–10 am … 14 = 11–12 pm); past dates do nothing
 const SLOT_STOP = {};   // e.g. { '2026-12-01': [0, 1, 2] } shuts 9–10, 10–11 and 11–12 that day
-const slotFull = (i, date) => (SLOTCAP.full[date] || []).includes(i) || (SLOT_STOP[date] || []).includes(i);
+const slotFull = (i, date) => (SLOTCAP.full[date] || []).length >= 15 || (SLOT_STOP[date] || []).includes(i);   // flexible: a day is full only when every hour is shut
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
-var DAY_GATE_H = 7, DAY_GATE_I = 9;   // 9 = the 6–7 pm slot, the first scheduled one on the same day (Khalid, 30 Nov 2026; was 11 = 8 pm by mistake)
+var DAY_GATE_H = 7, DAY_GATE_I = 0;   // flexible delivery: no daytime gate (was 9);   // 9 = the 6–7 pm slot, the first scheduled one on the same day (Khalid, 30 Nov 2026; was 11 = 8 pm by mistake)
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
 function slotOpen(i, date){ return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
@@ -2499,7 +2502,8 @@ function validate(show){
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'The time you picked has passed or is full. Please pick another.';
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
-  if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
+  if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'Set your location on the map so we can deliver it on our round.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
+  else if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
   if(show && errs.eBv){ const x = $('#xtras'); if(x) x.open = true; }   // the company-invoice fields sit under «إضافات»
