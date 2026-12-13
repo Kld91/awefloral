@@ -17,6 +17,7 @@ REPL = [
     ('<span class="num" id="heroCount"></span> صنف من هولندا وكينيا وكولومبيا والسعودية</p>', '<span class="num" id="heroCount"></span> صنف جاهز في مستودعنا بالرياض</p>'),
     ('<b>طلبات الجملة من الرياض متوقفة مؤقتاً</b>', '<b>أصناف مخزوننا متوقفة مؤقتاً</b>'),
     (re.compile(r'\n\s*<a class="ownb" id="ownBan".*?<!--/own-->', re.S), ''),
+    ('بالربطة الكاملة · توصيل مجاني · بدون سجل تجاري · شامل الضريبة', 'بدون حد أدنى · توصيل مجاني · بدون سجل تجاري · شامل الضريبة'),   # Express: no minimum, not «full bunch» (Khalid, 13 Dec)
 ]
 for a, b in REPL:
     if isinstance(a, re.Pattern): s, n = a.subn(b, s)

@@ -179,7 +179,7 @@ def rebrand(h, rel):
         h = h.replace('</head>', '<style>.hero-ad .adx-ph{max-height:150px;width:100%;object-fit:cover}.rb-trust{margin-top:18px!important}</style></head>', 1)
     if base == 'stock.html':   # Express home: straight to our stock, no shop-account card, imports banner or import types strip (Khalid, 2 Dec 2026)
         h = h.replace('</head>', '<style>#bizCard,a.nl,nav.nl-types{display:none!important}</style></head>', 1)
-    if base in ('holland.html', 'holland-small.html'):   # no dark top bar on the import pages: the pre-order note under the title says it (Khalid, 28 Nov)
+    if base in ('holland.html', 'holland-small.html', 'stock.html'):   # no dark top bar on the import pages: the pre-order note under the title says it (Khalid, 28 Nov)
         h = h.replace('</head>', '<style>#announce{display:none!important}</style></head>', 1)
     if base == 'holland-small.html':
         h = h.replace('<h1>ورد مستورد بكميات صغيرة</h1><p>', '<h1>ورد مستورد بكميات صغيرة</h1><p><b>بدون حد أدنى للطلب</b> · ', 1)
