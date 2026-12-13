@@ -2394,7 +2394,7 @@ function openCart(mode){
   if(mode === 'self') $('#whoSelf').checked = true;
   renderRcpts(); renderCart(); refresh(); openSheet($('#cartSheet'));
   { const sv = cpnSaved(); /* only a code the visitor came with (ad link ?cpn=, or tapped the banner) */ if(sv && cart.length && !CPN && !GC && !$('#fCpn').value && !(typeof withOrder === 'function' && withOrder())){ $('#fCpn').value = sv; cpnApply(); } }
-  { const h = $('#inAppHint'); if(h) h.hidden = !IAB; const b = $('#iabBox'); if(b) b.hidden = !IAB || !cart.length || !/iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }   // the Safari handoff is for Apple Pay, an iPhone thing   // in-app browsers block Google sign-in and often Apple Pay
+  { const h = $('#inAppHint'); if(h) h.hidden = !GPT; const b = $('#iabBox'); if(b) b.hidden = !GPT || !cart.length || !/iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }   // the Safari handoff is for Apple Pay, an iPhone thing   // in-app browsers block Google sign-in and often Apple Pay
   { const x = $('#xtras'); if(x && ($('#fCpn').value || ($('#fBv') && $('#fBv').checked))) x.open = true; }
   paintCartAcct(); if(store.get('awe_acct')) fbLoad().catch(() => {});   // sign-in loads it on tap; others skip 90 KB at checkout
   if(cart.length){ track('checkout', cartTotal(), cartItems()); beacon('checkout', { value: cartTotal(), ref: IAB ? 'iab' : 'web' }); }
