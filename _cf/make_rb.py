@@ -149,12 +149,12 @@ def rebrand(h, rel):
     base = rel[3:] if en else rel
     ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
            ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى · يوصلك بكرة مجاناً، أو مستعجل خلال 3 إلى 4 ساعات',
-           ('holland.html', 0): 'مستورد · بدون حد أدنى · يوصلك خلال 2 إلى 4 أيام · توصيل مجاني داخل الرياض',
-           ('holland-small.html', 0): 'كميات صغيرة · بدون حد أدنى · يوصلك خلال 2 إلى 4 أيام · توصيل مجاني داخل الرياض',
+           ('holland.html', 0): 'مستورد · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض',
+           ('holland-small.html', 0): 'كميات صغيرة · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض',
            ('bunches.html', 1): 'Wholesale · No minimum, one bunch is fine · Free delivery in Riyadh, same day for morning orders',
            ('stock.html', 1): 'From our Riyadh stock · No minimum · Free next-day delivery, or urgent in 3 to 4 hours',
-           ('holland.html', 1): 'Imported · No minimum · Delivered in 2 to 4 days · Free delivery in Riyadh',
-           ('holland-small.html', 1): 'Small boxes · No minimum · Delivered in 2 to 4 days · Free delivery in Riyadh'}.get((base, int(en)))
+           ('holland.html', 1): 'Imported · No minimum · Delivered in 3 to 5 days · Free delivery in Riyadh',
+           ('holland-small.html', 1): 'Small boxes · No minimum · Delivered in 3 to 5 days · Free delivery in Riyadh'}.get((base, int(en)))
     if ann: h = re.sub(r'(<div class="announce" id="announce">)[^<]*(</div>)', lambda m: m.group(1) + ann + m.group(2), h, count=1)
     h = re.sub(r'(<a class="logo"[^>]*><b>[^<]*</b><span>)[^<]*(</span>)', lambda m: m.group(1) + ('Wholesale' if en else 'جملة') + m.group(2), h)
     # no «install Awe Floral» prompt on the wholesale site
