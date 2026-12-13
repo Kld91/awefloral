@@ -9,6 +9,8 @@ API = 'https://awe-dashboard.le77en.workers.dev/fz/prices'
 NL_B = {'مميز من هولندا', 'أوركيد واستوائي', 'بروتيا وجنوب أفريقيا', 'أغصان وتوت زينة', 'مجففات'}
 MAX_JUMP = next((float(a[6:]) for a in sys.argv if a.startswith('--max=')), None) or (0.35 if '--first' in sys.argv else 0.15)   # a price that moves more than 15% in one go waits for Khalid (listed in the report, old price kept)
 
+if json.load(open(os.path.join(R, 'holland.json'), encoding='utf-8')).get('source') == 'floranow':
+    print('holland.json is built from Floranow: Florazul repricing skipped'); sys.exit(0)
 req = urllib.request.Request(API + '?v=' + str(int(datetime.datetime.now().timestamp())), headers={'user-agent': 'awe-nl-reprice'})
 D = json.load(urllib.request.urlopen(req, timeout=60))
 today = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime('%Y-%m-%d')
