@@ -3056,6 +3056,9 @@ async function cdExport(){
   for(const L of CD.layers) if(L.t !== 'p') await draw(L);
   let q = 0.9, blob = null;
   do { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); q -= 0.08; } while(blob && blob.size > 1150000 && q > 0.4);
+  for(let k = 0.85; blob && blob.size > 1150000 && k > 0.3; k -= 0.15){   // a grainy photo can stay too big at any quality: shrink it instead
+    const z = document.createElement('canvas'); z.width = Math.round(CD_W * k); z.height = Math.round(CD_H * k); z.getContext('2d').drawImage(c, 0, 0, z.width, z.height);
+    blob = await new Promise(r => z.toBlob(r, 'image/jpeg', 0.8)); }
   const s = document.createElement('canvas'); s.width = 110; s.height = 165; s.getContext('2d').drawImage(c, 0, 0, 110, 165);
   return { blob, thumb: s.toDataURL('image/jpeg', 0.8) };
 }
@@ -3073,7 +3076,8 @@ $('#cdSave').addEventListener('click', async () => {
     if(mtxt){ $('#fCard').value = mtxt; $('#fCard').dispatchEvent(new Event('input', { bubbles: true })); }
     closeSheet($('#cdSheet')); pickCard('own'); renderCardPick(); toast('Your card is saved ✓');
     gev('card_design', { value: 1, style: CD.theme || (cdIsBgImg() && CD.bg.startsWith('data:') ? 'ready' : 'plain') });
-  } catch(err){ toast(String(err.message) === 'busy' ? 'Too many tries, try again shortly' : 'We could not save the card. Please try again'); }
+  } catch(err){ try { beacon('err', { pn: 'cdSave', ref: String(err && err.message || err).slice(0, 120) }); } catch(e){}
+    toast(String(err.message) === 'busy' ? 'Too many tries, try again shortly' : 'We could not save the card. Please try again'); }
   b.disabled = false; b.textContent = 'Save the card';
 });
 cdPickHTML(); cdPreview(); cardMsgField();
