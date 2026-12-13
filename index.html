@@ -1043,7 +1043,7 @@ const AW_BUY = 'AW-18476739669/BcHICNan4ZwdENXYsupE';   // Google Ads conversion
 const FOOD = { name: 'مغذي الورد', price: 4.95 };
 // flexible delivery (Khalid, 14 Dec 2026): one choice, the day; it goes on our round (morning round, or 8:30 pm for same-day orders). No hour is promised.
 // same day until 8 pm; after that the earliest day is tomorrow, or paid express. Orders placed before keep their hour.
-const SLOTS = ['توصيل مرن'];   // no hour promised to the customer (Khalid, 14 Dec 2026)
+const SLOTS = ['توصيل مجاني · من 9 الصبح إلى 12 الليل'];   // no hour promised to the customer (Khalid, 14 Dec 2026)
 if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Flexible delivery');
 const SLOT_CUT = ['اطلب قبل 8 م'];
 const COLORS = [
@@ -1604,7 +1604,7 @@ function viewHome(){
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">الأكثر طلباً</small><h2>اختيارات عملائنا</h2><p>باقات وفازات توصل اليوم · من ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">عرض الكل</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">كيف تبي نوصل طلبك؟</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>توصيل سريع</b><small><span>يطلع خلال ساعة</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'مجاناً'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>توصيل مرن</b><small>اختر اليوم، ويوصل من 9 الصبح إلى 12 الليل</small></span></label></div>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>توصيل سريع</b><small><span>يطلع خلال ساعة</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'مجاناً'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>توصيل مجاني</b><small>اختر اليوم</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">وصل حديثاً</small><h2>جديدنا</h2><p>باقات وفازات جديدة من المنسّق</p></div><a class="more" href="#/c/new">عرض الكل</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>شاهدتها مؤخراً</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
@@ -2031,7 +2031,7 @@ function etaLines(price){
   if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'اليوم'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'بكرة';
     else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long' }); } catch(e){ day = d; } }
     const free = price == null || price >= SMALL.min;
-    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'توصيل مرن مجاني' : 'توصيل مرن بـ' + SMALL.fee + ' ريال'), (en ? 'arrives ' : 'يوصل ') + day]); }
+    out.push([en ? (free ? 'Free scheduled delivery' : 'Scheduled delivery') : (free ? 'توصيل مجاني' : 'توصيل بـ' + SMALL.fee + ' ريال'), (en ? 'arrives ' : 'يوصل ') + day]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
   if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, from SAR ' + EXP.fee : 'توصيل سريع من ' + EXP.fee + ' ريال', en ? 'leaves within an hour' : 'يطلع خلال ساعة']);
   return out;
@@ -2253,7 +2253,7 @@ function paintDlv(){
   } else if(DLV.m === 'sched'){
     // a saved time that has passed or filled up moves to the earliest open slot (Khalid, 6 Dec 2026)
     if(DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit){ const d0 = dlvDays()[0]; if(d0){ DLV.date = d0.d; DLV.slot = d0.ok[0]; DLV.moved = true; dlvSave(); dlvToCart(); } }
-    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">موعدك السابق فات، فاخترنا لك أقرب موعد متاح.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS[DLV.slot])}${SLOTS.length === 1 ? ' · من 9 الصبح إلى 12 الليل' : ''}</span><button type="button" class="lnk" data-dlvchange>تغيير</button></div>`;
+    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">موعدك السابق فات، فاخترنا لك أقرب موعد متاح.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS.length === 1 ? SLOTS[0].split(' · ')[0] : SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>تغيير</button></div>`;
     else {
       const days = dlvDays(), day = days.find(x => x.d === DLV.date), gone = DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit;
       h = (gone ? '<span class="no">الموعد اللي اخترته ما عاد متاح. اختر موعد ثاني.</span>' : '')
