@@ -2305,8 +2305,8 @@ function expWhyTxt(){ const w = expWhen(); if(w) return w; if(who() === 'gift' &
 function expFee(){ return expOn() && !expFree() ? expFeeNow() : 0; }
 // express fee by road distance from the shop (Khalid, 14 Dec 2026): 21 SAR up to 15 km, then +2 SAR per road km, rounded to the riyal; same rule on the server.
 // a gift whose address the buyer doesn't know stays on the first tier until the recipient sets it
-const XF_KM = { base: 21, upto: 15, per: 2 };
-function xfFor(km){ return !(km >= 0) ? EXP.fee : Math.round(XF_KM.base + Math.max(0, km - XF_KM.upto) * XF_KM.per); }
+const XF_KM = { base: 21, upto: 15, per: 2, max: 50 };
+function xfFor(km){ return !(km >= 0) ? EXP.fee : Math.min(XF_KM.max, Math.round(XF_KM.base + Math.max(0, km - XF_KM.upto) * XF_KM.per)); }
 function xfPend(){ try { return who() === 'gift' && !addrKnown(); } catch(e){ return false; } }   // unknown address: the fee is paid later, by road km, once the recipient sets the spot
 function expFeeNow(){ try { if(xfPend()) return 0; const g = expGeo(); return g ? xfFor(expKm(g)) : EXP.fee; } catch(e){ return EXP.fee; } }
 async function rkReady(){ const g = expGeo(); if(!g) return; const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); if(typeof RK[key] === 'number') return;
@@ -2531,7 +2531,7 @@ function refresh(){
   $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
   $('#expFeeL').innerHTML = xfPend() ? 'Set by the recipient\'s location' : expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only. The express fee is worked out from their location (SAR 21 up to 15 km, then SAR 2 per km) and you pay it after they set it, within 60 minutes; if not paid, it is delivered scheduled at no fee.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to pin their location; the hour starts once they do. Inside Riyadh only. The express fee is worked out from their location (SAR 21 up to 15 km, then SAR 2 per km, capped at SAR 50) and you pay it after they set it, within 60 minutes; if not paid, it is delivered scheduled at no fee.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
