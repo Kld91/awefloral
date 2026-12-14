@@ -149,8 +149,8 @@ def rebrand(h, rel):
     base = rel[3:] if en else rel
     ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
            ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى · يوصلك بكرة مجاناً، أو مستعجل خلال 3 إلى 4 ساعات',
-           ('holland.html', 0): 'مستورد · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض',
-           ('holland-small.html', 0): 'كميات صغيرة · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض',
+           ('holland.html', 0): 'مستورد · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني فوق 250 ر.س، وغيرها 15 ر.س · داخل الرياض فقط',
+           ('holland-small.html', 0): 'كميات صغيرة · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني فوق 250 ر.س، وغيرها 15 ر.س · داخل الرياض فقط',
            ('bunches.html', 1): 'Wholesale · No minimum, one bunch is fine · Free delivery in Riyadh, same day for morning orders',
            ('stock.html', 1): 'From our Riyadh stock · No minimum · Free next-day delivery, or urgent in 3 to 4 hours',
            ('holland.html', 1): 'Imported · No minimum · Delivered in 3 to 5 days · Free delivery in Riyadh',

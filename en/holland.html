@@ -479,7 +479,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <main>
     <section class="hero hero-ad" id="hero">
       <div class="shut" id="shut" hidden><b>Riyadh wholesale orders are paused for now</b>To find out what is available right now, message us on WhatsApp and we will reply with the varieties and quantities.<br><a class="wa" href="https://wa.me/966539804321?text=Hello%2C%20I%20would%20like%20to%20know%20what%20is%20available%20in%20Riyadh%20wholesale" target="_blank" rel="noopener">message us on WhatsApp</a><br>You can also order now from <a href="holland.html">Holland import</a>.</div>
-      <div class="adx2"><span id="heroCount" hidden></span><h1>Dutch flowers wholesale</h1><p>Full bunches · prices include shipping, clearance and VAT · free delivery in Riyadh · <a href="holland-small.html">Need a small quantity?</a> · <a href="accessories.html">Florists' accessories</a></p>
+      <div class="adx2"><span id="heroCount" hidden></span><h1>Dutch flowers wholesale</h1><p>Full bunches · prices include shipping, clearance and VAT · Free delivery over SAR 250, otherwise SAR 15 · Riyadh only · <a href="holland-small.html">Need a small quantity?</a> · <a href="accessories.html">Florists' accessories</a></p>
       <button class="adx-re" type="button" id="reLast" hidden></button></div>
       <p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض</b></p><p class="bulkn" id="shopNote" hidden></p>
       <div id="shopMore"><button class="btn xall" type="button" id="xBtn" hidden></button><p id="toBn" hidden style="margin:4px 0 0;font-size:13px"><a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a></p><p class="bulkn" id="bulkNote" hidden></p>
@@ -936,7 +936,7 @@ const FAQ = [
   ['What if an item is not available?', 'Your price is fixed when you pay. If an item in your order is not available in the Netherlands, we refund it in full or offer a replacement you approve.'],
   ['How do I pay?', 'تدفع من الموقع (مدى أو Apple Pay أو بطاقة أو تمارا)، وأول ما تدفع نطلب طلبك من هولندا، وبعدها الطلب ما يتلغى.'],
   ['لو تأخر الطلب؟', 'لو تأخر أو ما وصل لأي سبب، نرجع لك المبلغ كامل أو ننتظره ونوصله لك، والخيار لك.'],
-  ['How much is delivery?', 'Delivery is free within Riyadh.'],
+  ['How much is delivery?', 'Delivery is free over SAR 250, otherwise SAR 15. Riyadh only.'],
   ['Will the color match the photo?', 'These are natural flowers, so color and shape can vary a little with the season and the shipment. The photo shows the variety.'],
   ['Problem with your flowers?', 'If they arrive broken, wilted or not what you ordered, send us a photo within 6 hours of delivery and we’ll replace them or refund you.']
 ];
@@ -1521,7 +1521,7 @@ function openProduct(id, opts){
     </div>
     <div class="pv-ship">
       <div><span>Delivery</span><b>${esc(nlTag(it))} · Within Riyadh</b>${it.x && SAME_DAY ? `<small class="pr-sub" style="display:block;font-size:12px;color:#1F6B3A;font-weight:600">${esc(promise().sub)}</small>` : ''}</div>
-      <div><span>Delivery fee</span><b>Free within Riyadh</b></div>
+      <div><span>Delivery fee</span><b>Free over SAR 250, otherwise SAR 15 · Riyadh only</b></div>
     </div>
     <nav class="pv-tabs" aria-label="Item sections"><button type="button" data-jump="pv-info" aria-current="true">About this item</button><button type="button" data-jump="pv-care">${kind === 'supply' ? 'Usage' : 'Care'}</button><button type="button" data-jump="pv-ship">Delivery and replacements</button></nav>
     <section class="pv-sec" id="pv-info">
@@ -1666,7 +1666,11 @@ function offerPick(){
   if(CPN && (!shop || CPN.shops)){ const off = Math.min(cpnOff(CPN, ls), base); if(off > 0 && off >= best.off) best = { off, code: CPN.code, name: CPN.name || CPN.code }; }
   return best;
 }
-const preGc = () => Math.round((subTotal() - bulkOff() - offerPick().off) * 100) / 100;
+// delivery (Khalid, 14 Dec 2026): free from SAR 250 (after discounts, incl. VAT), else SAR 15; inside Riyadh only. The order system runs the same rule
+const NL_DLV = { free: 250, fee: 15 };
+const goodsNet = () => Math.round((subTotal() - bulkOff() - offerPick().off) * 100) / 100;
+const dlvFee = () => lines().length && goodsNet() > 0 && goodsNet() < NL_DLV.free - 1e-3 ? NL_DLV.fee : 0;
+const preGc = () => Math.round((goodsNet() + dlvFee()) * 100) / 100;
 const gcPart = () => GC ? Math.round(Math.min(GC.bal, preGc()) * 100) / 100 : 0;
 function total(){ return Math.round((preGc() - gcPart()) * 100) / 100; }
 // minimum order value (incl. VAT, before a gift card pays part of it); 0 = none. The Holland pages set it (make_holland.py)
@@ -1706,10 +1710,11 @@ function renderCart(){
       <div class="r"><strong class="num">${moneyH(up*q)}</strong><button class="link-btn" type="button" data-co="${esc(it.id)}">Details</button><button class="link-btn" type="button" data-rm="${i}">Remove</button></div></div>`;
   }).join('') + `<div class="sum">${bulkOff() ? `<div class="vt"><span>Subtotal</span><span>${moneyH(subTotal())}</span></div>
      <div class="vt off"><span>Quantity discount ${bulkCfg().pct}%</span><span>− ${moneyH(bulkOff())}</span></div>` : ''}${offerPick().off ? `<div class="vt off"><span>${esc(offerPick().code ? 'Discount code ' + offerPick().code : offerPick().name)}</span><span>− ${moneyH(offerPick().off)}</span></div>` : ''}${gcPart() ? `<div class="vt off"><span>Gift card ${esc(GC.code)}</span><span>− ${moneyH(gcPart())}</span></div>` : ''}<div class="vt"><span>Amount before VAT</span><span>${moneyH(t - vatOf(t))}</span></div>
+     <div class="vt"><span>Delivery</span><span>${dlvFee() ? moneyH(dlvFee()) : 'Free'}</span></div>
      <div class="vt"><span>VAT 15%</span><span>${moneyH(vatOf(t))}</span></div>
      <div class="big"><span>Total</span><span class="num">${moneyH(t)}</span></div>
      ${minLeft() ? `<div class="minw" id="minWarn" role="status">${esc(minMsg())}</div>` : ''}
-     <div class="hint"><span>incl. shipping from the Netherlands, customs clearance and VAT · free delivery within Riyadh</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/en/business.html#apply" style="color:var(--accent);font-weight:600">Have a commercial registration? Open a business account and order at company prices →</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">Add ${moneyH(bulkCfg().min - subTotal())} to get ${bulkCfg().pct}% off the whole order</div>` : ''}</div>`;
+     <div class="hint"><span>incl. shipping from the Netherlands, customs clearance and VAT · Free delivery over SAR 250, otherwise SAR 15 · Riyadh only</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/en/business.html#apply" style="color:var(--accent);font-weight:600">Have a commercial registration? Open a business account and order at company prices →</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">Add ${moneyH(bulkCfg().min - subTotal())} to get ${bulkCfg().pct}% off the whole order</div>` : ''}</div>`;
   const min = earliestDate();
   $('#fDate').min = min; if(!$('#fDate').value || $('#fDate').value < min) $('#fDate').value = min;
   $('#cTotal').innerHTML = moneyH(t);
