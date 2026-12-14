@@ -147,7 +147,7 @@ def rebrand(h, rel):
     h = h.replace("'Min order '", "'Min qty '").replace('<span class="tpk">Min order ', '<span class="tpk">Min qty ').replace('>Lowest order total<', '>Lowest minimum qty total<')
     # what «no minimum» means, and each section's own minimum and delivery promise, in the top bar
     base = rel[3:] if en else rel
-    ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية',
+    ann = {('bunches.html', 0): 'جملة · بدون حد أدنى، تقدر تطلب ربطة وحدة · توصيل مجاني فوق 250 ر.س، وغيرها 15 ر.س · داخل الرياض فقط، ونفس اليوم للطلبات الصباحية',
            ('stock.html', 0): 'من مخزوننا في الرياض · بدون حد أدنى · يوصلك بكرة مجاناً، أو مستعجل خلال 3 إلى 4 ساعات',
            ('holland.html', 0): 'مستورد · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني فوق 250 ر.س، وغيرها 15 ر.س · داخل الرياض فقط',
            ('holland-small.html', 0): 'كميات صغيرة · بدون حد أدنى · يوصلك خلال 3 إلى 5 أيام · توصيل مجاني فوق 250 ر.س، وغيرها 15 ر.س · داخل الرياض فقط',

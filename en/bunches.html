@@ -23,7 +23,7 @@
 <meta property="og:title" content="Wholesale flowers in Riyadh · Fresh flower bunches | Awe Floral">
 <meta property="og:url" content="https://www.awefloral.com/en/bunches.html">
 <link rel="canonical" href="https://www.awefloral.com/en/bunches.html"><link rel="alternate" hreflang="ar" href="https://www.awefloral.com/bunches.html"><link rel="alternate" hreflang="en" href="https://www.awefloral.com/en/bunches.html"><link rel="alternate" hreflang="x-default" href="https://www.awefloral.com/bunches.html">
-<meta property="og:description" content="Flowers by the bunch at clear prices, free next-day delivery in Riyadh, or urgent within 3 to 4 hours.">
+<meta property="og:description" content="Flowers by the bunch at clear prices, next-day delivery in Riyadh, free over SAR 250, or urgent within 3 to 4 hours.">
 <meta property="og:locale" content="en_US">
 <link rel="preload" href="/assets/fonts/plex-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <style>
@@ -388,7 +388,7 @@ html[lang="en"] .ft-logo::after{display:none}
 </aside>
 
 <div class="app">
-  <div class="announce" id="announce">Wholesale · No minimum · Free delivery in Riyadh</div>
+  <div class="announce" id="announce">Wholesale · No minimum · Free delivery over SAR 250, otherwise SAR 15 · Riyadh only</div>
   <div class="sadu" aria-hidden="true"></div>
   <header class="top">
     <div class="bar">
@@ -422,7 +422,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <span class="bizc-go">Register your business account →</span>
       </a>
       <a class="ownb" id="ownBan" href="stock.html" hidden><span><small>From our stock · ready in Riyadh</small><b>Spray chrysanthemums, 70–80 cm</b><span><span id="ownBanN"></span> colours · bunch of 10 stems · order before 1 pm for same-day delivery</span></span><i>Browse →</i></a><!--/own-->
-      <p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">Free next-day delivery in Riyadh from 9 am to 10 pm, or urgent within 3 to 4 hours for 30 SAR.</p>
+      <p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">Next-day delivery in Riyadh from 9 am to 10 pm, free over SAR 250 (otherwise SAR 15), or urgent within 3 to 4 hours for 30 SAR.</p>
       <button class="btn xall" type="button" id="xBtn" hidden></button>
       <a class="nl" href="holland.html" aria-label="جديد: استيراد مباشر من هولندا، آلاف الأصناف بالكرتون، توصل كل أربعاء">
         <span class="nl-pics" aria-hidden="true"><img src="/img/b/B3875E9669B2848D6D664CC4A83837BF-l.webp" alt="" decoding="async"><img data-later="/img/f/147927313-31DC824994E683A09225E9BE43D889B9-l.webp" alt="" fetchpriority="low" decoding="async"><img data-later="/img/f/148123394-24F96743E48B2377E1DE22C331774008-l.webp" alt="" fetchpriority="low" decoding="async"><img data-later="/img/f/148614631-646FC25CAFDD11DF9450A21B9B256695-l.webp" alt="" fetchpriority="low" decoding="async"></span>
@@ -518,7 +518,7 @@ html[lang="en"] .ft-logo::after{display:none}
         <div class="field" id="urgF" hidden>
           <span class="lbl">Delivery</span>
           <div class="seg">
-            <label><input type="radio" name="dlv" id="dlvStd" value="std" checked> Tomorrow · Free</label>
+            <label><input type="radio" name="dlv" id="dlvStd" value="std" checked> Tomorrow · Free over SAR 250</label>
             <label><input type="radio" name="dlv" id="dlvUrg" value="urg"> Urgent · 30 SAR</label>
           </div>
           <span class="hint" id="urgHint"></span>
@@ -880,7 +880,7 @@ const FAQ = [
   ['Is there a minimum order?', 'There is no minimum order value. Each item is sold by the full bunch, and the number of stems in it is shown on the item.'],
   ['When will my order arrive?', 'Arrives the next day from 9 am to 10 pm, with no set time. We deliver every day of the week, Friday included.'],
   ['Need it urgently?', 'Choose “Urgent” at checkout and your order goes out within 3 to 4 hours for a 30 SAR fee. Available for orders from 9 am to 9 pm.'],
-  ['How much is delivery?', 'Next-day delivery is free inside Riyadh; urgent delivery is 30 SAR.'],
+  ['How much is delivery?', 'Next-day delivery is free over SAR 250, otherwise SAR 15, Riyadh only; urgent delivery is 30 SAR.'],
   ['How do I pay?', 'You pay on the site when you order: mada, Apple Pay or card, or split it with Tamara.'],
   ['Will the color match the photo?', 'These are natural flowers, so color and shape can vary a little with the season and the shipment. The photo shows the variety.'],
   ['Problem with your flowers?', 'If they arrive broken, wilted or not what you ordered, send us a photo within 6 hours of delivery and we’ll replace them or refund you.']
@@ -979,7 +979,7 @@ function promise(){   // what the customer sees: next day between 9 am and 10 pm
 function paintPromise(){
   if(!SAME_DAY) return;
   const p = promise(), el = $('#promise');
-  if(el) el.innerHTML = '<b>' + esc(urgOn() ? 'Arrives tomorrow' : p.head) + '</b> · ' + esc(p.cta) + ' · Free delivery' + (feeItem() ? ' · ' + esc('or urgent within 3 to 4 hours for 30 SAR') : '');
+  if(el) el.innerHTML = '<b>' + esc(urgOn() ? 'Arrives tomorrow' : p.head) + '</b> · ' + esc(p.cta) + ' · ' + (dlvFee() ? 'Delivery SAR 15, free over 250' : 'Free delivery') + (feeItem() ? ' · ' + esc('or urgent within 3 to 4 hours for 30 SAR') : '');
   document.querySelectorAll('.pr-sub').forEach(x => { x.textContent = p.sub; x.hidden = !p.sub; });
 }
 setInterval(paintPromise, 30e3);
@@ -1437,7 +1437,7 @@ function openProduct(id, opts){
     </div>
     <div class="pv-ship">
       <div><span>Delivery</span><b>${esc(dayLabel(iso(deliverDate(it))))} · Within Riyadh</b>${it.x && SAME_DAY ? `<small class="pr-sub" style="display:block;font-size:12px;color:#1F6B3A;font-weight:600">${esc(promise().sub)}</small>` : ''}</div>
-      <div><span>Delivery fee</span><b>Free within Riyadh</b></div>
+      <div><span>Delivery fee</span><b>Free over SAR 250, otherwise SAR 15 · Riyadh only</b></div>
     </div>
     <nav class="pv-tabs" aria-label="Item sections"><button type="button" data-jump="pv-info" aria-current="true">About this item</button><button type="button" data-jump="pv-care">${kind === 'supply' ? 'Usage' : 'Care'}</button><button type="button" data-jump="pv-ship">Delivery and replacements</button></nav>
     <section class="pv-sec" id="pv-info">
@@ -1584,7 +1584,11 @@ function offerPick(){
   if(CPN && (!shop || CPN.shops)){ const off = Math.min(cpnOff(CPN, ls), base); if(off > 0 && off >= best.off) best = { off, code: CPN.code, name: CPN.name || CPN.code }; }
   return best;
 }
-const preGc = () => Math.round((subTotal() - bulkOff() - offerPick().off) * 100) / 100;
+// delivery on every rawnbatat page (Khalid, 14 Dec 2026): free from SAR 250 (after discounts, incl. VAT), else SAR 15; inside Riyadh only; the paid urgent delivery item replaces it. The order system runs the same rule
+const NL_DLV = { free: 250, fee: 15 };
+const goodsNet = () => Math.round((subTotal() - bulkOff() - offerPick().off) * 100) / 100;
+const dlvFee = () => lines().length && !lines().some(({it}) => it.fee) && goodsNet() > 0 && goodsNet() < NL_DLV.free - 1e-3 ? NL_DLV.fee : 0;
+const preGc = () => Math.round((goodsNet() + dlvFee()) * 100) / 100;
 const gcPart = () => GC ? Math.round(Math.min(GC.bal, preGc()) * 100) / 100 : 0;
 function total(){ return Math.round((preGc() - gcPart()) * 100) / 100; }
 // minimum order value (incl. VAT, before a gift card pays part of it); 0 = none. The Holland pages set it (make_holland.py)
@@ -1646,11 +1650,12 @@ function renderCart(){
         <span class="lqty" role="group" aria-label="Quantity"><button type="button" data-lq="-1" data-i="${i}" aria-label="One bunch less"${q - it.s < it.s ? ' disabled' : ''}>−</button><b>${q}</b><button type="button" data-lq="1" data-i="${i}" aria-label="One bunch more"${q + it.s > it.st - it.st % it.s ? ' disabled' : ''}>+</button></span></div>
       <div class="r"><strong class="num">${moneyH(up*q)}</strong><button class="link-btn" type="button" data-co="${esc(it.id)}">Details</button><button class="link-btn" type="button" data-rm="${i}">Remove</button></div></div>`;
   }).join('') + (urgOn() ? `<div class="line"><span class="ph"></span><div class="t"><b>Urgent delivery</b><span class="hint">Goes out within 3 to 4 hours</span></div><div class="r"><strong class="num">${moneyH(feeItem().p1)}</strong></div></div>` : '') + `<div class="sum">${bulkOff() ? `<div class="vt"><span>Subtotal</span><span>${moneyH(subTotal())}</span></div>
-     <div class="vt off"><span>Quantity discount ${bulkCfg().pct}%</span><span>− ${moneyH(bulkOff())}</span></div>` : ''}${offerPick().off ? `<div class="vt off"><span>${esc(offerPick().code ? 'Discount code ' + offerPick().code : offerPick().name)}</span><span>− ${moneyH(offerPick().off)}</span></div>` : ''}${gcPart() ? `<div class="vt off"><span>Gift card ${esc(GC.code)}</span><span>− ${moneyH(gcPart())}</span></div>` : ''}<div class="vt"><span>Amount before VAT</span><span>${moneyH(t - vatOf(t))}</span></div>
+     <div class="vt off"><span>Quantity discount ${bulkCfg().pct}%</span><span>− ${moneyH(bulkOff())}</span></div>` : ''}${offerPick().off ? `<div class="vt off"><span>${esc(offerPick().code ? 'Discount code ' + offerPick().code : offerPick().name)}</span><span>− ${moneyH(offerPick().off)}</span></div>` : ''}${gcPart() ? `<div class="vt off"><span>Gift card ${esc(GC.code)}</span><span>− ${moneyH(gcPart())}</span></div>` : ''}<div class="vt"><span>Delivery</span><span>${dlvFee() ? moneyH(dlvFee()) : 'Free'}</span></div>
+     <div class="vt"><span>Amount before VAT</span><span>${moneyH(t - vatOf(t))}</span></div>
      <div class="vt"><span>VAT 15%</span><span>${moneyH(vatOf(t))}</span></div>
      <div class="big"><span>Total</span><span class="num">${moneyH(t)}</span></div>
      ${minLeft() ? `<div class="minw" id="minWarn" role="status">${esc(minMsg())}</div>` : ''}
-     <div class="hint"><span>incl. VAT · ${urgOn() ? 'urgent delivery in Riyadh' : 'free delivery in Riyadh'}</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/en/business.html#apply" style="color:var(--accent);font-weight:600">Have a commercial registration? Open a business account and order at company prices →</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">Add ${moneyH(bulkCfg().min - subTotal())} to get ${bulkCfg().pct}% off the whole order</div>` : ''}</div>`;
+     <div class="hint"><span>incl. VAT · ${urgOn() ? 'urgent delivery in Riyadh' : 'Free delivery over SAR 250, otherwise SAR 15 · Riyadh only'}</span></div>${!b2bPct() && PCFG && +PCFG.b2b > 0 ? `<div class="hint"><a href="/en/business.html#apply" style="color:var(--accent);font-weight:600">Have a commercial registration? Open a business account and order at company prices →</a></div>` : ''}${bulkCfg() && !bulkOff() ? `<div class="bulk">Add ${moneyH(bulkCfg().min - subTotal())} to get ${bulkCfg().pct}% off the whole order</div>` : ''}</div>`;
   const min = earliestDate();
   $('#fDate').min = min; if(!$('#fDate').value || $('#fDate').value < min || urgOn()) $('#fDate').value = min;
   paintUrg();

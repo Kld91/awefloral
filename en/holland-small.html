@@ -1669,7 +1669,7 @@ function offerPick(){
 // delivery (Khalid, 14 Dec 2026): free from SAR 250 (after discounts, incl. VAT), else SAR 15; inside Riyadh only. The order system runs the same rule
 const NL_DLV = { free: 250, fee: 15 };
 const goodsNet = () => Math.round((subTotal() - bulkOff() - offerPick().off) * 100) / 100;
-const dlvFee = () => lines().length && goodsNet() > 0 && goodsNet() < NL_DLV.free - 1e-3 ? NL_DLV.fee : 0;
+const dlvFee = () => lines().length && !lines().some(({it}) => it.fee) && goodsNet() > 0 && goodsNet() < NL_DLV.free - 1e-3 ? NL_DLV.fee : 0;
 const preGc = () => Math.round((goodsNet() + dlvFee()) * 100) / 100;
 const gcPart = () => GC ? Math.round(Math.min(GC.bal, preGc()) * 100) / 100 : 0;
 function total(){ return Math.round((preGc() - gcPart()) * 100) / 100; }
