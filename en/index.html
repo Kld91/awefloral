@@ -1043,9 +1043,9 @@ const AW_BUY = 'AW-18476739669/BcHICNan4ZwdENXYsupE';   // Google Ads conversion
 const FOOD = { name: 'Flower food', price: 4.95 };
 // flexible delivery (Khalid, 14 Dec 2026): one choice, the day; it goes on our round (morning round, or 8:30 pm for same-day orders). No hour is promised.
 // same day until 8 pm; after that the earliest day is tomorrow, or paid express. Orders placed before keep their hour.
-const SLOTS = ['توصيل مجاني · من 9 الصبح إلى 12 الليل'];   // no hour promised to the customer (Khalid, 14 Dec 2026)
-if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Free delivery · 9 am – midnight');
-const SLOT_CUT = ['order by 8 pm'];
+const SLOTS = ['النهار · 9 الصبح – 2 الظهر', 'المساء · 8:30 – 12 الليل'];   // two periods (Khalid, 14 Dec 2026): daytime = the 7 am round (prepared the night before), evening = the 8:30 pm round   // no hour promised to the customer (Khalid, 14 Dec 2026)
+if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Daytime · 9 am – 2 pm', 'Evening · 8:30 pm – midnight');
+const SLOT_CUT = ['order by 11 pm the night before', 'order by 8 pm'];
 const COLORS = [
   { k:'red',       name:'red',        c:'#B3152E', wrap:'#EDDCD8' },
   { k:'pink',      name:'pink',        c:'#E77D9D', wrap:'#F2D2DC' },
@@ -1604,7 +1604,7 @@ function viewHome(){
   ${bestP.length ? `<section class="sec"><div class="sh"><div><small class="kick">Most ordered</small><h2>Our customers’ picks</h2><p>Bouquets and vases delivered today · from ${moneyH(Math.min(...bestP.map(p => p.price)))}</p></div><a class="more" href="#/c/all">View all</a></div><div class="strip">${bestP.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   <section class="sec" id="rvHome" hidden></section>
   <section class="dlv" id="dlvCard" aria-labelledby="dlvH"><h2 id="dlvH">How should we deliver your order?</h2>
-    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Free delivery</b><small>Pick the day</small></span></label></div>
+    <div class="dlv-opts" role="radiogroup" aria-labelledby="dlvH"><label class="dopt"><input type="radio" name="dlvm" value="exp"><i aria-hidden="true">⚡</i><span><b>Express delivery</b><small><span>Leaves within an hour</span> · ${EXP.fee > 0 ? '+' + money(expFeeNow()) : 'free'}</small></span></label><label class="dopt"><input type="radio" name="dlvm" value="sched"><i aria-hidden="true">📅</i><span><b>Free delivery</b><small>Pick the day and time of day</small></span></label></div>
     <div class="dlv-st" id="dlvSt" aria-live="polite"></div></section>
   ${newS.length >= 2 ? `<section class="sec"><div class="sh"><div><small class="kick">Just in</small><h2>New in</h2><p>New bouquets and vases from our florist</p></div><a class="more" href="#/c/new">View all</a></div><div class="strip">${newS.map(p => cardHTML(p)).join('')}</div></section>` : ''}
   ${seen.length >= 2 ? `<section class="sec"><div class="sh"><div><h2>Recently viewed</h2></div></div><div class="strip">${seen.map(p => cardHTML(p)).join('')}</div></section>` : ''}
@@ -2031,7 +2031,7 @@ function etaLines(price){
   if(i >= 0){ let day; if(d === dayIso(0)) day = en ? 'today' : 'Day'; else if(d === dayIso(1)) day = en ? 'tomorrow' : 'reel';
     else { try { const [y, m, dd] = d.split('-').map(Number); day = new Date(y, m - 1, dd).toLocaleDateString(en ? 'en-GB' : 'en-GB', { weekday: 'long' }); } catch(e){ day = d; } }
     const free = price == null || price >= SMALL.min;
-    out.push([en ? (free ? 'Free delivery' : 'Delivery, SAR ' + SMALL.fee) : (free ? 'Free delivery' : 'Delivery, SAR ' + SMALL.fee), (en ? 'arrives ' : 'يوصل ') + day]); }
+    out.push([en ? (free ? 'Free delivery' : 'Delivery, SAR ' + SMALL.fee) : (free ? 'Free delivery' : 'Delivery, SAR ' + SMALL.fee), (en ? 'arrives ' : 'يوصل ') + day + ' · ' + String(SLOTS[i]).split(' · ')[0]]); }
   const h = ryNow().hour, shut = SLOTCAP.closed.includes(t) || (SLOT_STOP[t] || []).length >= SLOTS.length;
   if((EXP_LIVE || PAY_TEST) && !shut && h >= EXP.from && h < EXP.to) out.push([en ? 'Express, from SAR ' + EXP.fee : 'Express, from SAR ' + EXP.fee, en ? 'leaves within an hour' : 'Leaves within an hour']);
   return out;
@@ -2158,7 +2158,7 @@ function itemPhoto(i){ const p = PRODUCTS[i.pid]; const u = String((p.img && (p.
 /* ---------- cart sheet + checkout ---------- */
 function isoLocal(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 /* delivery day and time follow Riyadh's clock, not the phone's: today only offers the slots we can still reach (about 4 hours to prepare and drive) */
-var SLOT_END = [24], SLOT_LEAD = [4];   // flexible: same day until 8 pm   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
+var SLOT_END = [14, 24], SLOT_LEAD = [14, 4];   // daytime never same day; evening same day until 8 pm   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
 var SLOTCAP = { closed: [], full: {} };   // from the dashboard: days we don't deliver, and time slots already full
 /* express delivery by the delivery company: today, within EXP.km of the shop, during EXP.from – EXP.to Riyadh time; the customer pays EXP.fee (18 SAR + 15% VAT).
    Needs the location pinned on the map. The order system checks the same rules (worker EXP). */
@@ -2253,7 +2253,7 @@ function paintDlv(){
   } else if(DLV.m === 'sched'){
     // a saved time that has passed or filled up moves to the earliest open slot (Khalid, 6 Dec 2026)
     if(DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit){ const d0 = dlvDays()[0]; if(d0){ DLV.date = d0.d; DLV.slot = d0.ok[0]; DLV.moved = true; dlvSave(); dlvToCart(); } }
-    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">Your earlier time has passed, so we picked the earliest available time.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(SLOTS.length === 1 ? SLOTS[0].split(' · ')[0] : SLOTS[DLV.slot])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div>`;
+    if(dlvValid() && !DLV.edit) h = (DLV.moved ? '<span class="no">Your earlier time has passed, so we picked the earliest available time.</span>' : '') + `<div class="dlv-sum"><span>${esc(dateLabel(DLV.date))} · ${esc(String(SLOTS[DLV.slot] || '').split(' · ')[0])}</span><button type="button" class="lnk" data-dlvchange>Change</button></div>`;
     else {
       const days = dlvDays(), day = days.find(x => x.d === DLV.date), gone = DLV.date && DLV.slot != null && !dlvValid() && !DLV.edit;
       h = (gone ? '<span class="no">The time you picked is no longer available. Please pick another.</span>' : '')
@@ -2320,7 +2320,8 @@ const slotFull = (i, date) => (SLOTCAP.full[date] || []).length >= 15 || (SLOT_S
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
 var DAY_GATE_H = 7, DAY_GATE_I = 0;   // flexible delivery: no daytime gate (was 9);   // 9 = the 6–7 pm slot, the first scheduled one on the same day (Khalid, 30 Nov 2026; was 11 = 8 pm by mistake)
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
-function slotOpen(i, date){ return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
+function slotOpen(i, date){ if(SLOTS.length === 2 && i === 0 && date === nextIso(ryToday()) && ryNow().hour >= 23) return false;   // daytime tomorrow: the night shift has finished
+  return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
   const sel = $('#fSlot'), date = $('#fDate').value; if(!sel || !sel.options.length) return;
   [...sel.options].forEach((o, i) => { o.disabled = !slotOpen(i, date); o.textContent = SLOTS[i] + (slotFull(i, date) ? ' · Full' : dayGated(i, date) ? ' · today: express only' : date === ryToday() && slotOpen(i, date) ? ' · ' + SLOT_CUT[i] : ''); });
