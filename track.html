@@ -405,7 +405,7 @@ function render(j){
       <button class="btn" type="button" id="cpnApply">تطبيق</button></div>
       <p class="sub" id="cpnMsg" style="margin:7px 0 0"></p></div>` : ''}
     ${j.cpn ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ تم تطبيق كود الخصم <b dir="ltr">${esc(j.cpn)}</b>${j.cpd ? ' · وفّرت ' + moneyH(j.cpd) : ''}</p>` : ''}
-    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin-top:12px;border-color:#E9C46A;background:#FFF9EC">⚡ <b>المستلم حدد موقعه (${j.xq.km} كم بالطريق)</b><br>رسوم التوصيل السريع <b>${moneyH(j.xq.amt)}</b>. ادفعها قبل الساعة ${xfTime(j.xq.until)} ويطلع طلبك سريع، وإذا ما اندفعت يوصل مجدول بدون رسوم.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">ادفع رسوم السريع · ${moneyH(j.xq.amt)}</button></div>` : ''}
+    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin-top:12px;border-color:#E9C46A;background:#FFF9EC">⚡ <b>المستلم حدد موقعه (${j.xq.km} كم بالطريق)</b><br>رسوم التوصيل السريع <b>${moneyH(j.xq.amt)}</b><br>ادفعها قبل الساعة ${xfTime(j.xq.until)} ويطلع طلبك سريع، وإذا ما اندفعت يوصل مجدول بدون رسوم.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">ادفع رسوم السريع · ${moneyH(j.xq.amt)}</button></div>` : ''}
     ${j.xpend ? `<p class="sub" style="margin-top:12px">⚡ رسوم السريع تتحدد بعد ما يحدد المستلم موقعه، وتدفعها من هنا.</p>` : ''}
     ${j.xpaid ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ اندفعت رسوم التوصيل السريع: ${moneyH(j.xpaid)}.</p>` : ''}
     ${j.xconv ? `<p class="sub" style="margin-top:12px">🗓 ما اندفعت رسوم السريع، فصار التوصيل مجدول بدون رسوم: ${esc(fmtDay(j.xconv.day))} · ${esc(j.xconv.slot)}</p>` : ''}
