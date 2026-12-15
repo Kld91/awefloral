@@ -1026,7 +1026,7 @@ function nlShip(){   // the next Tuesday shipment: orders in by Sunday 5 pm Riya
   const recv = new Date(arrive.getFullYear(), arrive.getMonth(), arrive.getDate() + 1);   // the customer receives it the day after the shipment lands
   return { close, arrive, recv, left: Math.round((close - now) / 6e4) };
 }
-function deliverDate(it){ const r = ryNow(), tmr = new Date(r.year, r.month - 1, r.day + 1); if(it && /^\d{4}-\d\d-\d\d$/.test(it.dd || '')){ const [y, m, d] = it.dd.split('-').map(Number), x = new Date(y, m - 1, d); return x < tmr ? tmr : x; } return new Date(r.year, r.month - 1, r.day + 5); }   // Floranow's delivery date + 1 day
+function deliverDate(it){ const r = ryNow(), tmr = new Date(r.year, r.month - 1, r.day + 1); if(it && /^\d{4}-\d\d-\d\d$/.test(it.dd || '')){ const [y, m, d] = it.dd.split('-').map(Number); let sh = 0; try { const u = new Date(new Date(DATA.updated).getTime() + 3 * 36e5); sh = Math.max(0, Math.round((Date.UTC(r.year, r.month - 1, r.day) - Date.UTC(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate())) / 864e5)); } catch(e){} const x = new Date(y, m - 1, d + sh); return x < tmr ? tmr : x; } return new Date(r.year, r.month - 1, r.day + 5); }   // Floranow's delivery date + 1 day
 function nlDay(dt){ try { return new Intl.DateTimeFormat('en-GB', { weekday:'long', day:'numeric', month:'long' }).format(dt); } catch(e){ return iso(dt); } }
 function nlWhen(){ let max = null; try { lines().forEach(({it}) => { const d = deliverDate(it); if(!max || d > max) max = d; }); } catch(e){} return max ? 'طلبك يوصلك ' + nlDay(max) : 'يوصلك خلال 3 إلى 5 أيام'; }
 function nlTag(it){ return 'Arrives ' + nlDay(deliverDate(it)); }
