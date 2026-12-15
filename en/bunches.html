@@ -2080,5 +2080,6 @@ beacon('visit', { ref: (document.referrer || '').slice(0, 120) });
 (function(){ var f = document.querySelector('.fab'), t; if(!f) return; addEventListener('scroll', function(){ f.classList.add('away'); clearTimeout(t); t = setTimeout(function(){ f.classList.remove('away'); }, 900); }, { passive: true }); })();</script>
 <script>(function(){ var f = document.querySelector('.fab'); if(!f) return; var low = function(){ return innerHeight < 720 && scrollY < 160; };   // small phones: the help button waits until the first screen is scrolled, so it never covers the hero buttons
   f.classList.toggle('top', low()); addEventListener('scroll', function(){ f.classList.toggle('top', low()); }, { passive: true }); })();</script>
+<script src="/wh-agent.js?v=1" defer></script>
 </body>
 </html>
