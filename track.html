@@ -339,6 +339,7 @@ function render(j){
   $('#out').innerHTML = `<div class="tk">
     <p class="sub">${j.first ? 'أهلاً ' + esc(j.first) + ' · ' : ''}${esc(KIND[j.kind] || '')}</p>
     <h1>طلبك رقم <span class="latin num">${esc(j.id)}</span></h1>
+    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin:12px 0;border-color:#E9C46A;background:#FFF9EC">⚡ <b>المستلم حدد موقعه (${j.xq.km} كم بالطريق)</b><br>رسوم التوصيل السريع <b>${moneyH(j.xq.amt)}</b><br>ادفعها قبل الساعة ${xfTime(j.xq.until)} ويطلع طلبك سريع، وإذا ما اندفعت يوصل مجدول بدون رسوم.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">ادفع رسوم السريع · ${moneyH(j.xq.amt)}</button></div>` : ''}
     <div class="card">
       <div class="state${off ? ' off' : ''}"><span class="dot"></span>${head}</div>
       ${off ? `<p class="sub" style="margin-top:10px">${j.refund && j.refund.a > 0 ? (j.refund.r >= j.refund.a - 0.01 ? 'رجّعنا لك المبلغ كامل ' + moneyH(j.refund.r) + '. يوصل حسابك عادة خلال 3 إلى 14 يوم عمل حسب البنك.' : j.refund.r > 0 ? 'رجّعنا لك ' + moneyH(j.refund.r) + ' من ' + moneyH(j.refund.a) + '.' : 'نراجع استرجاع المبلغ ونحدّث هالصفحة أول ما يتم.') : j.refund && j.refund.tm ? 'الطلب ملغي، وتمارا تلغي خطة الدفع وترجّع لك القسط اللي دفعته.' : 'الطلب ملغي، وما انخصم منك شي.'} ${j.biz && j.biz.wa ? `<a href="${wa(j.biz.wa, 'السلام عليكم، سؤال عن الطلب الملغي ' + j.id)}" target="_blank" rel="noopener">سؤال؟</a>` : ''}</p>`
@@ -407,7 +408,6 @@ function render(j){
       <button class="btn" type="button" id="cpnApply">تطبيق</button></div>
       <p class="sub" id="cpnMsg" style="margin:7px 0 0"></p></div>` : ''}
     ${j.cpn ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ تم تطبيق كود الخصم <b dir="ltr">${esc(j.cpn)}</b>${j.cpd ? ' · وفّرت ' + moneyH(j.cpd) : ''}</p>` : ''}
-    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin-top:12px;border-color:#E9C46A;background:#FFF9EC">⚡ <b>المستلم حدد موقعه (${j.xq.km} كم بالطريق)</b><br>رسوم التوصيل السريع <b>${moneyH(j.xq.amt)}</b><br>ادفعها قبل الساعة ${xfTime(j.xq.until)} ويطلع طلبك سريع، وإذا ما اندفعت يوصل مجدول بدون رسوم.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">ادفع رسوم السريع · ${moneyH(j.xq.amt)}</button></div>` : ''}
     ${j.xpend ? `<p class="sub" style="margin-top:12px">⚡ رسوم السريع تتحدد بعد ما يحدد المستلم موقعه، وتدفعها من هنا.</p>` : ''}
     ${j.xpaid ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ اندفعت رسوم التوصيل السريع: ${moneyH(j.xpaid)}.</p>` : ''}
     ${j.xconv ? `<p class="sub" style="margin-top:12px">🗓 ما اندفعت رسوم السريع، فصار التوصيل مجدول بدون رسوم: ${esc(fmtDay(j.xconv.day))} · ${esc(j.xconv.slot)}</p>` : ''}
