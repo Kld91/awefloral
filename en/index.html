@@ -1428,13 +1428,15 @@ const optSet = u => u && u.startsWith(OPT_HOST) ? [360, 720, 1080].map(w => `${o
 const own = u => !!u && u.startsWith(IMGP) && /-1\.webp(\?v=\d+)?$/.test(u);
 const ownSmall = u => u.replace(/-1\.webp(\?v=\d+)?$/, '-1s.webp$1');
 const ownSet = u => own(u) ? `${ownSmall(u)} 480w, ${u} 1200w` : '';
+const FITBG = {"g96390106":["#dcbea9","#e2c5b0"],"g97407053":["#ddc0a9","#e0c4ae"],"g99389280":["#dcc0ac","#dec1ad"],"g97707242":["#ddc1a9","#ddc2ab"],"g93577299":["#ddbfa9","#dec1ab"],"g98843111":["#dbbea9","#ddc2ad"],"g91766340":["#d9bba6","#dbbeab"],"g93514622":["#dcbea7","#e0c4ad"],"g97026359":["#dabea9","#e0c4b0"],"g99633925":["#dfc1a9","#e0c3ad"],"g92386258":["#dbc0a4","#ddc3a8"],"g93693037":["#dabfa4","#d5ba9f"],"g94883629":["#d2b69b","#d5b79b"],"g95967859":["#d7bda0","#dcc1a3"],"g95774241":["#d9bea0","#dcc1a4"],"g92175086":["#d7bea6","#dcc4ac"],"g99173785":["#d3b79e","#d4b79f"],"g94673746":["#ddc1a5","#d9bea1"],"g91106755":["#dcbfa2","#d8bc9f"],"g97494129":["#d5b699","#dcc0a3"],"g93613641":["#d1b399","#ccab92"]};   // studio photos (4:3): shown whole in square cards, the bands above and below in the photo's own backdrop colours
 function artHTML(pid, ck, cls, eager, wide){   // wide: full-width spot (hero), always the 1200px photo
   const p = PRODUCTS[pid];
   ck = ck || (p.colors ? p.colors[0] : '');
   const src = (p.img && p.img[ck]) || p.image;
   const alt = p.name + (p.colors ? ' – ' + colorOf(ck).name : '');
   const big = eager || wide || cls === 'p-art', set = optSet(src) || ownSet(src);
-  if(src) return `<img class="${cls}" src="${esc(own(src) ? (big ? src : ownSmall(src)) : opt(src, big ? 720 : 360))}"${set ? ` srcset="${esc(set)}" sizes="${big ? '(max-width:480px) 100vw, 480px' : '(max-width:480px) 34vw, 160px'}"` : ''} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="object-fit:cover" data-art="${p.art}" data-color="${ck}" data-orig="${esc(src)}" onerror="artFail(this)">`;
+  const fb = FITBG[pid] && (cls === 'art') ? ` style="object-fit:contain;background:linear-gradient(${FITBG[pid][0]},${FITBG[pid][1]})"` : '';
+  if(src) return `<img class="${cls}"${fb} src="${esc(own(src) ? (big ? src : ownSmall(src)) : opt(src, big ? 720 : 360))}"${set ? ` srcset="${esc(set)}" sizes="${big ? '(max-width:480px) 100vw, 480px' : '(max-width:480px) 34vw, 160px'}"` : ''} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="object-fit:cover" data-art="${p.art}" data-color="${ck}" data-orig="${esc(src)}" onerror="artFail(this)">`;
   return `<canvas class="${cls}" data-art="${p.art}" data-color="${ck}" role="img" aria-label="${esc(alt)}"></canvas>`;
 }
 function artFail(img){
