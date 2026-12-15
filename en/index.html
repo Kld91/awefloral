@@ -1461,8 +1461,9 @@ const FG_IN = {"baby":["spray-rose","eucalyptus"],"lily":["lily"],"g7480694":["r
 const fgIn = pid => (FG_IN[pid] || []).length ? `<div class="fg-in"><b>Flowers in it</b><div>${FG_IN[pid].map(k => `<a href="/en/flowers/${k}.html"><img src="${FG[k].i}" alt="" width="44" height="44" loading="lazy"><span>${FG[k].n}<small>${FG[k].m}</small></span></a>`).join('')}</div></div>` : '';
 /* new products: a 'new' tag on their cards, first in the default sort, their own section on the home page and its own chip,
    for NEW_DAYS days from the date given here */
-const NEW_AT = { g92673862:'2026-11-19', g95427150:'2026-11-19', g91561001:'2026-11-19', g94435026:'2026-11-19', g94038167:'2026-11-19', g91815965:'2026-11-19', g92804808:'2026-11-19', g91465441:'2026-11-19', g94692623:'2026-11-19', g98205889:'2026-11-19', g97099680:'2026-11-19', g97974183:'2026-11-19', g93471089:'2026-11-18', g95240080:'2026-11-18', g96467797:'2026-11-18', g94310385:'2026-11-18', g95034811:'2026-11-18', g94240186:'2026-11-18', g92930429:'2026-11-18', g95904399:'2026-11-18', g93184388:'2026-11-05', g93735293:'2026-11-05', g95312492:'2026-11-05', g96184401:'2026-11-05', g96735302:'2026-11-05', g96312511:'2026-11-05' };
+const NEW_AT = { g99173785:'2026-12-15', g92386258:'2026-12-15', g93693037:'2026-12-15', g94883629:'2026-12-15', g95967859:'2026-12-15', g95774241:'2026-12-15', g92175086:'2026-12-15', g94673746:'2026-12-15', g91106755:'2026-12-15', g92673862:'2026-11-19', g95427150:'2026-11-19', g91561001:'2026-11-19', g94435026:'2026-11-19', g94038167:'2026-11-19', g91815965:'2026-11-19', g92804808:'2026-11-19', g91465441:'2026-11-19', g94692623:'2026-11-19', g98205889:'2026-11-19', g97099680:'2026-11-19', g97974183:'2026-11-19', g93471089:'2026-11-18', g95240080:'2026-11-18', g96467797:'2026-11-18', g94310385:'2026-11-18', g95034811:'2026-11-18', g94240186:'2026-11-18', g92930429:'2026-11-18', g95904399:'2026-11-18', g93184388:'2026-11-05', g93735293:'2026-11-05', g95312492:'2026-11-05', g96184401:'2026-11-05', g96735302:'2026-11-05', g96312511:'2026-11-05' };
 const NEW_DAYS = 30;
+const isFresh = p => !!(p && NEW_AT[p.id] && (Date.now() - Date.parse(NEW_AT[p.id] + 'T00:00:00+03:00')) < 7 * 864e5);   // newest additions lead «مختاراتنا» for a week (Khalid, 15 Dec 2026)
 const isNew = p => !!(p && NEW_AT[p.id] && (Date.now() - Date.parse(NEW_AT[p.id] + 'T00:00:00+03:00')) < NEW_DAYS * 864e5);
 const CATS = [
   { k:'all', name:'All products', t: () => true },
@@ -1490,7 +1491,7 @@ const HOT = ['g91093565', 'g12617755', 'g7480697', 'g13171797', 'g22347332', 'g7
 const hot = p => { const i = HOT.indexOf(p.id); return i < 0 ? 99 : i; };
 function sortList(a, how){
   const pos = new Map(ALL().map((p,i) => [p.id, i]));
-  const by = { pick:(x,y) => rank(x) - rank(y) || hot(x) - hot(y) || isNew(y) - isNew(x) || pos.get(x.id) - pos.get(y.id), low:(x,y) => x.price - y.price || rank(x) - rank(y), high:(x,y) => y.price - x.price || rank(x) - rank(y) }[how] || (() => 0);
+  const by = { pick:(x,y) => isFresh(y) - isFresh(x) || rank(x) - rank(y) || hot(x) - hot(y) || isNew(y) - isNew(x) || pos.get(x.id) - pos.get(y.id), low:(x,y) => x.price - y.price || rank(x) - rank(y), high:(x,y) => y.price - x.price || rank(x) - rank(y) }[how] || (() => 0);
   return a.slice().sort(by);
 }
 function shortSpec(p){
