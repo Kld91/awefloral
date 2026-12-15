@@ -36,9 +36,8 @@ for g in GIFTS:
     else:
         m = re.search(r'(?:الارتفاع|المقاس)\s*(\d+)\s*(?:سم)?\s*(?:والعرض|في|×)\s*(\d+)', g.get('d', ''))
         if m: parts.append(f"المقاس {m.group(1)} × {m.group(2)} سم تقريباً")
-    ct = contents(str(g['id'])) or contents('n:' + (g.get('en') or '').strip().lower())
-    if ct: parts.append('فيها: ' + ct)
-    elif sp and sp[2]: parts.append(f"{sp[2]} {sp[3]} {sp[5]}".strip())
+    # the florist's recipe stays internal (Khalid, 15 Dec): the assistants say only what the product page shows
+    if sp and sp[2]: parts.append(f"{sp[2]} {sp[3]} {sp[5]}".strip())
     new.append({'id': pid, 'name': g.get('ar') or o.get('name', ''), 'price': g.get('p'), 'cat': g.get('c') or o.get('cat', ''),
                 'ck': o.get('ck', []), 'colors': o.get('colors', []), 'spec': ' · '.join(parts) or o.get('spec', ''), 'desc': g.get('d', '')})
 keep = [p for p in old if not str(p['id']).startswith('g')]   # colour products (baby, lily…) are built elsewhere
