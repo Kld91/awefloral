@@ -1683,7 +1683,7 @@ const MIN_ORDER = 0;
 const minLeft = () => MIN_ORDER > 0 && lines().length ? Math.max(0, Math.round((MIN_ORDER - preGc()) * 100) / 100) : 0;
 const minMsg = () => `Add ${fmtN(minLeft())} SAR more to reach the minimum order (${fmtN(MIN_ORDER)} SAR incl. VAT)`;
 function minBlock(){ if(!minLeft()) return false; toast(minMsg(), 3200); const b = document.querySelector('#minWarn'); if(b) b.scrollIntoView({ block:'center', behavior:'smooth' }); return true; }
-function syncCart(){
+function syncCart(){ try { paintPromise(); } catch(e){}
   const L = lines(), n = L.length;
   $('#badge').hidden = !n; $('#badge').textContent = n;
   $('#cartbar').hidden = !n;
@@ -1701,7 +1701,7 @@ function paintCartAcct(){
   const on = !!store.get('awe_acct'); box.classList.toggle('on', on);
   box.innerHTML = on ? '✓ This order will be saved to your account' : 'Have an account? <a href="/en/#/orders">Sign in</a> so this order is saved and shows on any device.';
 }
-function renderCart(){
+function renderCart(){ try { paintPromise(); } catch(e){}
   paintCartAcct();
   const L = lines();
   if(!L.length){ $('#cLines').innerHTML = '<p class="empty">Your order is empty.</p>'; $('#cForm').hidden = true; $('#cFoot').hidden = true; return; }
