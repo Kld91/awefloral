@@ -4,8 +4,8 @@
 (function(){
   if (window.__whAgent) return; window.__whAgent = 1;
   const EN = document.documentElement.lang === 'en';
-  const T = EN ? { btn:'Order assistant', title:'Order assistant', ph:'e.g. white flowers for a wedding, budget 500', send:'Send', add:'Add', added:'Added ✓', hi:'Hi! Tell me what you need (type, colour, quantity, budget, or the day you need it) and I will pick from what is available, with the delivery date of each item.', err:'Something went wrong, try again or message us on WhatsApp 0539804321', wait:'Thinking…', per:'each', min:'min' }
-                 : { btn:'مساعد الطلب', title:'مساعد الطلب', ph:'مثلاً: ورد أبيض لعرس بميزانية 500', send:'إرسال', add:'أضف', added:'أُضيف ✓', hi:'هلا! قل لي وش تحتاج (النوع، اللون، الكمية، الميزانية، أو اليوم اللي تبيه فيه) وأختار لك من المتوفر، مع تاريخ توصيل كل صنف.', err:'صار خلل، جرّب مرة ثانية أو راسلنا على الواتساب 0539804321', wait:'لحظة…', per:'للحبة', min:'أقل كمية' };
+  const T = EN ? { btn:'Order assistant', cta:'Not sure what to pick? Ask the order assistant', title:'Order assistant', ph:'e.g. white flowers for a wedding, budget 500', send:'Send', add:'Add', added:'Added ✓', hi:'Hi! Tell me what you need (type, colour, quantity, budget, or the day you need it) and I will pick from what is available, with the delivery date of each item.', err:'Something went wrong, try again or message us on WhatsApp 0539804321', wait:'Thinking…', per:'each', min:'min' }
+                 : { btn:'مساعد الطلب', cta:'محتار وش تختار؟ اسأل مساعد الطلب', title:'مساعد الطلب', ph:'مثلاً: ورد أبيض لعرس بميزانية 500', send:'إرسال', add:'أضف', added:'أُضيف ✓', hi:'هلا! قل لي وش تحتاج (النوع، اللون، الكمية، الميزانية، أو اليوم اللي تبيه فيه) وأختار لك من المتوفر، مع تاريخ توصيل كل صنف.', err:'صار خلل، جرّب مرة ثانية أو راسلنا على الواتساب 0539804321', wait:'لحظة…', per:'للحبة', min:'أقل كمية' };
   const URL_ = 'https://www.awefloral.com/card/askw';
   /* the page's own top-level names (classic-script globals, so let/const are visible here too) */
   const G = {
@@ -50,7 +50,8 @@
   let M = []; try { M = JSON.parse(sessionStorage.getItem('wh_agent_m') || '[]'); if (!Array.isArray(M)) M = []; } catch(e){ M = []; }
   const save = () => { try { sessionStorage.setItem('wh_agent_m', JSON.stringify(M.slice(-20))); } catch(e){} };
 
-  const css = `.wha-b{position:fixed;inset-inline-start:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:11px 16px;background:#2E3350;color:#fff;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:flex;gap:8px;align-items:center}
+  const css = `.wha-b{display:flex;gap:8px;align-items:center;justify-content:center;box-sizing:border-box;width:calc(100% - 2 * var(--gut, 16px));margin:10px var(--gut, 16px) 4px;border:1px solid #2E3350;border-radius:12px;padding:11px 14px;background:#F4F4F8;color:#2E3350;font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.wha-b.fl{position:fixed;inset-inline-end:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:auto;margin:0;background:#2E3350;color:#fff;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .wha-b svg{width:18px;height:18px}
 .wha-p{position:fixed;inset:auto 0 0 0;margin-inline:auto;width:min(460px,100%);height:min(78vh,640px);z-index:60;background:var(--paper,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;font-family:inherit}
 .wha-p[hidden]{display:none}
@@ -73,10 +74,12 @@
 .wha-f button{border:0;border-radius:10px;padding:0 16px;background:#2E3350;color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wha-b';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>' + escH(T.btn);
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>' + escH(T.cta);
   const P = document.createElement('div'); P.className = 'wha-p'; P.hidden = true; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', T.title);
   P.innerHTML = `<div class="wha-h"><span>${escH(T.title)}</span><button type="button" aria-label="close">×</button></div><div class="wha-l"></div><form class="wha-f"><input type="text" maxlength="500" placeholder="${escH(T.ph)}" aria-label="${escH(T.ph)}"><button type="submit">${escH(T.send)}</button></form>`;
-  document.body.append(btn, P);
+  const anchor = document.getElementById('filters');   // under the search and filter chips, so it never covers an item or its date
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor.nextSibling); else { btn.classList.add('fl'); document.body.appendChild(btn); }
+  document.body.appendChild(P);
   const L = P.querySelector('.wha-l'), F = P.querySelector('form'), I = P.querySelector('input');
   const imgOf = it => { const i = String(it.i || ''); if (!i) return ''; const f = g('SM'); try { return f ? f(i) : ''; } catch(e){ return ''; } };
   function bubble(r, t){ const d = document.createElement('div'); d.className = 'wha-m ' + r; d.textContent = t; L.appendChild(d); L.scrollTop = L.scrollHeight; return d; }
@@ -111,7 +114,7 @@
     } catch(e){ w.textContent = T.err; }
     busy = false;
   }
-  btn.addEventListener('click', () => { P.hidden = false; btn.hidden = true; if (!L.childNodes.length) paint(); setTimeout(() => I.focus(), 50); try { g('beacon') && g('beacon')('agent_open', {}); } catch(e){} });
-  P.querySelector('.wha-h button').addEventListener('click', () => { P.hidden = true; btn.hidden = false; });
+  btn.addEventListener('click', () => { P.hidden = false; if (!L.childNodes.length) paint(); setTimeout(() => I.focus(), 50); try { g('beacon') && g('beacon')('agent_open', {}); } catch(e){} });
+  P.querySelector('.wha-h button').addEventListener('click', () => { P.hidden = true; });
   F.addEventListener('submit', e => { e.preventDefault(); const v = I.value; I.value = ''; send(v); });
 })();
