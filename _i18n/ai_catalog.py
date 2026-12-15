@@ -39,7 +39,7 @@ for g in GIFTS:
     # the florist's recipe stays internal (Khalid, 15 Dec): the assistants say only what the product page shows
     if sp and sp[2]: parts.append(f"{sp[2]} {sp[3]} {sp[5]}".strip())
     new.append({'id': pid, 'name': g.get('ar') or o.get('name', ''), 'price': g.get('p'), 'cat': g.get('c') or o.get('cat', ''),
-                'ck': o.get('ck', []), 'colors': o.get('colors', []), 'spec': ' · '.join(parts) or o.get('spec', ''), 'desc': g.get('d', '')})
+                'ck': o.get('ck', []), 'colors': o.get('colors', []), 'spec': ' · '.join(parts) or re.sub(r'\s*·?\s*فيها:.*$', '', o.get('spec', '')), 'desc': g.get('d', '')})
 keep = [p for p in old if not str(p['id']).startswith('g')]   # colour products (baby, lily…) are built elsewhere
 out = keep + new
 txt = json.dumps(out, ensure_ascii=False, indent=1)
