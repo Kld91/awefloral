@@ -3306,6 +3306,7 @@ $('#payBtn').addEventListener('click', async () => {
 });
 function payFail(code, j){
   j = j || {};
+  if(code === 'tap' && (String(j.code) === '2108' || /access denied/i.test(j.msg || ''))) code = 'tap_down';   // Tap refuses our account, not this customer: offer Tamara instead of «check your phone number» (15 Dec 2026)
   payReset();
   // the same phone paid for the same product in the last 30 minutes: make sure before a second payment (customers who thought the first one failed paid twice)
   if(code === 'dup'){ const en = document.documentElement.lang === 'en', mn = Math.max(1, +j.mins || 1);
