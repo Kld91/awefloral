@@ -871,6 +871,7 @@ html[lang="en"] .ft-logo::after{display:none}
           </div>
           <button type="button" class="optlink" id="optMore">+ اسم المستلم · هدية سرية <small>(اختياري)</small></button>
           <label class="check optx" for="fAnon"><span><input type="checkbox" id="fAnon"> هدية سرية: لا تذكرون اسمي ولا رقمي للمستلم</span></label>
+          <div class="field" id="sNameF"><label for="fSName">اسمك اللي نبلغ فيه المستلم إن الهدية منك</label><input type="text" id="fSName" maxlength="40" placeholder="مثل: سارة، أو أختك نورة (اختياري)"></div>
           <div class="seg">
             <label><input type="radio" name="addr" id="addrKnown" value="known" checked> أعرف العنوان</label>
             <label><input type="radio" name="addr" id="addrUnknown" value="unknown"> نتواصل مع المستلم</label>
@@ -2357,6 +2358,7 @@ function dateLabel(iso){
     if(DRAFT.occ && (OCCASIONS.some(o => o.k === DRAFT.occ) || DRAFT.occ === 'plain' || DRAFT.occ === 'none')) $('#fOcc').value = DRAFT.occ;
     if(DRAFT.remind) $('#fRemind').checked = true;
     if(DRAFT.anon && $('#fAnon')) $('#fAnon').checked = true;
+    try { const sf = () => { const f = $('#sNameF'); if(f) f.hidden = !!($('#fAnon') && $('#fAnon').checked); }; $('#fAnon') && $('#fAnon').addEventListener('change', sf); sf(); } catch(e){}
     if(DRAFT.pay && $('#' + DRAFT.pay)) $('#' + DRAFT.pay).checked = true;
     paintSlots();
   }
@@ -3177,7 +3179,7 @@ function orderDataBase(msg, pay){
   return {
     id: ORDER_ID, tok: ORDER_TOK, kind:'gift', name: $('#fName').value.trim(), phone: val('fPhone'), total: Math.round(cartTotal()*100)/100,
     date: expOn() ? ryToday() : $('#fDate').value, slot: expOn() ? 'توصيل سريع' : $('#fSlot').value, exp: expOn() ? 1 : undefined, xf: expOn() ? expFee() : undefined, sf: expOn() ? undefined : smallFee(), area: who() === 'gift' && !addrKnown() ? 'ما يعرف العنوان' : [val('fAddr'), mapLink()].filter(Boolean).join(' · '),
-    gift: who() === 'gift', anon: who() === 'gift' && $('#fAnon').checked ? 1 : undefined, rname: val('fRName'), rphone: val('fRPhone'), occ: occ ? occ.name : $('#fOcc').value === 'plain' ? 'كرت سادة' : '', remind: !!(occ && $('#fRemind').checked),
+    gift: who() === 'gift', anon: who() === 'gift' && $('#fAnon').checked ? 1 : undefined, sname: who() === 'gift' && !$('#fAnon').checked ? val('fSName') : '', rname: val('fRName'), rphone: val('fRPhone'), occ: occ ? occ.name : $('#fOcc').value === 'plain' ? 'كرت سادة' : '', remind: !!(occ && $('#fRemind').checked),
     pay, cpn: offerPick().code || undefined, bv: bvOf(), gc: gcPart() ? GC.code : undefined, gcu: gcPart() || undefined, cimg: ownCard() ? CIMG.id : undefined, cfin: ownCard() && CIMG.msg ? 1 : undefined, items: cart.map(i => ({ code: PRODUCTS[i.pid].code || i.pid, fid: PRODUCTS[i.pid].colors && i.color ? photoKey(i.pid, i.color) : String(PRODUCTS[i.pid].code || i.pid), n: itemName(i) + (i.food ? ' + ' + FOOD.name : ''), q: i.qty, p: unitPrice(i), img: itemPhoto(i) })), msg };
 }
 
