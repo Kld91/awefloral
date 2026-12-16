@@ -71,6 +71,8 @@ async function buy(label, pick) {
     await p.evaluate(() => { const s = $('#fSlot'), o = [...s.options].find(x => !x.disabled && x.value); if (o) { s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); } });
     // the address sits on step 2 of the 3-step checkout (hidden on step 1), so set it like typing rather than p.fill on a hidden field
     await p.evaluate(() => { const a = $('#fAddr'); if (a) { a.value = 'حي الرمال، شارع تجربة'; a.dispatchEvent(new Event('input', { bubbles: true })); a.dispatchEvent(new Event('change', { bubbles: true })); } });
+    // an order for yourself needs the map spot (Khalid, 14 Dec 2026): drop a pin like a customer does (Al-Rimal)
+    await p.evaluate(() => { if (window.MapPick && MapPick.set && !MapPick.link()) MapPick.set({ lat: 24.8607, lng: 46.8214 }); });
     await p.waitForTimeout(400);
     const errs = await p.evaluate(() => validate(false));
     if (Object.keys(errs).length) throw new Error('النموذج ما قبل: ' + Object.values(errs)[0]);
