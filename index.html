@@ -2603,6 +2603,7 @@ $('#checkout').addEventListener('input', refresh);
   }
 }
 $('#checkout').addEventListener('change', refresh);
+$('#checkout').addEventListener('change', e => { if(e.target && e.target.id === 'fAnon'){ const f = $('#sNameF'); if(f) f.hidden = e.target.checked; } });
 $('#checkout').addEventListener('submit', e => e.preventDefault());
 
 /* ---------- «متى يوصل؟»: Today / Tomorrow / Other day. The hidden #fDate and #fSlot stay the source of truth; a chip tap is the customer's pick. ---------- */
