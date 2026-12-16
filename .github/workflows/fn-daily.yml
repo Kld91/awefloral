@@ -1,0 +1,54 @@
+name: holland floranow daily
+# Every morning the dashboard worker signs in to Floranow, pulls the full list (delivery dates, prices, stock),
+# builds the Holland items and calls this job. It writes holland.json and en/holland.json.
+# 7:30 am Riyadh as a fallback in case the call from the worker did not arrive.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: feed-avail
+  cancel-in-progress: false
+jobs:
+  floranow:
+    env:
+      TZ: Asia/Riyadh
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and write
+        id: w
+        run: |
+          curl -sf -m 120 https://awe-dashboard.le77en.workers.dev/fn/holland -o /tmp/fn.json
+          python3 - <<'PY'
+          import json, datetime, sys
+          N = json.load(open('/tmp/fn.json', encoding='utf-8'))
+          today = datetime.date.today().isoformat()
+          if N.get('day') != today or len(N.get('items') or []) < 500:
+              print('not ready', N.get('day'), len(N.get('items') or [])); sys.exit(0)
+          B = json.load(open('holland.json', encoding='utf-8'))
+          B['items'] = N['items']; B['updated'] = N['updated']; B['source'] = 'floranow'
+          json.dump(B, open('holland.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          open('/tmp/ok', 'w').write('1'); print('items', len(N['items']))
+          PY
+          if [ -f /tmp/ok ]; then python3 _i18n/build_en.py . | tail -1; echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Save
+        if: steps.w.outputs.changed == '1'
+        run: |
+          git config user.name "awe-feed"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holland.json en/holland.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "Holland daily Floranow (dates, prices, stock)"
+          git checkout -- .
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          curl -s -o /dev/null -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

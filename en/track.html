@@ -339,6 +339,7 @@ function render(j){
   $('#out').innerHTML = `<div class="tk">
     <p class="sub">${j.first ? 'Hi ' + esc(j.first) + ' · ' : ''}${esc(KIND[j.kind] || '')}</p>
     <h1>Your order <span class="latin num">${esc(j.id)}</span></h1>
+    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin:12px 0;border-color:#E9C46A;background:#FFF9EC">⚡ <b>The recipient set their location (${j.xq.km} km by road)</b><br>The express fee is <b>${moneyH(j.xq.amt)}</b>. Pay it before ${xfTime(j.xq.until)} and your order goes out express; if it isn't paid, it is delivered scheduled at no fee.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">Pay the express fee · ${moneyH(j.xq.amt)}</button></div>` : ''}
     <div class="card">
       <div class="state${off ? ' off' : ''}"><span class="dot"></span>${head}</div>
       ${off ? `<p class="sub" style="margin-top:10px">${j.refund && j.refund.a > 0 ? (j.refund.r >= j.refund.a - 0.01 ? 'We refunded the full amount ' + moneyH(j.refund.r) + '. It usually reaches your account within 3 to 14 business days, depending on your bank.' : j.refund.r > 0 ? 'We refunded ' + moneyH(j.refund.r) + ' from ' + moneyH(j.refund.a) + '.' : 'We’re reviewing the refund and will update this page once it’s done.') : j.refund && j.refund.tm ? 'The order is cancelled. Tamara cancels the payment plan and refunds the instalment you paid.' : 'The order is cancelled and nothing was charged.'} ${j.biz && j.biz.wa ? `<a href="${wa(j.biz.wa, 'Hello, a question about my cancelled order ' + j.id)}" target="_blank" rel="noopener">Question?</a>` : ''}</p>`
@@ -407,7 +408,6 @@ function render(j){
       <button class="btn" type="button" id="cpnApply">Apply</button></div>
       <p class="sub" id="cpnMsg" style="margin:7px 0 0"></p></div>` : ''}
     ${j.cpn ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ Discount code applied <b dir="ltr">${esc(j.cpn)}</b>${j.cpd ? ' · you saved ' + moneyH(j.cpd) : ''}</p>` : ''}
-    ${j.xq && !j.xq.late ? `<div class="card" id="xfBox" style="margin-top:12px;border-color:#E9C46A;background:#FFF9EC">⚡ <b>The recipient set their location (${j.xq.km} km by road)</b><br>The express fee is <b>${moneyH(j.xq.amt)}</b>. Pay it before ${xfTime(j.xq.until)} and your order goes out express; if it isn't paid, it is delivered scheduled at no fee.<br><button class="btn primary" type="button" id="xfPay" style="margin-top:8px">Pay the express fee · ${moneyH(j.xq.amt)}</button></div>` : ''}
     ${j.xpend ? `<p class="sub" style="margin-top:12px">⚡ The express fee is set once the recipient shares their location, and you can pay it here.</p>` : ''}
     ${j.xpaid ? `<p class="sub" style="margin-top:12px;color:#1d7a4b">✓ Express fee paid: ${moneyH(j.xpaid)}.</p>` : ''}
     ${j.xconv ? `<p class="sub" style="margin-top:12px">🗓 The express fee wasn't paid, so delivery is scheduled at no fee: ${esc(fmtDay(j.xconv.day))} · ${esc(j.xconv.slot)}</p>` : ''}
