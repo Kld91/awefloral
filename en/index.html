@@ -2203,11 +2203,13 @@ var NEAR = null, PIN_AUTO = false; try { NEAR = JSON.parse(sessionStorage.getIte
 function nearFind(quiet, ask){ if(!navigator.geolocation){ if(!quiet && window.MapPick && MapPick.open) MapPick.open(); return; }
   $$('[data-xpline]').forEach(el => { if(!quiet || ask) el.innerHTML = 'Finding your location…'; });
   navigator.geolocation.getCurrentPosition(p => { NEAR = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; try { sessionStorage.setItem('awe_near', JSON.stringify(NEAR)); } catch(e){}
-      if(ask && !expGeo() && who() !== 'gift' && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+      if(!expGeo() && who() === 'self' && !sgOnly() && window.MapPick && MapPick.set && !mapLink()){ PIN_AUTO = true; MapPick.set(NEAR); }
       if(DLV.m === 'exp') dlvToCart();   // an order for themselves: their spot becomes the pin, shown in the cart to check or change
       paintXp(); },
     () => { paintXp(); if(ask){ const x = document.querySelector('#xpAsk [data-xpline]'); if(x) x.innerHTML = 'We couldn’t get your location. Pin it on the map in the cart and we’ll tell you.'; }
       if(!quiet && window.MapPick && MapPick.open) MapPick.open(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }); }
+// an order for themselves: their location from the visit becomes the pin straight away (not only at 'next'); no location yet → ask now (Khalid, 17 Dec 2026)
+function nearPin(){ try { if(sgOnly() || who() !== 'self' || mapLink() || !window.MapPick || !MapPick.set) return; if(NEAR){ PIN_AUTO = true; MapPick.set(NEAR); } else nearFind(true, true); } catch(e){} }
 // visitors who already allowed location for this site get the answer without tapping anything
 try { if(!NEAR && navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then(r => { if(r.state === 'granted') nearFind(true); }).catch(() => {}); } catch(e){}
 // take the visitor's location as soon as they open the site, once per visit; an order for themselves uses it as the map pin, shown to check or change (Khalid, 16 Dec 2026)
@@ -2603,6 +2605,7 @@ $('#checkout').addEventListener('input', refresh);
   }
 }
 $('#checkout').addEventListener('change', refresh);
+$('#checkout').addEventListener('change', e => { if(e.target && e.target.name === 'who') setTimeout(nearPin, 0); });
 $('#checkout').addEventListener('change', e => { if(e.target && e.target.id === 'fAnon'){ const f = $('#sNameF'); if(f) f.hidden = e.target.checked; } });
 $('#checkout').addEventListener('submit', e => e.preventDefault());
 
@@ -3236,7 +3239,7 @@ let paying = false;
 function payReset(){ paying = false; const b = $('#payBtn'); b.disabled = false; b.textContent = $('#payTamara').checked ? 'Pay with Tamara' : 'Pay now'; }
 /* ---------- checkout steps: 1 who · 2 delivery · 3 card & pay (the form, its checks and the payment stay as they were) ---------- */
 var STEP = 1; const STEP_ERRS = { 1: ['eRPhone'], 2: ['eDate', 'eAddr'], 3: ['ePhone', 'eName', 'eBv'] };   // the phone is asked on the last step: asking it first sent browsers away (Khalid, 6 Dec 2026)
-function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
+function setStep(n){ if(n === 2) setTimeout(nearPin, 0); STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
   $$('#cstep .bars i').forEach((b, i) => b.classList.toggle('on', i < n)); $$('#cstep .lbls span').forEach((b, i) => b.classList.toggle('on', i === n - 1));
   $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'Next: delivery' : 'Next: card & pay';
   const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
