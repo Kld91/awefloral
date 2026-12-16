@@ -308,7 +308,7 @@ s = ad_hero(s, 'ورد هولندي بالجملة', 'بالربطة الكام�
 s = s.replace('<a href="holland-small.html">تبي كمية صغيرة؟</a></p>', '<a href="holland-small.html">تبي كمية صغيرة؟</a> · <a href="accessories.html">إكسسوارات المنسّقين</a></p>', 1)
 # Floranow mode (13 Dec 2026, Khalid): items come from Floranow, ordered after payment and delivered in 2–4 days;
 # no minimum order and no weekly pre-order wording anywhere. The manager keeps a private preview link (?peek) for closed pages.
-ETA = 'يوصلك خلال 3 إلى 5 أيام · توصيل مجاني داخل الرياض'
+ETA = 'تاريخ التوصيل مكتوب على كل صنف · توصيل مجاني داخل الرياض'
 PEEK_KEY = open(os.path.join(R, '_i18n', 'peek.key')).read().strip() if os.path.exists(os.path.join(R, '_i18n', 'peek.key')) else ''
 def fn_mode(h):
     rep = [("function deliverDate(it){ return nlShip().recv; }", "function deliverDate(it){ const r = ryNow(); return new Date(r.year, r.month - 1, r.day + 4); }"),
