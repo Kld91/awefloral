@@ -2209,6 +2209,8 @@ function nearFind(quiet, ask){ if(!navigator.geolocation){ if(!quiet && window.M
       if(!quiet && window.MapPick && MapPick.open) MapPick.open(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }); }
 // visitors who already allowed location for this site get the answer without tapping anything
 try { if(!NEAR && navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then(r => { if(r.state === 'granted') nearFind(true); }).catch(() => {}); } catch(e){}
+// take the visitor's location as soon as they open the site, once per visit; an order for themselves uses it as the map pin, shown to check or change (Khalid, 16 Dec 2026)
+try { if(!NEAR && navigator.geolocation && !sessionStorage.getItem('awe_geoask')){ sessionStorage.setItem('awe_geoask', '1'); setTimeout(() => { try { nearFind(true, true); } catch(e){} }, 1200); } } catch(e){}
 // asked once per visit, right after something goes in the cart: only while express is open, and only if we don't know where they are yet
 function xpAsk(){ let asked = false; try { asked = !!sessionStorage.getItem('awe_xpask'); } catch(e){}
   const h = ryNow().hour;
@@ -2506,6 +2508,7 @@ function validate(show){
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'The time you picked has passed or is full. Please pick another.';
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
+  if(!sgOnly() && who() === 'self' && !mapLink() && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; try { MapPick.set(NEAR); } catch(e){} }   // their location from the visit becomes the pin
   if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'Set your location on the map so we can deliver it on our round.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
