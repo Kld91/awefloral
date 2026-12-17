@@ -119,7 +119,7 @@ REPL = [
     ('بالربطة الكاملة · توصيل مجاني · بدون سجل تجاري · شامل الضريبة',
      'بالربطة الكاملة · توصيل مجاني داخل الرياض · شامل الشحن والتخليص والضريبة'),
     ('<p class="bulkn" id="bulkNote" hidden></p>', '<p id="nlEta" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5"><b>حجز مسبق</b> · الحجز يُقفل الأحد 5 العصر · إذا اكتملت الشحنة نوصلها الأربعاء · توصيل مجاني</p>' + '<p class="bulkn" id="bulkNote" hidden></p>'),   # the shipment date sits right under the page title
-    ('<p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض، ونفس اليوم للطلبات الصباحية.</p>',
+    ('<p id="promise" style="margin:4px 0 0;padding:9px 12px;border-radius:8px;background:#EEF6F0;color:#1F6B3A;font-size:14px;line-height:1.5">توصيل مجاني داخل الرياض في اليوم التالي من 9 الصبح إلى 10 الليل، ومستعجل خلال 3 إلى 4 ساعات بـ 30 ريال.</p>',
      '<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع ويُقفل الأحد 5 العصر. إذا ما اكتملت الشحنة، تختار الشحنة الجاية أو نرجع لك المبلغ كامل لنفس وسيلة الدفع.</p>'
      '<p id="toBn" hidden style="margin:4px 0 0;font-size:13px"><a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a></p>'),
     (re.compile(r'\n\s*<a class="nl" href="holland\.html".*?<!--/nl-->', re.S), ''),   # the Holland banner links here, so drop it
@@ -157,15 +157,15 @@ REPL = [
     ('${esc(dayLabel(iso(deliverDate(it))))}', '${esc(nlWhen())}'),
     ('<span class="tag${it.x ? \' ex\' : \'\'}">${esc(nlWhen())}</span>', '<span class="tag${it.x ? \' ex\' : \'\'}">${esc(nlTag())}</span>'),   # short pre-order tag on the cards
     ('<span class="pv-badge${it.x ? \' ex\' : \'\'}">${esc(nlWhen())}</span>', '<span class="pv-badge${it.x ? \' ex\' : \'\'}">${esc(nlTag())}</span>'),
-    ('<span>شامل الضريبة · التوصيل مجاني داخل الرياض</span>', '<span>شامل الشحن من هولندا والتخليص والضريبة · التوصيل مجاني داخل الرياض</span>'),
+    ("<span>شامل الضريبة · ${urgOn() ? 'توصيل مستعجل داخل الرياض' : 'التوصيل مجاني داخل الرياض'}</span>", '<span>شامل الشحن من هولندا والتخليص والضريبة · التوصيل مجاني داخل الرياض</span>'),
     ('`السلام عليكم، طلب بنشات من موقع ${STORE.name}`', '`السلام عليكم، طلب جملة استيراد من هولندا من موقع ${STORE.name}`, \'الطلب ما يتلغى بعد الدفع\''),
     ('<label for="fDate">يوم التوصيل</label>', '<label for="fDate">التاريخ المناسب لك</label>'),
-    ('<div class="field"><label for="fDate">التاريخ المناسب لك</label>', '<div class="field" hidden><label for="fDate">التاريخ المناسب لك</label>'),   # pre-order: no date to pick (Khalid, 28 Nov)
-    ('<span class="hint">نوصل كل أيام الأسبوع، حتى الجمعة</span>', '<span class="hint">نأكد لك موعد التوصيل على الواتساب بعد ما تكتمل الشحنة</span>'),
-    ('<p class="hint" style="margin:0">نستورد كل أسبوع،',      # prices move every day: say so up front
+    ('<div class="field" id="dateF"><label for="fDate">التاريخ المناسب لك</label>', '<div class="field" id="dateF" hidden><label for="fDate">التاريخ المناسب لك</label>'),   # pre-order: no date to pick (Khalid, 28 Nov)
+    ('<span class="hint" id="dateHint">نوصل كل أيام الأسبوع، حتى الجمعة</span>', '<span class="hint" id="dateHint">نأكد لك موعد التوصيل على الواتساب بعد ما تكتمل الشحنة</span>'),
+    ('<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع',      # prices move every day: say so up front
      '<p style="margin:2px 0 0;padding:8px 10px;border-radius:8px;background:#FFF6EC;color:#8A5A1F;font-size:13px">'
      'الأسعار تتغير يومياً حسب سوق هولندا والموسم والكميات، والسعر اللي تدفعه هو المكتوب لحظة الدفع.</p>'
-     '<p class="hint" style="margin:0">نستورد كل أسبوع،'),
+     '<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع'),
 ]
 
 for a, b in REPL:
@@ -278,7 +278,7 @@ def ad_hero(page, h1, eyebrow, alt_href, alt_txt):
     shop = take(r'<p class="bulkn" id="shopNote" hidden></p>')
     biz = take(r'<a class="bizc" id="bizCard".*?</a>')
     note = take(r'<p style="margin:2px 0 0;padding:8px 10px;border-radius:8px;background:#FFF6EC.*?</p>')
-    hint = take(r'<p class="hint" style="margin:0">نستورد كل أسبوع،.*?</p>')
+    hint = take(r'<p class="hint" style="margin:0">حجز مسبق: الحجز يثبت بالدفع.*?</p>')
     tobn = take(r'<p id="toBn" hidden.*?</p>')
     xbtn = take(r'<button class="btn xall" type="button" id="xBtn" hidden></button>')
     pics = ''.join(f'<img src="/img/hero/{p}.webp" alt="" width="960" height="600"' + (' fetchpriority="high"' if i == 0 else ' loading="lazy"') + ' decoding="async">' for i, p in enumerate(PICS))
