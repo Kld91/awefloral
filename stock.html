@@ -940,7 +940,7 @@ function promise(){   // what the customer sees: next day between 9 am and 10 pm
 function paintPromise(){
   if(!SAME_DAY) return;
   const p = promise(), el = $('#promise');
-  if(el) el.innerHTML = '<b>' + esc(urgOn() ? 'يوصلك بكرة' : p.head) + '</b> · ' + esc(p.cta) + ' · ' + (dlvFee() ? 'توصيل 15 ر.س، مجاني فوق 250' : 'توصيل مجاني') + (feeItem() ? ' · ' + esc('أو مستعجل خلال 3 إلى 4 ساعات بـ 30 ريال') : '');
+  if(el) el.innerHTML = '<b>' + esc(urgOn() ? 'يوصلك بكرة' : p.head) + '</b> · ' + esc(p.cta) + ' · ' + (dlvFee() || !lines().length ? 'توصيل 15 ر.س، مجاني فوق 250' : 'توصيل مجاني') + (feeItem() ? ' · ' + esc('أو مستعجل خلال 3 إلى 4 ساعات بـ 30 ريال') : '');
   document.querySelectorAll('.pr-sub').forEach(x => { x.textContent = p.sub; x.hidden = !p.sub; });
 }
 setInterval(paintPromise, 30e3);
@@ -996,7 +996,7 @@ async function load(){
   const OWNC = LV && LV.own ? LV.own : null;
   DATA.items.forEach(it => { if(it.sb === 'own' && OWNC){ if(OWNC.closed || (OWNC.off || []).includes(String(it.id))) it.st = 0; else if(OWNC.st && OWNC.st[it.id] != null) it.st = +OWNC.st[it.id]; } });
   const ONLY = Array.isArray(DATA.only) && DATA.only.length ? DATA.only : null;   // the shop can limit the supplier list to a few kinds (our own stock always stays)
-  ITEMS = DATA.items.filter(it => !it.fee && it.st > 0 && it.p1 > 0 && okOrigin(it) && okSmall(it) && (it.x || it.d >= today) && (!OWN_ONLY || it.sb === 'own') && (!ONLY || it.sb === 'own' || ONLY.includes(it.g))); rePrice();
+  ITEMS = DATA.items.filter(it => !it.fee && it.st >= (it.s || 1) && it.p1 > 0 && okOrigin(it) && okSmall(it) && (it.x || it.d >= today) && (!OWN_ONLY || it.sb === 'own') && (!ONLY || it.sb === 'own' || ONLY.includes(it.g))); rePrice();
   ITEMS = sanePrices(ITEMS);
   { const seen = new Set(); ITEMS = ITEMS.filter(it => { const k = [it.n, it.l, it._p1 ?? it.p1, it.o].join('|'); if(seen.has(k)) return false; seen.add(k); return true; }); }   // the supplier lists some lots twice: one card each
   const ownN = ITEMS.filter(it => it.sb === 'own').length, ob = $('#ownBan');
