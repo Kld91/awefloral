@@ -871,6 +871,7 @@ html[lang="en"] .ft-logo::after{display:none}
           </div>
           <button type="button" class="optlink" id="optMore">+ اسم المستلم · هدية سرية <small>(اختياري)</small></button>
           <label class="check optx" for="fAnon"><span><input type="checkbox" id="fAnon"> هدية سرية: لا تذكرون اسمي ولا رقمي للمستلم</span></label>
+          <div class="field" id="sNameF"><label for="fSName">اسمك اللي نبلغ فيه المستلم إن الهدية منك</label><input type="text" id="fSName" maxlength="40" placeholder="مثل: سارة، أو أختك نورة (اختياري)"></div>
           <div class="seg">
             <label><input type="radio" name="addr" id="addrKnown" value="known" checked> أعرف العنوان</label>
             <label><input type="radio" name="addr" id="addrUnknown" value="unknown"> نتواصل مع المستلم</label>
@@ -2202,13 +2203,17 @@ var NEAR = null, PIN_AUTO = false; try { NEAR = JSON.parse(sessionStorage.getIte
 function nearFind(quiet, ask){ if(!navigator.geolocation){ if(!quiet && window.MapPick && MapPick.open) MapPick.open(); return; }
   $$('[data-xpline]').forEach(el => { if(!quiet || ask) el.innerHTML = 'نحدد موقعك…'; });
   navigator.geolocation.getCurrentPosition(p => { NEAR = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; try { sessionStorage.setItem('awe_near', JSON.stringify(NEAR)); } catch(e){}
-      if(ask && !expGeo() && who() !== 'gift' && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); }
+      if(!expGeo() && who() === 'self' && !sgOnly() && window.MapPick && MapPick.set && !mapLink()){ PIN_AUTO = true; MapPick.set(NEAR); }
       if(DLV.m === 'exp') dlvToCart();   // an order for themselves: their spot becomes the pin, shown in the cart to check or change
       paintXp(); },
     () => { paintXp(); if(ask){ const x = document.querySelector('#xpAsk [data-xpline]'); if(x) x.innerHTML = 'ما قدرنا نعرف موقعك. حدّده من الخريطة في السلة ونقول لك.'; }
       if(!quiet && window.MapPick && MapPick.open) MapPick.open(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }); }
+// an order for themselves: their location from the visit becomes the pin straight away (not only at 'next'); no location yet → ask now (Khalid, 17 Dec 2026)
+function nearPin(){ try { if(sgOnly() || who() !== 'self' || mapLink() || !window.MapPick || !MapPick.set) return; if(NEAR){ PIN_AUTO = true; MapPick.set(NEAR); } else nearFind(true, true); } catch(e){} }
 // visitors who already allowed location for this site get the answer without tapping anything
 try { if(!NEAR && navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then(r => { if(r.state === 'granted') nearFind(true); }).catch(() => {}); } catch(e){}
+// take the visitor's location as soon as they open the site, once per visit; an order for themselves uses it as the map pin, shown to check or change (Khalid, 16 Dec 2026)
+try { if(!NEAR && navigator.geolocation && !sessionStorage.getItem('awe_geoask')){ sessionStorage.setItem('awe_geoask', '1'); setTimeout(() => { try { nearFind(true, true); } catch(e){} }, 1200); } } catch(e){}
 // asked once per visit, right after something goes in the cart: only while express is open, and only if we don't know where they are yet
 function xpAsk(){ let asked = false; try { asked = !!sessionStorage.getItem('awe_xpask'); } catch(e){}
   const h = ryNow().hour;
@@ -2355,6 +2360,7 @@ function dateLabel(iso){
     if(DRAFT.occ && (OCCASIONS.some(o => o.k === DRAFT.occ) || DRAFT.occ === 'plain' || DRAFT.occ === 'none')) $('#fOcc').value = DRAFT.occ;
     if(DRAFT.remind) $('#fRemind').checked = true;
     if(DRAFT.anon && $('#fAnon')) $('#fAnon').checked = true;
+    try { const sf = () => { const f = $('#sNameF'); if(f) f.hidden = !!($('#fAnon') && $('#fAnon').checked); }; $('#fAnon') && $('#fAnon').addEventListener('change', sf); sf(); } catch(e){}
     if(DRAFT.pay && $('#' + DRAFT.pay)) $('#' + DRAFT.pay).checked = true;
     paintSlots();
   }
@@ -2506,6 +2512,7 @@ function validate(show){
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'الموعد اللي اخترته فات أو امتلى. اختر موعد ثاني.';
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
+  if(!sgOnly() && who() === 'self' && !mapLink() && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; try { MapPick.set(NEAR); } catch(e){} }   // their location from the visit becomes the pin
   if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'حدّد موقعك على الخريطة عشان نوصلك في جولتنا.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'اكتب الحي والشارع، أو حدّد الموقع على الخريطة.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'نوصل داخل الرياض بس، والموقع اللي حددته خارج الرياض.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
@@ -2598,6 +2605,8 @@ $('#checkout').addEventListener('input', refresh);
   }
 }
 $('#checkout').addEventListener('change', refresh);
+$('#checkout').addEventListener('change', e => { if(e.target && e.target.name === 'who') setTimeout(nearPin, 0); });
+$('#checkout').addEventListener('change', e => { if(e.target && e.target.id === 'fAnon'){ const f = $('#sNameF'); if(f) f.hidden = e.target.checked; } });
 $('#checkout').addEventListener('submit', e => e.preventDefault());
 
 /* ---------- «متى يوصل؟»: Today / Tomorrow / Other day. The hidden #fDate and #fSlot stay the source of truth; a chip tap is the customer's pick. ---------- */
@@ -3174,7 +3183,7 @@ function orderDataBase(msg, pay){
   return {
     id: ORDER_ID, tok: ORDER_TOK, kind:'gift', name: $('#fName').value.trim(), phone: val('fPhone'), total: Math.round(cartTotal()*100)/100,
     date: expOn() ? ryToday() : $('#fDate').value, slot: expOn() ? 'توصيل سريع' : $('#fSlot').value, exp: expOn() ? 1 : undefined, xf: expOn() ? expFee() : undefined, sf: expOn() ? undefined : smallFee(), area: who() === 'gift' && !addrKnown() ? 'ما يعرف العنوان' : [val('fAddr'), mapLink()].filter(Boolean).join(' · '),
-    gift: who() === 'gift', anon: who() === 'gift' && $('#fAnon').checked ? 1 : undefined, rname: val('fRName'), rphone: val('fRPhone'), occ: occ ? occ.name : $('#fOcc').value === 'plain' ? 'كرت سادة' : '', remind: !!(occ && $('#fRemind').checked),
+    gift: who() === 'gift', anon: who() === 'gift' && $('#fAnon').checked ? 1 : undefined, sname: who() === 'gift' && !$('#fAnon').checked ? val('fSName') : '', rname: val('fRName'), rphone: val('fRPhone'), occ: occ ? occ.name : $('#fOcc').value === 'plain' ? 'كرت سادة' : '', remind: !!(occ && $('#fRemind').checked),
     pay, cpn: offerPick().code || undefined, bv: bvOf(), gc: gcPart() ? GC.code : undefined, gcu: gcPart() || undefined, cimg: ownCard() ? CIMG.id : undefined, cfin: ownCard() && CIMG.msg ? 1 : undefined, items: cart.map(i => ({ code: PRODUCTS[i.pid].code || i.pid, fid: PRODUCTS[i.pid].colors && i.color ? photoKey(i.pid, i.color) : String(PRODUCTS[i.pid].code || i.pid), n: itemName(i) + (i.food ? ' + ' + FOOD.name : ''), q: i.qty, p: unitPrice(i), img: itemPhoto(i) })), msg };
 }
 
@@ -3230,7 +3239,7 @@ let paying = false;
 function payReset(){ paying = false; const b = $('#payBtn'); b.disabled = false; b.textContent = $('#payTamara').checked ? 'ادفع مع تمارا' : 'ادفع الآن'; }
 /* ---------- checkout steps: 1 who · 2 delivery · 3 card & pay (the form, its checks and the payment stay as they were) ---------- */
 var STEP = 1; const STEP_ERRS = { 1: ['eRPhone'], 2: ['eDate', 'eAddr'], 3: ['ePhone', 'eName', 'eBv'] };   // the phone is asked on the last step: asking it first sent browsers away (Khalid, 6 Dec 2026)
-function setStep(n){ STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
+function setStep(n){ if(n === 2) setTimeout(nearPin, 0); STEP = n; const f = $('#checkout'); if(!f) return; f.dataset.step = n; $('#cartFoot').dataset.step = n; $('#cartSheet').dataset.step = n;
   $$('#cstep .bars i').forEach((b, i) => b.classList.toggle('on', i < n)); $$('#cstep .lbls span').forEach((b, i) => b.classList.toggle('on', i === n - 1));
   $('#stepBack').hidden = n === 1; $('#stepNext').textContent = n === 1 ? 'التالي: التوصيل' : 'التالي: الكرت والدفع';
   const sb = $('#cartSheet .sbody'); if(sb) sb.scrollTop = 0;
