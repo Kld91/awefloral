@@ -2189,7 +2189,7 @@ function expState(){ const h = ryNow().hour, g = expGeo(), today = ryToday();
   if(h < EXP.from) return { show: true, ok: false, msg: 'Starts at 9 am. You can pick a time today or tomorrow.' };
   if(h >= EXP.to) return { show: true, ok: false, msg: 'Closed for today (last order 11 pm). Pick a time tomorrow.' };
   if(who() === 'gift' && !addrKnown()) return { show: true, ok: true, pend: true, msg: '' };   // the recipient pins the spot after payment: the hour starts then (Khalid, 30 Nov 2026)
-  if(!g && NEAR && who() !== 'gift'){ const nk = expKm(NEAR); return { show: true, ok: false, need: 'use', msg: 'Your current location is ' + (nk < 1 ? 'under 1' : Math.round(nk * 10) / 10) + ' km away:<br><button type="button" data-xpuse>📍 Deliver here</button><button type="button" data-xpmap>🗺 Pin another place</button>' }; }
+  if(!g && NEAR && who() !== 'gift' && expKm(NEAR) <= EXP.km){ const nk = expKm(NEAR); return { show: true, ok: false, need: 'use', msg: 'Your current location is ' + (nk < 1 ? 'under 1' : Math.round(nk * 10) / 10) + ' km away:<br><button type="button" data-xpuse>📍 Deliver here</button><button type="button" data-xpmap>🗺 Pin another place</button>' }; }
   if(!g) return { show: true, ok: false, need: who() !== 'gift' && navigator.geolocation ? 'geo' : 'map', msg: who() === 'gift' ? 'Pin the recipient’s location so we can check express reaches them:<br><button type="button" data-xpmap>📍 Pin the recipient’s location</button><button type="button" data-xpunk>I don’t know the address, contact them</button>' : 'Pin your location so we can check express reaches you:<br>' + (navigator.geolocation ? '<button type="button" data-xpgeo>📍 Use my location now</button>' : '') + '<button type="button" data-xpmap>🗺 Pin on the map</button>' };
   const km = expKm(g), k = km < 1 ? 'under 1' : String(Math.round(km * 10) / 10);
   if(km > EXP.km) return { show: true, ok: false, msg: 'The spot you pinned is outside Riyadh, and we deliver inside Riyadh only.' };
@@ -2199,17 +2199,21 @@ function expMins(k){ const km = Math.max(1, parseFloat(k) || 1), v = expPeak() |
 function expAvail(){ return expState().ok; }
 // the "does express reach me?" line on the home banner and the product page; the same location the checkout uses
 // where the visitor is right now (phone location, only with their OK); used for this check only, never as the delivery address
-var NEAR = null, PIN_AUTO = false; try { NEAR = JSON.parse(sessionStorage.getItem('awe_near') || 'null'); } catch(e){}
+var NEAR = null, PIN_AUTO = false, PIN_OFF = false, PIN_TAP = false; try { NEAR = JSON.parse(sessionStorage.getItem('awe_near') || 'null'); } catch(e){}
 function nearFind(quiet, ask){ if(!navigator.geolocation){ if(!quiet && window.MapPick && MapPick.open) MapPick.open(); return; }
   $$('[data-xpline]').forEach(el => { if(!quiet || ask) el.innerHTML = 'Finding your location…'; });
   navigator.geolocation.getCurrentPosition(p => { NEAR = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; try { sessionStorage.setItem('awe_near', JSON.stringify(NEAR)); } catch(e){}
-      if(!expGeo() && who() === 'self' && !sgOnly() && window.MapPick && MapPick.set && !mapLink()){ PIN_AUTO = true; MapPick.set(NEAR); }
+      if(!expGeo() && who() === 'self' && !sgOnly() && (PIN_TAP || nearOk()) && window.MapPick && MapPick.set && !mapLink()){ PIN_AUTO = true; MapPick.set(NEAR); }
+      PIN_TAP = false;
       if(DLV.m === 'exp') dlvToCart();   // an order for themselves: their spot becomes the pin, shown in the cart to check or change
       paintXp(); },
     () => { paintXp(); if(ask){ const x = document.querySelector('#xpAsk [data-xpline]'); if(x) x.innerHTML = 'We couldn’t get your location. Pin it on the map in the cart and we’ll tell you.'; }
       if(!quiet && window.MapPick && MapPick.open) MapPick.open(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }); }
 // an order for themselves: their location from the visit becomes the pin straight away (not only at 'next'); no location yet → ask now (Khalid, 17 Dec 2026)
-function nearPin(){ try { if(sgOnly() || who() !== 'self' || mapLink() || !window.MapPick || !MapPick.set) return; if(NEAR){ PIN_AUTO = true; MapPick.set(NEAR); } else nearFind(true, true); } catch(e){} }
+// the visitor's spot is pinned for them only while it is inside Riyadh and they have not removed the pin: buying for home from another city, or tapping «remove», leaves the map empty for them to fill (17 Dec 2026)
+function nearOk(){ return !!NEAR && !PIN_OFF && expKm(NEAR) <= EXP.km; }
+document.addEventListener('click', e => { if(e.target.closest && e.target.closest('[data-mp-remove]')){ PIN_OFF = true; PIN_AUTO = false; } }, true);
+function nearPin(){ try { if(sgOnly() || who() !== 'self' || mapLink() || !window.MapPick || !MapPick.set) return; if(NEAR){ if(nearOk()){ PIN_AUTO = true; MapPick.set(NEAR); } } else if(!PIN_OFF) nearFind(true, true); } catch(e){} }
 // visitors who already allowed location for this site get the answer without tapping anything
 try { if(!NEAR && navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then(r => { if(r.state === 'granted') nearFind(true); }).catch(() => {}); } catch(e){}
 // take the visitor's location as soon as they open the site, once per visit; an order for themselves uses it as the map pin, shown to check or change (Khalid, 16 Dec 2026)
@@ -2273,7 +2277,7 @@ function paintDlv(){
 }
 // the home choice goes into the cart form
 function dlvToCart(){
-  if(DLV.m === 'exp'){ $('#fExp').checked = true; if(!expGeo() && NEAR && who() !== 'gift' && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); } }   // for themselves: the spot we checked becomes the delivery pin, shown in the cart to confirm or change
+  if(DLV.m === 'exp'){ $('#fExp').checked = true; if(!expGeo() && nearOk() && who() !== 'gift' && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); } }   // for themselves: the spot we checked becomes the delivery pin, shown in the cart to confirm or change
   else if(DLV.m === 'sched' && dlvValid()){ $('#fExp').checked = false; $('#fDate').value = DLV.date; $('#fDate').dataset.touched = '1'; paintSlots(); if($('#fSlot').options[DLV.slot] && !$('#fSlot').options[DLV.slot].disabled) $('#fSlot').selectedIndex = DLV.slot; }
   else if(!DLV.m) $('#fExp').checked = false;
   if(!$('#cartSheet').hidden) refresh();
@@ -2298,7 +2302,7 @@ document.addEventListener('change', e => {
   // the cart's own controls update the same choice
   if(t.id === 'fExp' && t.checked && !expAvail()){ t.checked = false; const s0 = expState(); DLV.m = 'exp'; dlvSave();   // no location yet: the tap asks for it, and express turns on once it is in range
     if(s0.need === 'use' && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); }
-    else if(s0.need === 'geo'){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); }
+    else if(s0.need === 'geo'){ PIN_OFF = false; PIN_TAP = true; $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); }
     else if(s0.need === 'map'){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } }
     return; }
   if(t.id === 'fExp'){ if(t.checked) DLV.m = 'exp'; else { DLV.m = $('#fDate').dataset.touched ? 'sched' : ''; DLV.date = $('#fDate').value; DLV.slot = $('#fSlot').selectedIndex; } dlvSave(); paintDlv(); return; }
@@ -2512,7 +2516,7 @@ function validate(show){
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'The time you picked has passed or is full. Please pick another.';
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
-  if(!sgOnly() && who() === 'self' && !mapLink() && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; try { MapPick.set(NEAR); } catch(e){} }   // their location from the visit becomes the pin
+  if(!sgOnly() && who() === 'self' && !mapLink() && nearOk() && window.MapPick && MapPick.set){ PIN_AUTO = true; try { MapPick.set(NEAR); } catch(e){} }   // their location from the visit becomes the pin
   if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'Set your location on the map so we can deliver it on our round.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
@@ -4079,7 +4083,7 @@ syncMine();
 if(store.get('awe_acct')) setTimeout(() => fbLoad().catch(() => {}), 2500);
 payReturn();
 pendCheck();
-document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
+document.addEventListener('click', e => { if(e.target.closest('[data-xpgeo]')){ PIN_OFF = false; PIN_TAP = true; $('#expMsg').innerHTML = 'Finding your location…'; nearFind(true, true); setTimeout(() => { if(!expGeo()) refresh(); }, 11000); return; }
   if(e.target.closest('[data-xpunk]')){ const u = $('#addrUnknown'); if(u){ u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true })); } return; }
   if(e.target.closest('[data-xpuse]') && NEAR && window.MapPick && MapPick.set){ PIN_AUTO = true; MapPick.set(NEAR); xpOnWhenReady(); return; }
   const xc = e.target.closest('[data-xpcheck]'); if(xc){ e.preventDefault(); if(xc.dataset.xpcheck === 'map' && window.MapPick && MapPick.open) MapPick.open(); else nearFind(false); return; } if(e.target.closest('[data-xpmap]')){ const b = $('#mapBtn'); if(b){ b.scrollIntoView({ block:'center' }); b.click(); } } });
