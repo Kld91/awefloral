@@ -130,7 +130,7 @@ def rebrand(h, rel):
     h = h.replace('href="/#/orders"', 'href="/orders.html"').replace('href="/en/#/orders"', 'href="/en/orders.html"')
     # Riyadh stock is off: the WhatsApp question and the closed notice are about the import orders
     h = h.replace(WA_AR_OLD, WA_AR_NEW).replace('text=Hello%2C%20I%20would%20like%20to%20know%20what%20is%20available%20in%20Riyadh%20wholesale', 'text=Hello%2C%20I%20have%20a%20question%20about%20a%20wholesale%20order')
-    h = h.replace('جملة الرياض متوقفة مؤقتاً', 'الطلب متوقف مؤقتاً').replace('Riyadh wholesale orders are paused for now', 'Ordering is paused for now').replace('Riyadh wholesale paused', 'Ordering paused')
+    h = h.replace('طلبات الجملة من الرياض متوقفة مؤقتاً', 'الطلب متوقف مؤقتاً').replace('جملة الرياض متوقفة مؤقتاً', 'الطلب متوقف مؤقتاً').replace('Riyadh wholesale orders are paused for now', 'Ordering is paused for now').replace('Riyadh wholesale paused', 'Ordering paused')
     # canonical / hreflang / og:url of the other language version of the same page
     other = rel[3:] if en else 'en/' + rel
     h = h.replace(AWE + '/' + other, RB + '/' + other)
@@ -210,6 +210,9 @@ def rebrand(h, rel):
         h = re.sub(r'(<button type="button" data-jump="pv-care">\$\{kind === .supply. \? .[^\']*. : .[^\']*.\}</button>)', lambda m: '${care.length || cautions.length ? `' + m.group(1) + '` : \'\'}', h, count=1)
         h = re.sub(r'(<section class="pv-sec" id="pv-care">\s*)(<h4>.*?</h4>)', lambda m: m.group(1) + '${care.length || cautions.length ? `' + m.group(2) + '` : \'\'}', h, count=1, flags=re.S)
         h = h.replace("} طبيعي بالجملة${", "} بالجملة${").replace("} — natural, sold wholesale${", "}, sold wholesale${")
+    if base == 'accessories.html':   # while closed: say it is the accessories (Express and the imports are open), and no arrival date in the top bar
+        h = h.replace('<b>الطلب متوقف مؤقتاً</b>', '<b>الإكسسوارات متوقفة مؤقتاً</b>', 1).replace('<b>Ordering is paused for now</b>', '<b>Accessories are paused for now</b>', 1)
+        h = h.replace('</head>', '<style>.closed #announce{display:none!important}</style></head>', 1)
     if base == 'accessories.html':   # its English version (the source page points at the import page)
         h = h.replace('hreflang="en" href="' + RB + '/en/holland.html"', 'hreflang="en" href="' + RB + '/en/accessories.html"').replace('data-lang="en" href="/en/holland.html"', 'data-lang="en" href="/en/accessories.html"')
     if base == 'holland-small.html':   # the server checks this page's basket minimum (150 SAR) and sends the payer back here
