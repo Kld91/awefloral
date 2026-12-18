@@ -1046,7 +1046,7 @@ const FOOD = { name: 'مغذي الورد', price: 4.95 };
 // same day until 8 pm; after that the earliest day is tomorrow, or paid express. Orders placed before keep their hour.
 const SLOTS = ['النهار · 9 الصبح – 2 الظهر', 'المساء · 8:30 – 12 الليل'];   // two periods (Khalid, 14 Dec 2026): daytime = the 7 am round (prepared the night before), evening = the 8:30 pm round   // no hour promised to the customer (Khalid, 14 Dec 2026)
 if(document.documentElement.lang === 'en') SLOTS.splice(0, SLOTS.length, 'Daytime · 9 am – 2 pm', 'Evening · 8:30 pm – midnight');
-const SLOT_CUT = ['اطلب قبل 11 الليل اللي قبله', 'اطلب قبل 8 م'];
+const SLOT_CUT = ['اطلب قبل 8:30 الصبح', 'اطلب قبل 8 م'];   // daytime: same day until 8:30 am (Khalid, 18 Dec 2026)
 const COLORS = [
   { k:'red',       name:'أحمر',        c:'#B3152E', wrap:'#EDDCD8' },
   { k:'pink',      name:'وردي',        c:'#E77D9D', wrap:'#F2D2DC' },
@@ -2162,7 +2162,7 @@ function itemPhoto(i){ const p = PRODUCTS[i.pid]; const u = String((p.img && (p.
 /* ---------- cart sheet + checkout ---------- */
 function isoLocal(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 /* delivery day and time follow Riyadh's clock, not the phone's: today only offers the slots we can still reach (about 4 hours to prepare and drive) */
-var SLOT_END = [14, 24], SLOT_LEAD = [14, 4];   // daytime never same day; evening same day until 8 pm   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
+var SLOT_END = [14, 24], SLOT_LEAD = [5.5, 4];   // daytime same day until 8:30 am (Khalid, 18 Dec 2026)   // daytime never same day; evening same day until 8 pm   // same day: each hour closes 2 hours before it starts (1–2 pm at 11 am); from 7 pm on, 1 hour before (7–8 pm at 6 pm)
 var SLOTCAP = { closed: [], full: {} };   // from the dashboard: days we don't deliver, and time slots already full
 /* express delivery by the delivery company: today, within EXP.km of the shop, during EXP.from – EXP.to Riyadh time; the customer pays EXP.fee (18 SAR + 15% VAT).
    Needs the location pinned on the map. The order system checks the same rules (worker EXP). */
@@ -2328,7 +2328,7 @@ const slotFull = (i, date) => (SLOTCAP.full[date] || []).length >= 15 || (SLOT_S
 // same day from 7 am the daytime scheduled hours close (the first scheduled slot is 6 pm); express covers the day (Khalid, 30 Nov 2026)
 var DAY_GATE_H = 7, DAY_GATE_I = 0;   // flexible delivery: no daytime gate (was 9);   // 9 = the 6–7 pm slot, the first scheduled one on the same day (Khalid, 30 Nov 2026; was 11 = 8 pm by mistake)
 function dayGated(i, date){ return date === ryToday() && ryNow().hour >= DAY_GATE_H && i < DAY_GATE_I; }
-function slotOpen(i, date){ if(SLOTS.length === 2 && i === 0 && date === nextIso(ryToday()) && ryNow().hour >= 23) return false;   // daytime tomorrow: the night shift has finished
+function slotOpen(i, date){   // daytime tomorrow no longer closes at 11 pm (Khalid, 18 Dec 2026)
   return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
   const sel = $('#fSlot'), date = $('#fDate').value; if(!sel || !sel.options.length) return;
