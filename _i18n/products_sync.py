@@ -84,6 +84,7 @@ def run():
                 print('photo failed', code, err)
         if e.get('en') and e.get('ar'): pairs[e['ar']] = e['en']
         if e.get('de') and e.get('d'): pairs[e['d']] = e['de']
+    m = re.search(r'const GIFTS = (\[[\s\S]*?\]);\s*\n', html)   # again: the baby / lily edits above can shift the text
     html = html[:m.start(1)] + json.dumps(gifts, ensure_ascii=False, separators=(',', ':')) + html[m.end(1):]
     pm = re.search(r'const PHOTOS = (\{[^\n]*?\});', html)
     html = html[:pm.start(1)] + json.dumps(photos, ensure_ascii=False, separators=(',', ':')) + html[pm.end(1):]
