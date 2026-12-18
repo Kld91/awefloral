@@ -38,7 +38,8 @@
     return '';
   };
   var ITEMS = [], HOL = null, sel = {}, rows = $('#styRows'), CLOSED = false;
-  var img = function (it) { return it._nl ? it.i + '.webp' : '/img/n/' + it.i + '.webp'; };   // holland.json carries its own /img/… paths
+  var PH = '';   // holland.json photo address (more.photo) for codes that start with "@", as on the Holland page
+  var img = function (it) { return !it._nl ? '/img/n/' + it.i + '.webp' : it.i[0] === '@' ? PH + it.i.slice(1) + '.webp' : it.i + '.webp'; };   // holland.json carries /img/… paths or "@" photo codes
   // sold by the bunch (≈ 10 stems): flagged in the data, or eucalyptus sold by the piece at a bunch price
   var isBunch = function (it) { return it.u === 'bunch' || (it.s === 1 && /eucalyptus/i.test(it.n)); };
   var need = function (it, c) { return isBunch(it) ? Math.max(1, Math.ceil(c.stems / 10)) : c.stems; };
@@ -161,6 +162,6 @@
     CLOSED = !!d.closed; ITEMS = CLOSED ? [] : priced(live(d, false), false, d.pb).filter(function (it) { return !(d.only && d.only.length) || it.sb === 'own' || d.only.indexOf(it.g) > -1; });
     if (!needHolland()) { render(); return; }
     return fetch('/holland.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-      .then(function (h) { HOL = priced(live(h, true), true, h.pb); }, function () { HOL = []; }).then(render);
+      .then(function (h) { PH = (h.more && h.more.photo) || ''; HOL = priced(live(h, true), true, h.pb); }, function () { HOL = []; }).then(render);
   }).catch(fail);
 })();
