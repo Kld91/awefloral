@@ -909,7 +909,7 @@ html[lang="en"] .ft-logo::after{display:none}
           <label for="fCard">Card message <span class="free-tag">Free</span></label>
           <div class="ideas" id="cardIdeas"></div>
           <textarea id="fCard" maxlength="200" rows="2" placeholder="e.g. Happy birthday, with love"></textarea>
-          <button type="button" class="ask-inline" data-askopen="اكتب لي رسالة كرت تناسب طلبي" hidden>خلّ المساعد يكتبها لك</button>
+          <button type="button" class="ask-inline" data-askopen="Write me a card message that suits my order" hidden>Let the assistant write it for you</button>
           <span class="hint num" id="cardCount">0 / 200</span>
           <p class="hint cardwarn">This text is printed on the card exactly as written. Put wrapping or flower instructions in the «Order notes» box below.</p><div class="cardprev" id="cardPrev" hidden aria-live="polite"><small>This is how your card will read:</small><div class="cp-card" id="cardPrevTxt" dir="auto"></div></div>
           <div id="card2Box" hidden><button type="button" class="link" id="card2Btn" aria-expanded="false">A second card with a different message? (for another bouquet in your order)</button>
@@ -2255,7 +2255,7 @@ function expWhen(){ const h = ryNow().hour, today = ryToday();
   if(h < EXP.from) return 'Express delivery starts at 9 am.';
   if(h >= EXP.to) return 'Express delivery is over for today; the last order is at 11 pm.';
   return ''; }
-function expFeeTxt(){ return xfPend() ? 'تتحدد بعد موقع المستلم' : cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(expFeeNow()) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
+function expFeeTxt(){ return xfPend() ? 'Set once the recipient shares their location' : cart.length && expFree() ? 'Free delivery for your order' : 'Fee ' + moneyH(expFeeNow()) + (EXP.free > 0 ? ', free for orders from ' + EXP.free + ' SAR' : ''); }
 function dlvDays(){ const out = []; let d = ryToday(); for(let k = 0; k < 10; k++){ const ok = SLOTS.map((x, i) => i).filter(i => slotOpen(i, d)); if(ok.length) out.push({ d, ok }); d = nextIso(d); } return out; }
 function paintDlv(){
   const card = $('#dlvCard'); if(!card) return;
@@ -2341,7 +2341,7 @@ function slotOpen(i, date){ if(SLOTS.length === 2 && i === 0 && date === nextIso
   return !SLOTCAP.closed.includes(date) && !slotFull(i, date) && !dayGated(i, date) && (date !== ryToday() || (n => n.hour + (n.minute || 0) / 60)(ryNow()) < Math.min(SLOT_END[i] - SLOT_LEAD[i], SAME_DAY_CUTOFF ?? 22)); }
 function paintSlots(){
   const sel = $('#fSlot'), date = $('#fDate').value; if(!sel || !sel.options.length) return;
-  [...sel.options].forEach((o, i) => { o.disabled = !slotOpen(i, date); o.textContent = SLOTS[i] + (slotFull(i, date) ? ' · Full' : dayGated(i, date) ? ' · اليوم بالسريع فقط' : date === ryToday() && slotOpen(i, date) ? ' · ' + SLOT_CUT[i] : ''); });
+  [...sel.options].forEach((o, i) => { o.disabled = !slotOpen(i, date); o.textContent = SLOTS[i] + (slotFull(i, date) ? ' · Full' : dayGated(i, date) ? ' · Today by express only' : date === ryToday() && slotOpen(i, date) ? ' · ' + SLOT_CUT[i] : ''); });
   if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled){ const f = [...sel.options].find(o => !o.disabled); if(f) sel.value = f.value; }
 }
 function dateLabel(iso){
@@ -2463,7 +2463,7 @@ function buildMessage(paidRef, noPay){
   L.push(`Gift card: ${occ ? occ.card : ownCard() ? 'My own card design (uploaded with the order, my message is on it; print it as it is)' : plain ? 'Plain card (Awe Floral)' : 'No card'}`);
   if(occ && $('#fRemind').checked) L.push(`Remind me about «${occ.name}» next year`);
   const date = $('#fDate').value;
-  L.push(expOn() ? `Delivery: express today, leaves within an hour (${xfPend() ? 'الرسوم بعد ما يحدد المستلم موقعه' : expFee() ? '+' + expFeeNow() + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
+  L.push(expOn() ? `Delivery: express today, leaves within an hour (${xfPend() ? 'Fee set once the recipient shares their location' : expFee() ? '+' + expFeeNow() + ' SAR' : 'Free'})` : `Delivery: ${date ? dateLabel(date) : '—'} · ${$('#fSlot').value}` + (smallFee() ? ` (delivery fee +${SMALL.fee} SAR)` : ''));
   if(who() === 'gift'){
     L.push(`Gift to: ${val('fRName') || '—'} · ${val('fRPhone') || '—'}`);
     if($('#fAnon').checked) L.push('Secret gift: do not tell the recipient who sent it');
@@ -2502,11 +2502,11 @@ function bvErr(){ const b = bvOf(); if(!b) return '';
 document.addEventListener('change', e => { if(e.target && e.target.id === 'fBv'){ $('#bvBox').hidden = !e.target.checked; if(typeof refresh === 'function') refresh(); } });
 function validate(show){
   const errs = {};
-  if(!phoneOk(val('fPhone')) && !intlOk(val('fPhone'))) errs.ePhone = /^\s*(\+|00)/.test(val('fPhone')) ? 'اكتب الرقم مع رمز الدولة، مثال: +44xxxxxxxxxx' : 'Enter your Saudi mobile starting 05, or your international number with + and the country code';
+  if(!phoneOk(val('fPhone')) && !intlOk(val('fPhone'))) errs.ePhone = /^\s*(\+|00)/.test(val('fPhone')) ? 'Write the number with the country code, e.g. +44xxxxxxxxxx' : 'Enter your Saudi mobile starting 05, or your international number with + and the country code';
   { const e = bvErr(); if(e) errs.eBv = e; }
   const d = $('#fDate').value;
   if(expOn() || sgOnly()){}
-  else if(!d) errs.eDate = 'اختر يوم التوصيل.';
+  else if(!d) errs.eDate = 'Choose the delivery day.';
   else if(d < $('#fDate').min || d < ryToday()) errs.eDate = 'Pick today or a later day.';
   else if(SLOTCAP.closed.includes(d)) errs.eDate = 'We do not deliver on this day. Please pick another day.';
   else if(slotFull($('#fSlot').selectedIndex, d)) errs.eDate = 'This time is fully booked. Please pick another time or day.';
@@ -2520,7 +2520,7 @@ function validate(show){
     else if(DLV.m === 'sched' && DLV.date && !dlvValid() && !$('#fDate').dataset.touched) errs.eDate = 'The time you picked has passed or is full. Please pick another.';
   }
   // recipient's number: any number, Saudi or foreign, and no red warning; without one, we reach the recipient through the sender (Khalid, 3 Dec 2026)
-  if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'حدّد موقعك على الخريطة عشان نوصلك في جولتنا.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
+  if(!sgOnly() && who() === 'self' && !mapLink()) errs.eAddr = 'Pin your location on the map so we can reach you on our delivery round.';   // an order for yourself needs the map spot: the rounds are planned from it (Khalid, 14 Dec 2026)
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown()) && $('#fAddr').value.trim().length < 3 && !mapLink()) errs.eAddr = 'Enter the district and street, or set the location on the map.';
   else if(!sgOnly() && !(who() === 'gift' && !addrKnown())){ const g0 = expGeo(); if(g0 && expKm(g0) > EXP.km){ errs.eAddr = 'We deliver inside Riyadh only, and the spot you pinned is outside Riyadh.'; const gk = (+g0.lat).toFixed(3) + ',' + (+g0.lng).toFixed(3); if(window.__geoOut !== gk){ window.__geoOut = gk; beacon('err', { pn: 'geo', ref: gk + (PIN_AUTO ? ' auto' : ' pin'), value: Math.round(expKm(g0)) }); } } }   // where the pin was, so an out-of-Riyadh refusal can be checked
   ['eName','ePhone','eDate','eRPhone','eAddr','eBv'].forEach(k => { const el = $('#'+k); if(show || !errs[k]){ el.hidden = !errs[k]; el.textContent = errs[k] || ''; } });
@@ -2546,9 +2546,9 @@ function refresh(){
   else if(DLV.m === 'exp' && !$('#fExp').checked) $('#fExp').checked = true;   // chosen on the home page: on as soon as the address allows it
   const xo = expOn();
   $('#expBox').hidden = !xs.show; $('#fExp').disabled = !xa && !xs.need;   // missing location: the box stays tappable and asks for it
-  $('#expFeeL').innerHTML = xfPend() ? 'تتحدد بعد موقع المستلم' : expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
+  $('#expFeeL').innerHTML = xfPend() ? 'Set once the recipient shares their location' : expFree() ? '<span class="fr">Free for your order</span>' : '+ ' + moneyH(expFeeNow());
   $('#expMsg').className = 'xps' + (xa ? ' ok' : '');
-  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'نرسل للمستلم رابط يحدد فيه موقعه، والساعة تبدأ من لما يحدده. التوصيل داخل الرياض بس. رسوم السريع تنحسب من موقعه (21 ريال لين 15 كم، و2 ريال لكل كيلو بعدها، وبحد أعلى 50 ريال) وتدفعها بعد ما يحدده، خلال 60 دقيقة، وإذا ما اندفعت يوصل مجدول بدون رسوم.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
+  $('#expMsg').innerHTML = !xa ? xs.msg : xs.pend ? (xo ? '✓ ' : '') + 'We send the recipient a link to share their location, and the hour starts once they share it. Delivery inside Riyadh only. The express fee is worked out from their location (21 SAR up to 15 km, then 2 SAR per extra km, up to 50 SAR) and you pay it after they share it, within 60 minutes. If it isn’t paid, the order is delivered on schedule with no fee.' : xo ? '✓ We prepare your order now and it leaves with the driver within an hour of payment. Average drive to your location (' + xs.km + ' km) ' + expMins(xs.km) + ' min after it leaves' + (expPeak() ? ' (rush hour)' : '') + ', and it can take longer in traffic.' : '✓ Your location is ' + xs.km + ' km away, so express delivery is available' + (expFree() ? ', and free for your order.' : EXP.free > 0 ? '. Free when your order is ' + EXP.free + ' SAR or more.' : ' for a fee of ' + moneyH(expFeeNow()) + '.');
   $('#fDate').disabled = xo; $('#fSlot').disabled = xo;
   { const w = $('#whenField'); if(w) w.hidden = xo; } paintChips();
   if(xo + ':' + expFee() !== refresh.xo){ refresh.xo = xo + ':' + expFee(); renderCart(); }
@@ -2582,7 +2582,7 @@ function refresh(){
   if(!paying) $('#payBtn').textContent = tmSel ? 'Pay with Tamara' : 'Pay now';
   send.classList.toggle('primary', !online); send.classList.toggle('grow', !online);
   send.textContent = online ? 'WhatsApp' : 'Send on WhatsApp';
-  $('#payHint').innerHTML = tmSel ? `Split ${moneyH(tot)} over ${tmN()} interest-free payments of about ${moneyH(tot / tmN())}. تكمل في صفحة تمارا وبعدها نؤكد لك الطلب.`
+  $('#payHint').innerHTML = tmSel ? `Split ${moneyH(tot)} over ${tmN()} interest-free payments of about ${moneyH(tot / tmN())}. You continue on Tamara’s page, then we confirm your order.`
     : online ? 'Pay on the secure payment page and your order is confirmed right after payment.'
     : $('#payBank').checked ? 'We’ll send you the account number on WhatsApp once your order is confirmed.' : 'We’ll send you the payment link on WhatsApp once your order is confirmed.';
   if(!$('#copyBox').hidden) $('#copyText').textContent = msg;
@@ -3297,13 +3297,13 @@ let DUP_OK = false;
 $('#payBtn').addEventListener('click', async () => {
   if(paying) return;
   if(STEP === 3 && !$('#dlvSum').hidden) dlvConfirm();
-  if(expOn()){ const t0 = cartTotal(); await rkReady(); try { refresh(); } catch(e){} if(Math.abs(cartTotal() - t0) > 0.009){ toast('رسوم السريع لموقعك ' + expFeeNow() + ' ريال، راجع الإجمالي'); return; } }   // the road distance decides the tier: never send a total the server will refuse
+  if(expOn()){ const t0 = cartTotal(); await rkReady(); try { refresh(); } catch(e){} if(Math.abs(cartTotal() - t0) > 0.009){ toast('Express fee for your location ' + expFeeNow() + ' ريال، راجع الإجمالي'); return; } }   // the road distance decides the tier: never send a total the server will refuse
   const errs = validate(true), first = Object.keys(errs)[0];
   if(first){ const el = $('#'+first), host = el && el.closest('[data-st]'), st = host ? +host.dataset.st : 0;
     try { beacon('step_err', { value: 9, ref: 'pay:' + first }); } catch(e){}
     if(st && st !== STEP) setStep(st);
     setTimeout(() => { const f = el && (el.closest('.field') || el); if(f) f.scrollIntoView({ block:'center', behavior:'smooth' }); }, 120);
-    toast((el && el.textContent) || 'أكمل البيانات الناقصة'); return; }
+    toast((el && el.textContent) || 'Fill in the missing details'); return; }
   const tm = $('#payTamara').checked, email = val('fEmail');
   if(tm && TM_EMAIL && !emailOk(email)){ $('#fEmail').focus(); toast('Enter your email for Tamara'); return; }
   paying = true; const b = $('#payBtn'); b.disabled = true; b.textContent = tm ? 'Opening Tamara…' : 'Opening the payment page…';
@@ -4061,7 +4061,7 @@ loadAvail();
   if(nudgeEl) nudgeEl.addEventListener('click', () => { nudgeEl.hidden = true; openAsk(); if(nudgeQ) send(nudgeQ); });
   document.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(!rm) return; const it = cart[+rm.dataset.rm], p = it && PRODUCTS[it.pid]; if(!p) return;
     setTimeout(() => nudge(`شلت «${p.name}»؟ أقدر أرشح لك بديلاً قريباً بسعر أقل`, `شلت «${p.name}» (${p.price} ر.س) من السلة. رشّح لي بديل قريب منه بسعر أقل من موقعكم.`), 400); }, true);
-  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; if(STEP === 3) nudge('باقي ضغطة وحدة. تبي أوضح لك شي عن الدفع أو تمارا؟', 'عندي سؤال عن الدفع: وش طرق الدفع المتاحة، وكيف تمارا؟'); else nudge('تحتاج مساعدة لإكمال طلبك؟', 'ساعدني أكمل طلبي اللي في السلة.'); } }, STEP === 3 ? 40000 : 45000); };
+  { let idle = 0, shown = false; const reset = () => { clearTimeout(idle); if(shown) return; const c = $('#cartSheet'); if(c && !c.hidden && cart.length) idle = setTimeout(() => { if(!c.hidden && sh.hidden){ shown = true; if(STEP === 3) nudge('باقي ضغطة وحدة. تبي أوضح لك شي عن الدفع أو تمارا؟', 'عندي سؤال عن الدفع: وش طرق الدفع المتاحة، وكيف تمارا؟'); else nudge('Need help finishing your order?', 'ساعدني أكمل طلبي اللي في السلة.'); } }, STEP === 3 ? 40000 : 45000); };
     ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, reset, true)); const c = $('#cartSheet'); if(c) new MutationObserver(reset).observe(c, { attributes: true, attributeFilter: ['hidden'] }); }
   { let pt = 0, seen = new Set(); const psEl = $('#productSheet'); if(psEl) new MutationObserver(() => { clearTimeout(pt); if(!psEl.hidden && ps && ps.pid && !seen.has(ps.pid)){ const pid = ps.pid; pt = setTimeout(() => { if(!psEl.hidden && ps.pid === pid){ seen.add(pid); const p = PRODUCTS[pid]; if(p) nudge(`عندك سؤال عن «${p.name}»?`, `عطني تفاصيل «${p.name}»: الحجم، كم تعيش، والألوان المتوفرة، ومتى توصل لو طلبتها الحين.`, 10000); } }, 25000); } }).observe(psEl, { attributes: true, attributeFilter: ['hidden'] }); }
   // the order form shows an error: the assistant offers to explain exactly what is missing (twice a visit at most)
