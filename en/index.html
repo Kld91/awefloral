@@ -861,8 +861,9 @@ html[lang="en"] .ft-logo::after{display:none}
             <label><input type="radio" name="who" id="whoSelf" value="self"> Order it for yourself</label>
           </div>
         </div>
-        <div class="field" data-st="3"><label for="fPhone">Your mobile</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx or +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
+        <div class="field" data-st="1 3"><label for="fPhone">Your mobile <small class="hint" style="font-weight:400">we send your order link and photo here before delivery</small></label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx or +44…" dir="ltr"><span class="err" id="ePhone" hidden></span></div>
         <p class="sg-note" id="sgNote" data-st="1" hidden></p>
+        <p class="hint dlv-reassure" data-st="1" style="margin:2px 0 0">🚚 Free delivery inside Riyadh on orders from SAR 65; pick the day and time in the next step. Express delivery within an hour is also available.</p>
         <div id="giftFields" class="form" style="padding:0" data-st="1" hidden>
           <div class="rcpts" id="rcpts" hidden></div>
           <div class="two">
@@ -3267,12 +3268,19 @@ document.addEventListener('click', e => { if(!e.target.closest('#dlvSumEdit')) r
 document.addEventListener('change', e => { if(e.target && /^(fDate|fSlot|fExp)$/.test(e.target.id)) setTimeout(paintDlvSum, 0); });
 function showStepErrs(e){ const ks = Object.keys(e); ks.forEach(k => { const el = $('#' + k); if(el){ el.hidden = false; el.textContent = Array.isArray(e[k]) ? e[k].join(' ') : e[k]; } });
   const first = ks.length && $('#' + ks[0]); if(first){ const fld = first.closest('.field') || first; fld.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
-const sgSkip = () => { try { return sgOnly(); } catch(e){ return false; } };   // a subscription-only cart has no delivery step
-$('#stepNext').addEventListener('click', () => { const e = stepErrs(STEP); if(Object.keys(e).length){ showStepErrs(e); try { beacon('step_err', { value: STEP, ref: Object.keys(e).join(',') }); } catch(x){} return; } setStep(STEP === 1 && sgSkip() ? 3 : Math.min(3, STEP + 1)); });
+const sgSkip = () => { try { return sgOnly(); } catch(e){ return false; } };
+function autoUnk(){   // a gift with no address typed and no pin: we take the location from the recipient instead of blocking with «اكتب الحي والشارع» (Khalid, 21 Dec 2026)
+  try { if(sgOnly() || who() !== 'gift' || !addrKnown() || $('#fAddr').value.trim().length >= 3 || mapLink()) return false;
+    const u = $('#addrUnknown'); u.checked = true; u.dispatchEvent(new Event('change', { bubbles: true }));
+    const e = $('#eAddr'); if(e){ e.hidden = true; e.textContent = ''; }
+    try { beacon('fld', { pn: 'autoUnk' }); } catch(x){}
+    toast('Done, we will contact the recipient for their location 🌷'); return true; } catch(e){ return false; } }   // a subscription-only cart has no delivery step
+$('#stepNext').addEventListener('click', () => { if(STEP === 2) autoUnk(); const e = stepErrs(STEP); if(Object.keys(e).length){ showStepErrs(e); try { beacon('step_err', { value: STEP, ref: Object.keys(e).join(',') }); } catch(x){} return; } setStep(STEP === 1 && sgSkip() ? 3 : Math.min(3, STEP + 1)); });
 $('#stepBack').addEventListener('click', () => setStep(STEP === 3 && sgSkip() ? 1 : Math.max(1, STEP - 1)));
 $('#optMore').addEventListener('click', () => { $('#checkout').classList.add('showopt'); $('#optMore').hidden = true; });
 ['#payBtn', '#sendBtn', '#copyBtn'].forEach(sel => { const b = $(sel); if(b) b.addEventListener('click', ev => {   // something in an earlier step is missing: go back there instead of an error the customer can't see
   if(STEP === 3 && !$('#dlvSum').hidden) dlvConfirm();   // the time on top of step 3 was on screen: paying confirms it
+  autoUnk();
   for(const n of [1, 2]){ const e = stepErrs(n); if(Object.keys(e).length){ ev.preventDefault(); ev.stopImmediatePropagation(); setStep(n); setTimeout(() => showStepErrs(e), 60); return; } } }, true); });
 // a refresh or a closed sheet keeps the customer's place: the cart opens again on the step they were on, unless an earlier step is now missing something (Khalid, 3 Dec 2026)
 function stepResume(){ let n = 1; try { n = Math.min(3, Math.max(1, +sessionStorage.getItem('awe_step') || 1)); } catch(e){}
