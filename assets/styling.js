@@ -21,6 +21,8 @@
     hol: 'ورد هولندا ما هو داخل في المجموع: سعره يتغير وينباع بالكرتون، فشوف تفاصيله في صفحته.',
     shut: 'طلبات ورد الجملة من الرياض متوقفة حالياً. اطلب التنسيقة جاهزة من تحت، أو شوف وردها في ورد هولندا.'
   };
+  // Awe Floral never sends a customer to the wholesale site: the page shows the flowers and how many, with no wholesale price, link or cart
+  var SHOP = false;
   var pre = EN ? '/en' : '';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -74,33 +76,33 @@
       var L = line(c), num = '<span class="sty-n">' + (i + 1) + '</span>';
       var guide = c.guide ? '<a class="sty-guide" href="' + pre + '/flowers/' + c.guide + '.html">' + T.about + ' ' + esc(c.gname) + '</a>' : '';
       if (!L) {
-        return '<li class="sty-row off" id="row-' + c.k + '">' + num + '<div class="sty-main"><b>' + esc(c.name) + '</b><span class="sty-need">' + T.need + ' ' + c.stems + '</span>' +
-          '<p class="sty-none">' + T.none + ' · <a href="' + pre + '/holland.html?q=' + encodeURIComponent(c.hq) + '">' + T.holland + '</a></p>' + guide + '</div></li>';
+        return '<li class="sty-row' + (SHOP ? ' off' : '') + '" id="row-' + c.k + '">' + num + '<div class="sty-main"><b>' + esc(c.name) + '</b><span class="sty-need">' + T.need + ' ' + c.stems + '</span>' +
+          (SHOP ? '<p class="sty-none">' + T.none + ' · <a href="' + pre + '/holland.html?q=' + encodeURIComponent(c.hq) + '">' + T.holland + '</a></p>' : '') + guide + '</div></li>';
       }
       var it = L.cur.it, h = !!it._nl, more = L.q > need(it, c);
       if (h) dutch = true; else { total += L.sum; add.push(it.id + ':' + L.q); }
-      var alts = L.o.length > 1 ? '<div class="sty-alts" hidden>' + L.o.map(function (x) {
+      var alts = SHOP && L.o.length > 1 ? '<div class="sty-alts" hidden>' + L.o.map(function (x) {
         return '<button type="button" data-k="' + c.k + '" data-id="' + key(x.it) + '" aria-pressed="' + (key(x.it) === key(it)) + '">' +
           '<img src="' + img(x.it) + '" alt="" loading="lazy" width="64" height="64"><span>' + esc(x.it.n) + '</span><small class="num">' + money(x.it.p1) + '</small></button>';
       }).join('') + '</div>' : '';
-      var qty = h
+      var qty = !SHOP ? '<span class="sty-need">' + T.need + ' <span class="num">' + c.stems + '</span> ' + unit({}, c.stems) + '</span>' : h
         ? '<span class="sty-need">' + T.need + ' <span class="num">' + c.stems + '</span> · ' +
           (EN ? '<span class="num">' + money(it.p1) + '</span> per ' + unit(it, 1) : 'سعر ال' + unit(it, 1) + ' <span class="num">' + money(it.p1) + '</span>') + '</span>' +
           '<span class="sty-src">' + T.from + '</span>'
         : '<span class="sty-need">' + T.need + ' <span class="num">' + c.stems + '</span> · ' + T.get + ' <span class="num">' + L.q + '</span> ' + unit(it, L.q) +
           (more ? ' <small>(' + T.min + ')</small>' : '') + '</span>';
-      var acts = '<span class="sty-acts">' + (L.o.length > 1 ? '<button type="button" class="sty-chg" data-chg="' + c.k + '" data-label="' + T.change + ' (' + L.o.length + ')">' + T.change + ' (' + L.o.length + ')</button>' : '') +
-        (h ? '<a class="sty-hl" href="' + pre + '/holland.html?id=' + encodeURIComponent(it.id) + '">' + T.see + '</a>' : '') + guide + '</span>';
+      var acts = '<span class="sty-acts">' + (SHOP && L.o.length > 1 ? '<button type="button" class="sty-chg" data-chg="' + c.k + '" data-label="' + T.change + ' (' + L.o.length + ')">' + T.change + ' (' + L.o.length + ')</button>' : '') +
+        (SHOP && h ? '<a class="sty-hl" href="' + pre + '/holland.html?id=' + encodeURIComponent(it.id) + '">' + T.see + '</a>' : '') + guide + '</span>';
       return '<li class="sty-row' + (h ? ' nl' : '') + '" id="row-' + c.k + '">' + num +
         '<img class="sty-ph" src="' + img(it) + '" alt="" width="72" height="72" loading="lazy">' +
         '<div class="sty-main"><b>' + esc(c.name) + '</b><span class="sty-var">' + esc(it.n) + (it.l ? ' · ' + esc(EN ? it.l.replace('سم', 'cm') : it.l) : '') + '</span>' +
-        qty + (L.cur.ok ? '' : '<span class="sty-diff">' + T.diff + '</span>') + acts + alts + '</div>' +
-        (h ? '<span class="sty-sum"></span>' : '<b class="sty-sum num">' + money(L.sum) + '</b>') + '</li>';
+        qty + (!SHOP || L.cur.ok ? '' : '<span class="sty-diff">' + T.diff + '</span>') + acts + alts + '</div>' +
+        (h || !SHOP ? '<span class="sty-sum"></span>' : '<b class="sty-sum num">' + money(L.sum) + '</b>') + '</li>';
     }).join('');
     var href = pre + '/bunches.html?add=' + add.join(',') + '&from=' + encodeURIComponent(C.slug);
     [].forEach.call(document.querySelectorAll('[data-total]'), function (el) { el.innerHTML = money(total); });
     // nothing from Riyadh stock to add (wholesale paused, or every flower comes from Holland): no total, no add button
-    var none = CLOSED || !add.length;
+    var none = !SHOP || CLOSED || !add.length;
     [].forEach.call(document.querySelectorAll('.sty-total, .sty-bar, [data-addall]'), function (el) { el.style.display = none ? 'none' : ''; });
     [].forEach.call(document.querySelectorAll('[data-addall]'), function (a) {
       if (add.length) { a.href = href; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
@@ -108,7 +110,7 @@
     var extra = $('#styExtra');
     if (extra) {
       var over = C.items.some(function (c) { var L = line(c); return L && !L.cur.it._nl && L.q > need(L.cur.it, c); });
-      extra.hidden = !(over || dutch || CLOSED);
+      extra.hidden = !SHOP || !(over || dutch || CLOSED);
       extra.textContent = CLOSED ? T.shut : dutch ? T.hol + (over ? ' ' + T.extra + '.' : '') : T.extra;
     }
   }
