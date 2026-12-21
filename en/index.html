@@ -3183,7 +3183,7 @@ function orderDataBase(msg, pay){
   const occ = OCCASIONS.find(o => o.k === $('#fOcc').value);
   return {
     id: ORDER_ID, tok: ORDER_TOK, kind:'gift', name: $('#fName').value.trim(), phone: val('fPhone'), total: Math.round(cartTotal()*100)/100,
-    date: expOn() ? ryToday() : $('#fDate').value, slot: expOn() ? 'Express delivery' : $('#fSlot').value, exp: expOn() ? 1 : undefined, xf: expOn() ? expFee() : undefined, sf: expOn() ? undefined : smallFee(), area: who() === 'gift' && !addrKnown() ? 'Doesn’t know the address' : [val('fAddr'), mapLink()].filter(Boolean).join(' · '),
+    date: expOn() ? ryToday() : $('#fDate').value, slot: expOn() ? 'Express delivery' : $('#fSlot').value, exp: expOn() ? 1 : undefined, xf: expOn() ? expFee() : undefined, sf: expOn() ? undefined : smallFee(), area: who() === 'gift' && !addrKnown() ? 'ما يعرف العنوان' : [val('fAddr'), mapLink()].filter(Boolean).join(' · '),
     gift: who() === 'gift', anon: who() === 'gift' && $('#fAnon').checked ? 1 : undefined, sname: who() === 'gift' && !$('#fAnon').checked ? val('fSName') : '', rname: val('fRName'), rphone: val('fRPhone'), occ: occ ? occ.name : $('#fOcc').value === 'plain' ? 'Plain card' : '', remind: !!(occ && $('#fRemind').checked),
     pay, cpn: offerPick().code || undefined, bv: bvOf(), gc: gcPart() ? GC.code : undefined, gcu: gcPart() || undefined, cimg: ownCard() ? CIMG.id : undefined, cfin: ownCard() && CIMG.msg ? 1 : undefined, items: cart.map(i => ({ code: PRODUCTS[i.pid].code || i.pid, fid: PRODUCTS[i.pid].colors && i.color ? photoKey(i.pid, i.color) : String(PRODUCTS[i.pid].code || i.pid), n: itemName(i) + (i.food ? ' + ' + FOOD.name : ''), q: i.qty, p: unitPrice(i), img: itemPhoto(i) })), msg };
 }
