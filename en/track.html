@@ -246,7 +246,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => { if(e.target.closest('#rvBox')) rvEdit = true; });   // keep what they typed when the page refreshes itself
 let CUR = null;   // the order on screen
-let EDIT = false, EQ = {}, CEDIT = false, CDRAFT = null, CX = false, DAYOPEN = false, DDR = {};   // DDR: daily subscription card drafts by day   // CEDIT: editing the gift card's message
+let REDIT = false, EDIT = false, EQ = {}, CEDIT = false, CDRAFT = null, CX = false, DAYOPEN = false, DDR = {};   // DDR: daily subscription card drafts by day   // CEDIT: editing the gift card's message
 // the server prices the edited order before saving (discount, express fee, stock): PREV is its answer for the current EQ
 let PREV = null, PREV_T = 0;
 const STALE_TX = 'Your order changed on another page. We refreshed it: check it and edit again.', PAYING_TX = 'A payment is open for this order right now. Finish it, or wait a few minutes and try again.';
@@ -350,7 +350,7 @@ function render(j){
       <a class="btn" href="${esc(j.rlink + '&l=' + (document.documentElement.lang === 'en' ? 'en' : 'ar') + '#edit')}">I’ll pick the time myself</a></div></div>` : ''}
     ${j.rlink && !resched && !ww && !off && !delivered ? `<div class="card"><h2>Let the recipient follow the gift</h2><p class="sub" style="margin:0 0 10px">Send them a link that shows where the gift is and when the driver arrives, without the price or your name. If the gift is a surprise, do not send it.</p>
       <div class="acts" style="margin:0"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent((document.documentElement.lang === 'en' ? 'A flower gift from Awe Floral is on its way to you 💐 Follow it here: ' : '\u0639\u0646\u062f\u0643 \u0647\u062f\u064a\u0629 \u0648\u0631\u062f \u0645\u0646 \u0623\u0648 \u0641\u0644\u0648\u0631\u0627 \u0641\u064a \u0627\u0644\u0637\u0631\u064a\u0642 \u0644\u0643 \ud83d\udc90 \u062a\u0627\u0628\u0639\u0647\u0627 \u0645\u0646 \u0647\u0646\u0627: ') + j.rlink)}" target="_blank" rel="noopener">Send the tracking link to the recipient</a></div></div>` : ''}
-    ${ww ? `<div class="card ww"><h2>Waiting for the location of ${ww.rname ? esc(ww.rname) : 'the recipient'}</h2><p class="sub" style="margin:0 0 10px">${ww.sent ? `We sent ${ww.rname ? 'to ' + esc(ww.rname) : 'to the recipient'} a link to set their location and delivery time, and we haven’t received it yet. We are preparing your order and will deliver it as soon as the location arrives. You can speed things up by sending them the link yourself:` : `We need the location of ${ww.rname ? esc(ww.rname) : 'the recipient'} and a delivery time. Send them the link to set it, or set it yourself if you know where they are:`}</p>${ww.anon ? '<p class="sub" style="margin:0 0 10px;color:#C0392B">Your gift is anonymous: if you send the link from your phone they’ll know it’s from you. Copy the link and have someone else send it, or set the location yourself.</p>' : ''}
+    ${ww ? `<div class="card ww"><h2>Waiting for the location of ${ww.rname ? esc(ww.rname) : 'Recipient'}</h2><p class="sub" style="margin:0 0 10px">${ww.sent ? `We sent ${ww.rname ? 'to ' + esc(ww.rname) : 'to the recipient'} a link to set their location and delivery time, and we haven’t received it yet. We are preparing your order and will deliver it as soon as the location arrives. You can speed things up by sending them the link yourself:` : `We need the location of ${ww.rname ? esc(ww.rname) : 'Recipient'} and a delivery time. Send them the link to set it, or set it yourself if you know where they are:`}</p>${ww.anon ? '<p class="sub" style="margin:0 0 10px;color:#C0392B">Your gift is anonymous: if you send the link from your phone they’ll know it’s from you. Copy the link and have someone else send it, or set the location yourself.</p>' : ''}
       ${ww.link ? `<div class="acts" style="margin:0"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent('Hi ' + (ww.rname || '') + ', a flower gift from Awe Floral is coming to you 💐 Set your location and delivery time here: ' + ww.link)}" target="_blank" rel="noopener">Send the link to the recipient on WhatsApp</a><button class="btn" type="button" id="wwCopy" data-l="${esc(ww.link)}">Copy link</button><a class="btn" href="${esc(ww.link + '&l=' + (document.documentElement.lang === 'en' ? 'en' : 'ar') + '#edit')}">📍 I’ll set their location</a></div>` : ''}</div>` : ''}
     ${j.prep ? `<div class="card"><h2>${(j.prepN || 1) > 1 ? 'Photos of your order before it left' : 'Your order before it left'}</h2><p class="sub" style="margin:0 0 8px">Taken by our team once the order was finished.</p>${Array.from({ length: Math.max(1, j.prepN || 1) }, (_, i) => `<img class="dlvph" src="/m/track/photo?k=prep${i ? '&i=' + i : ''}&t=${encodeURIComponent(tok)}" alt="Photo of the finished order" loading="lazy" decoding="async"${i ? ' style="margin-top:10px"' : ''} onerror="${i ? 'this.remove()' : "this.closest('.card').hidden=true"}">`).join('')}</div>` : ''}
     ${!off && j.shrph && j.shrph.p ? `<div class="card"><h2>Driver's pickup photo</h2><p class="sub" style="margin:0 0 8px">Taken by the driver when he collected your order from the shop.</p><img class="dlvph" src="${esc(j.shrph.p)}" alt="Photo of the driver collecting the order" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.card').hidden=true"></div>` : ''}
@@ -391,6 +391,15 @@ function render(j){
       <div class="vat"><span>of which 15% VAT</span><span class="num">${moneyH(vatShown)}</span></div>${note}`; })()}
       ${EDIT ? `<div class="acts" style="margin-top:12px"><button class="btn primary" type="button" id="editSave">Save changes</button><button class="btn" type="button" id="editCancel">Cancel</button></div><p class="sub" id="editMsg" style="margin:8px 0 0"></p>` : ''}</div>` : ''}
     ${j.daily && !off ? dailyHtml(j, slotTx) : ''}
+    ${j.rcp && !off && !delivered && !EDIT ? `<div class="card" id="rcpBox" style="margin-top:12px"><h2>Recipient</h2>${REDIT ? `
+      <label class="sub" for="rcpName" style="display:block;margin-bottom:6px">Recipient name</label>
+      <input id="rcpName" maxlength="40" dir="auto" value="${esc(j.rcp.name || '')}" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">
+      <label class="sub" for="rcpPhone" style="display:block;margin:10px 0 6px">Recipient mobile</label>
+      <input id="rcpPhone" inputmode="numeric" dir="ltr" maxlength="14" placeholder="05XXXXXXXX" value="${esc(j.rcp.phone || '')}" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">
+      <div class="acts" style="margin-top:10px"><button class="btn primary" type="button" id="rcpSave">Save</button><button class="btn" type="button" id="rcpCancel">Cancel</button></div>
+      <p class="sub" id="rcpMsg" style="margin:6px 0 0"></p>` : `
+      <p style="margin:0 0 10px"><strong>${esc(j.rcp.name || '—')}</strong> · <span dir="ltr" class="num">${esc(j.rcp.phone || '—')}</span></p>
+      ${j.rcp.edit ? '<button class="btn" type="button" id="rcpEdit">✏️ عدّل اسم المستلم أو جواله</button>' : '<p class="sub" style="margin:0">We’ve started preparing your order. For any change, message us on WhatsApp.</p>'}`}</div>` : ''}
     ${j.card && !off && !delivered && !EDIT ? `<div class="card" id="cardBox" style="margin-top:12px"><h2>Gift card</h2>${CEDIT ? `
       <label class="sub" for="cardTxt" style="display:block;margin-bottom:6px">Card message</label>
       <textarea id="cardTxt" maxlength="200" rows="4" dir="auto" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(CDRAFT != null ? CDRAFT : (j.card.text || ''))}</textarea>
@@ -558,6 +567,9 @@ else {
   if(e.target.closest('#cxBtn')){ CX = true; if(CUR) render(CUR); return; }
   if(e.target.closest('#cxNo')){ CX = false; if(CUR) render(CUR); return; }
   if(e.target.closest('#cxGo')){ cxSend(e.target.closest('#cxGo')); return; }
+  if(e.target.closest('#rcpEdit')){ REDIT = true; if(CUR) render(CUR); const t = $('#rcpName'); if(t) t.focus(); return; }
+  if(e.target.closest('#rcpCancel')){ REDIT = false; if(CUR) render(CUR); return; }
+  if(e.target.closest('#rcpSave')){ rcpSave(e.target.closest('#rcpSave')); return; }
   if(e.target.closest('#cardEdit')){ CEDIT = true; if(CUR) render(CUR); const t = $('#cardTxt'); if(t) t.focus(); return; }
   if(e.target.closest('#cardCancel')){ CEDIT = false; CDRAFT = null; if(CUR) render(CUR); return; }
   if(e.target.closest('#cardSave')){ cardSave(e.target.closest('#cardSave')); return; }
@@ -578,6 +590,21 @@ async function cxSend(btn){
     if(j.ok){ CX = false; load(); return; }
     if(msg){ msg.style.color = '#C0392B'; msg.textContent = j.error === 'paying' ? PAYING_TX : j.error === 'late' ? 'Your order is out for delivery and can’t be cancelled now.' : 'We couldn’t send it, please try again.'; }
   } catch(e){ if(msg){ msg.style.color = '#C0392B'; msg.textContent = 'Check your internet connection and try again.'; } }
+  btn.disabled = false;
+}
+async function rcpSave(btn){
+  const msg = $('#rcpMsg'), name = (($('#rcpName') || {}).value || '').trim(), phone = (($('#rcpPhone') || {}).value || '').trim();
+  const bad = t => { if(msg){ msg.style.color = '#C0392B'; msg.textContent = t; } };
+  if(!name) return bad('Enter the recipient’s name.');
+  const p = phone.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '').replace(/^966(?=5)/, '0').replace(/^(?=5\d{8}$)/, '0');
+  if(!/^05\d{8}$/.test(p)) return bad('The mobile number must be 10 digits starting with 05.');
+  btn.disabled = true; if(msg){ msg.style.color = ''; msg.textContent = 'Saving…'; }
+  try {
+    const r = await tfetch(API + '/track/recipient', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, name, phone: p }) }, 10000);
+    const j = await r.json().catch(() => ({}));
+    if(j.ok){ REDIT = false; load(); return; }
+    bad(j.error === 'locked' ? 'We’ve started preparing your order. For any change, message us on WhatsApp.' : j.error === 'phone' ? 'The mobile number must be 10 digits starting with 05.' : 'We couldn’t save, please try again.');
+  } catch(e){ bad('Check your internet connection and try again.'); }
   btn.disabled = false;
 }
 async function cardSave(btn){

@@ -246,7 +246,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => { if(e.target.closest('#rvBox')) rvEdit = true; });   // keep what they typed when the page refreshes itself
 let CUR = null;   // the order on screen
-let EDIT = false, EQ = {}, CEDIT = false, CDRAFT = null, CX = false, DAYOPEN = false, DDR = {};   // DDR: daily subscription card drafts by day   // CEDIT: editing the gift card's message
+let REDIT = false, EDIT = false, EQ = {}, CEDIT = false, CDRAFT = null, CX = false, DAYOPEN = false, DDR = {};   // DDR: daily subscription card drafts by day   // CEDIT: editing the gift card's message
 // the server prices the edited order before saving (discount, express fee, stock): PREV is its answer for the current EQ
 let PREV = null, PREV_T = 0;
 const STALE_TX = 'طلبك تغيّر من صفحة ثانية. حدّثنا الصفحة، راجع طلبك وعدّل من جديد.', PAYING_TX = 'فيه دفع مفتوح لهذا الطلب الحين. كمّله أو انتظر دقائق وجرّب.';
@@ -391,6 +391,15 @@ function render(j){
       <div class="vat"><span>منها ضريبة القيمة المضافة 15%</span><span class="num">${moneyH(vatShown)}</span></div>${note}`; })()}
       ${EDIT ? `<div class="acts" style="margin-top:12px"><button class="btn primary" type="button" id="editSave">احفظ التعديل</button><button class="btn" type="button" id="editCancel">إلغاء</button></div><p class="sub" id="editMsg" style="margin:8px 0 0"></p>` : ''}</div>` : ''}
     ${j.daily && !off ? dailyHtml(j, slotTx) : ''}
+    ${j.rcp && !off && !delivered && !EDIT ? `<div class="card" id="rcpBox" style="margin-top:12px"><h2>المستلم</h2>${REDIT ? `
+      <label class="sub" for="rcpName" style="display:block;margin-bottom:6px">اسم المستلم</label>
+      <input id="rcpName" maxlength="40" dir="auto" value="${esc(j.rcp.name || '')}" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">
+      <label class="sub" for="rcpPhone" style="display:block;margin:10px 0 6px">جوال المستلم</label>
+      <input id="rcpPhone" inputmode="numeric" dir="ltr" maxlength="14" placeholder="05XXXXXXXX" value="${esc(j.rcp.phone || '')}" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">
+      <div class="acts" style="margin-top:10px"><button class="btn primary" type="button" id="rcpSave">احفظ</button><button class="btn" type="button" id="rcpCancel">إلغاء</button></div>
+      <p class="sub" id="rcpMsg" style="margin:6px 0 0"></p>` : `
+      <p style="margin:0 0 10px"><strong>${esc(j.rcp.name || '—')}</strong> · <span dir="ltr" class="num">${esc(j.rcp.phone || '—')}</span></p>
+      ${j.rcp.edit ? '<button class="btn" type="button" id="rcpEdit">✏️ عدّل اسم المستلم أو جواله</button>' : '<p class="sub" style="margin:0">بدأنا نجهّز طلبك، فلأي تعديل راسلنا على الواتساب.</p>'}`}</div>` : ''}
     ${j.card && !off && !delivered && !EDIT ? `<div class="card" id="cardBox" style="margin-top:12px"><h2>كرت الإهداء</h2>${CEDIT ? `
       <label class="sub" for="cardTxt" style="display:block;margin-bottom:6px">نص الكرت</label>
       <textarea id="cardTxt" maxlength="200" rows="4" dir="auto" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(CDRAFT != null ? CDRAFT : (j.card.text || ''))}</textarea>
@@ -558,6 +567,9 @@ else {
   if(e.target.closest('#cxBtn')){ CX = true; if(CUR) render(CUR); return; }
   if(e.target.closest('#cxNo')){ CX = false; if(CUR) render(CUR); return; }
   if(e.target.closest('#cxGo')){ cxSend(e.target.closest('#cxGo')); return; }
+  if(e.target.closest('#rcpEdit')){ REDIT = true; if(CUR) render(CUR); const t = $('#rcpName'); if(t) t.focus(); return; }
+  if(e.target.closest('#rcpCancel')){ REDIT = false; if(CUR) render(CUR); return; }
+  if(e.target.closest('#rcpSave')){ rcpSave(e.target.closest('#rcpSave')); return; }
   if(e.target.closest('#cardEdit')){ CEDIT = true; if(CUR) render(CUR); const t = $('#cardTxt'); if(t) t.focus(); return; }
   if(e.target.closest('#cardCancel')){ CEDIT = false; CDRAFT = null; if(CUR) render(CUR); return; }
   if(e.target.closest('#cardSave')){ cardSave(e.target.closest('#cardSave')); return; }
@@ -578,6 +590,21 @@ async function cxSend(btn){
     if(j.ok){ CX = false; load(); return; }
     if(msg){ msg.style.color = '#C0392B'; msg.textContent = j.error === 'paying' ? PAYING_TX : j.error === 'late' ? 'طلبك طلع للتوصيل، ما نقدر نلغيه الحين.' : 'ما قدرنا نرسل، جرّب مرة ثانية.'; }
   } catch(e){ if(msg){ msg.style.color = '#C0392B'; msg.textContent = 'تأكد من الإنترنت وجرّب مرة ثانية.'; } }
+  btn.disabled = false;
+}
+async function rcpSave(btn){
+  const msg = $('#rcpMsg'), name = (($('#rcpName') || {}).value || '').trim(), phone = (($('#rcpPhone') || {}).value || '').trim();
+  const bad = t => { if(msg){ msg.style.color = '#C0392B'; msg.textContent = t; } };
+  if(!name) return bad('اكتب اسم المستلم.');
+  const p = phone.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '').replace(/^966(?=5)/, '0').replace(/^(?=5\d{8}$)/, '0');
+  if(!/^05\d{8}$/.test(p)) return bad('رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05.');
+  btn.disabled = true; if(msg){ msg.style.color = ''; msg.textContent = 'نحفظ…'; }
+  try {
+    const r = await tfetch(API + '/track/recipient', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, name, phone: p }) }, 10000);
+    const j = await r.json().catch(() => ({}));
+    if(j.ok){ REDIT = false; load(); return; }
+    bad(j.error === 'locked' ? 'بدأنا نجهّز طلبك، فلأي تعديل راسلنا على الواتساب.' : j.error === 'phone' ? 'رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05.' : 'ما قدرنا نحفظ، جرّب مرة ثانية.');
+  } catch(e){ bad('تأكد من الإنترنت وجرّب مرة ثانية.'); }
   btn.disabled = false;
 }
 async function cardSave(btn){

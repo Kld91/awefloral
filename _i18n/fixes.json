@@ -3311,7 +3311,7 @@
  "5129": "as it arrived to the customer",
  "5130": "Order photo from a customer",
  "5131": "Waiting for the location of",
- "5132": "the recipient",
+ "5132": "Recipient",
  "5133": "We sent",
  "5134": "to ",
  "5135": "to the recipient",
@@ -4051,5 +4051,11 @@
  "5858": "🚚 Free delivery inside Riyadh on orders from SAR 65; pick the day and time in the next step. Express delivery within an hour is also available.",
  "5859": "Free delivery inside Riyadh on orders from SAR 65; pick the day and time in the next step. Express delivery within an hour is also available.",
  "5860": "Done, we will contact the recipient for their location 🌷",
- "5861": "Done, we will contact the recipient for their location"
+ "5861": "Done, we will contact the recipient for their location",
+ "589": "Recipient name",
+ "591": "Recipient mobile",
+ "5862": "✏️ Edit recipient name or mobile",
+ "5863": "We’ve started preparing your order. For any change, message us on WhatsApp.",
+ "5864": "Enter the recipient’s name.",
+ "5865": "The mobile number must be 10 digits starting with 05."
 }
