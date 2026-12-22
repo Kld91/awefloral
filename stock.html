@@ -1037,7 +1037,7 @@ async function load(){
 let MORE = null;   // null: not loaded · a promise while loading · true once merged
 const xLeft = () => DATA.more ? Math.max(0, (DATA.more.n || 0)) : 0;
 function xPaint(){
-  const b = $('#xBtn'), h = $('#xHint'), on = !!DATA.more && MORE !== true, n = xLeft().toLocaleString('en');
+  const b = $('#xBtn'), h = $('#xHint'), on = !!DATA.more && xLeft() > 0 && MORE !== true, n = xLeft().toLocaleString('en');
   if(b){ b.hidden = !on; if(on && MORE === null){ b.disabled = false; b.textContent = `+${n} صنف إضافي من مزارع هولندا · اعرضها كلها`; } }
   if(h){ h.hidden = !on || browsing(); if(on && MORE === null){ h.disabled = false; h.textContent = `ما لقيت اللي تبيه؟ اعرض +${n} صنف إضافي`; } }
 }
