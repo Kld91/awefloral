@@ -32,7 +32,7 @@ export default {
       if (!/\.(html|xml|txt)$/i.test(f)) { const a = await env.ASSETS.fetch(req); if (a.status !== 404) return a; }   // data, scripts, styles and images are shared
       if (p.endsWith('/')) return Response.redirect('https://www.rawnbatat.com' + p.replace(/\/$/, '.html'), 301);
       if (WH.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/holland.html' : '/holland.html'), 302);   // a wholesale page that is gone (a type out of season): the imports page, never a loop to Awe Floral
-      return Response.redirect('https://www.awefloral.com' + p + u.search, 301);   // gift-shop pages stay on Awe Floral
+      return notFound(env, u, req);   // anything else: this site's own 404 page. It never sends a visitor to Awe Floral (the two sites don't show each other)
     }
     if (WH.test(p)) return Response.redirect('https://www.rawnbatat.com' + p + u.search, 301);   // old wholesale addresses
     if (!/\.[a-z0-9]{1,8}$/i.test(p) && !p.endsWith('/') && WH.test(p + '.html')) return Response.redirect('https://www.rawnbatat.com' + p + '.html' + u.search, 301);   // the same, without .html
