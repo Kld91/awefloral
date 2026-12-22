@@ -13,6 +13,8 @@
   try { var qs = new URLSearchParams(location.search); src = (qs.get('src') || (qs.has('gclid') || qs.has('gbraid') || qs.has('wbraid') ? 'gads' : qs.has('ttclid') ? 'tiktok' : '')).toLowerCase(); } catch(e){}   // a Google Ads click carries gclid
   if(!src && /(^|\.)(google|bing|yahoo|duckduckgo|yandex)\./i.test((document.referrer.split('/')[2] || ''))) src = 'seo';
   if(src) store.set('awe_src', src); else src = store.get('awe_src') || 'direct';
+  /* the ad id (utm_content) from an Instagram ad link: kept so the order is credited to its campaign */
+  try { var uq = new URLSearchParams(location.search); if(uq.has('src')){ var ua = uq.get('utm_content') || ''; if(/^\d{6,20}$/.test(ua)) store.set('awe_ad', ua); else localStorage.removeItem('awe_ad'); } } catch(e){}
 
   var vid = store.get('awe_vid'); if(!vid){ vid = Math.random().toString(36).slice(2, 12); store.set('awe_vid', vid); }
   function beacon(type, extra){

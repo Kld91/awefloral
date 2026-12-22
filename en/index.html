@@ -1252,7 +1252,8 @@ function track(ev, value, items, paid){
 function gev(name, params){ try { if(window.gtag) gtag('event', name, Object.assign({ source: SRC, site_section: 'gifts' }, params || {})); } catch(e){} }
 /* dashboard events: visit · view · add · checkout · order (only when API is set) */
 let VID = store.get('awe_vid'); if(!VID){ VID = Math.random().toString(36).slice(2, 12); store.set('awe_vid', VID); }
-const adIds = () => { const c = n => { try { return decodeURIComponent((document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || ''); } catch(e){ return ''; } }; return { fbp: c('_fbp'), fbc: c('_fbc') }; };   // Meta browser ids, so a paid order sent from the server matches the visit
+try{const u_=new URLSearchParams(location.search);if(u_.has('src')){const a_=u_.get('utm_content')||'';/^\d{6,20}$/.test(a_)?localStorage.setItem('awe_ad',a_):localStorage.removeItem('awe_ad')}}catch(e){}   // the ad id from an Instagram ad link, so each order is credited to its campaign
+const adIds = () => { const c = n => { try { return decodeURIComponent((document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || ''); } catch(e){ return ''; } }; let ad = ''; try { ad = localStorage.getItem('awe_ad') || ''; } catch(e){} return { fbp: c('_fbp'), fbc: c('_fbc'), ad }; };   // Meta browser ids, so a paid order sent from the server matches the visit
 // the manager's own devices stay out of the numbers: open awefloral.com/?test=1 once on each (?test=0 undoes it)
 try { if(/[?&]test=1\b/.test(location.search)) localStorage.setItem('awe_test', '1'); if(/[?&]test=0\b/.test(location.search)) localStorage.removeItem('awe_test'); } catch(e){}
 const IS_TEST = (() => { try { return localStorage.getItem('awe_test') === '1'; } catch(e){ return false; } })();
