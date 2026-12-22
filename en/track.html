@@ -399,7 +399,7 @@ function render(j){
       <div class="acts" style="margin-top:10px"><button class="btn primary" type="button" id="rcpSave">Save</button><button class="btn" type="button" id="rcpCancel">Cancel</button></div>
       <p class="sub" id="rcpMsg" style="margin:6px 0 0"></p>` : `
       <p style="margin:0 0 10px"><strong>${esc(j.rcp.name || '—')}</strong> · <span dir="ltr" class="num">${esc(j.rcp.phone || '—')}</span></p>
-      ${j.rcp.edit ? '<button class="btn" type="button" id="rcpEdit">✏️ عدّل اسم المستلم أو جواله</button>' : '<p class="sub" style="margin:0">We’ve started preparing your order. For any change, message us on WhatsApp.</p>'}`}</div>` : ''}
+      ${j.rcp.edit ? '<button class="btn" type="button" id="rcpEdit">✏️ Edit recipient name or mobile</button>' : '<p class="sub" style="margin:0">We’ve started preparing your order. For any change, message us on WhatsApp.</p>'}`}</div>` : ''}
     ${j.card && !off && !delivered && !EDIT ? `<div class="card" id="cardBox" style="margin-top:12px"><h2>Gift card</h2>${CEDIT ? `
       <label class="sub" for="cardTxt" style="display:block;margin-bottom:6px">Card message</label>
       <textarea id="cardTxt" maxlength="200" rows="4" dir="auto" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(CDRAFT != null ? CDRAFT : (j.card.text || ''))}</textarea>
