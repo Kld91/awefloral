@@ -2330,7 +2330,8 @@ function expFeeNow(){ try { if(xfPend()) return 0; const g = expGeo(); return g 
 async function rkReady(){ const g = expGeo(); if(!g) return; const key = (+g.lat).toFixed(4) + ',' + (+g.lng).toFixed(4); if(typeof RK[key] === 'number') return;
   try { const j = await (await fetch(API + '/roadkm?lat=' + g.lat + '&lng=' + g.lng, { signal: tsig(6000) })).json(); if(j && typeof j.km === 'number') RK[key] = j.km; } catch(e){} }
 function expFree(){ return EXP.free > 0 && cartGross() - offerPick().off >= EXP.free; }   // big orders: express on us
-function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } return p; }
+let _RYF = null, _RYC = null, _RYT = 0;
+function ryNow(){ if(_RYC && Date.now() - _RYT < 3e4) return Object.assign({}, _RYC); const p = {}; try { (_RYF = _RYF || new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' })).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } _RYC = p; _RYT = Date.now(); return Object.assign({}, p); }
 function ryToday(){ const r = ryNow(); return isoLocal(new Date(r.year, r.month - 1, r.day)); }
 // manual pause: date → hours shut (index 0 = 9–10 am … 14 = 11–12 pm); past dates do nothing
 const SLOT_STOP = {};   // e.g. { '2026-12-01': [0, 1, 2] } shuts 9–10, 10–11 and 11–12 that day

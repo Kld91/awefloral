@@ -1018,7 +1018,8 @@ function dayLabel(iso){
   if(diff === 1) return 'يوصل بكرة';
   try { return 'يوصل ' + new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long', day:'numeric', month:'long'}).format(dt); } catch(e){ return 'يوصل ' + iso; }
 }
-function ryNow(){ const p = {}; try { new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } return p; }
+let _RYF = null, _RYC = null, _RYT = 0;
+function ryNow(){ if(_RYC && Date.now() - _RYT < 3e4) return Object.assign({}, _RYC); const p = {}; try { (_RYF = _RYF || new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Riyadh', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hourCycle:'h23' })).formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; }); } catch(e){} if(!p.year){ const d = new Date(); Object.assign(p, { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(), hour:d.getHours() }); } _RYC = p; _RYT = Date.now(); return Object.assign({}, p); }
 function nlShip(){   // the next Tuesday shipment: orders in by Sunday 5 pm Riyadh time land in Riyadh that Tuesday, delivered to the customer on Wednesday
   const r = ryNow(), today = new Date(r.year, r.month - 1, r.day), now = new Date(r.year, r.month - 1, r.day, r.hour, r.minute || 0);
   const close = new Date(today); close.setDate(close.getDate() + (7 - today.getDay()) % 7); close.setHours(NL_CLOSE_H, 0, 0, 0);

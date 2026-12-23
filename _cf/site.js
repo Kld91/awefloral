@@ -21,9 +21,9 @@ export default {
       if (u.hostname !== 'www.rawnbatat.com') return Response.redirect('https://www.rawnbatat.com' + p + u.search, 301);
       // the home page is the imports; Riyadh stock is back as «Express» (stock.html, our own stock, 2 Dec 2026); bunches and wholesale/ stay off
       // the home page is Express (our Riyadh stock, stock.html); the imports live on /holland.html (Khalid, 2 Dec 2026)
-      if (p === '/' || p === '/index.html') return (await get('/rb/stock.html')) || notFound(env, u, req);
-      if (p === '/en/' || p === '/en/index.html') return (await get('/rb/en/stock.html')) || notFound(env, u, req);
-      if (p === '/stock.html' || p === '/en/stock.html') return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/') + u.search, 301);
+      // Express is off (Khalid, 23 Dec 2026): the home page goes to the imports
+      if (p === '/' || p === '/index.html' || p === '/stock.html') return Response.redirect('https://www.rawnbatat.com/holland.html' + u.search, 302);
+      if (p === '/en/' || p === '/en/index.html' || p === '/en/stock.html') return Response.redirect('https://www.rawnbatat.com/en/holland.html' + u.search, 302);
       if (/^\/(en\/)?(bunches\.html|wholesale\/.*)$/.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/'), 302);
       if (p === '/en') return Response.redirect('https://www.rawnbatat.com/en/', 301);
       if (p === '/sitemap.xml' || p === '/robots.txt') return (await get('/rb' + p)) || notFound(env, u, req);

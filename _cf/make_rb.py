@@ -20,8 +20,8 @@ def pages():
         r = os.path.relpath(f, D).replace(os.sep, '/')
         if not r.startswith('rb/'): yield f, r
 
-NAV_AR = [('/', 'اكسبرس'), ('/holland.html', 'ورد مستورد'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
-NAV_EN = [('/en/', 'Express'), ('/en/holland.html', 'Imported flowers'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
+NAV_AR = [('/holland.html', 'ورد مستورد'), ('/holland-small.html', 'كميات صغيرة'), ('/accessories.html', 'إكسسوارات'), ('/business.html', 'حساب المحل')]   # Riyadh stock (bunches, stock) is off for now; it comes back later as «اكسبرس»
+NAV_EN = [('/en/holland.html', 'Imported flowers'), ('/en/holland-small.html', 'Small boxes'), ('/en/accessories.html', 'Accessories'), ('/en/business.html', 'Shop account')]
 
 # the import pages: flowers from markets worldwide, not «Holland» (applied to the pages and to their data files alike)
 WORLD = [
@@ -334,7 +334,7 @@ def main():
         rbm = []
         for f in sorted(glob.glob(os.path.join(D, 'rb', '**', '*.html'), recursive=True)):
             r = os.path.relpath(f, os.path.join(D, 'rb')).replace(os.sep, '/')
-            if re.match(r'^(en/)?((bunches|orders|track)\.html|wholesale/)', r): continue
+            if re.match(r'^(en/)?((bunches|orders|track|stock)\.html|wholesale/)', r): continue
             loc = RB + '/' + ({'stock.html': '', 'en/stock.html': 'en/'}.get(r, r))
             pr = '1.0' if r in ('stock.html', 'en/stock.html') else '0.6' if '/' in r.replace('en/', '', 1) else '0.8'
             rbm.append('<url><loc>%s</loc><priority>%s</priority></url>' % (loc, pr))
