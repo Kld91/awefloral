@@ -81,7 +81,7 @@
       if (h) dutch = true; else { total += L.sum; add.push(it.id + ':' + L.q); }
       var alts = L.o.length > 1 ? '<div class="sty-alts" hidden>' + L.o.map(function (x) {
         return '<button type="button" data-k="' + c.k + '" data-id="' + key(x.it) + '" aria-pressed="' + (key(x.it) === key(it)) + '">' +
-          '<img src="' + img(x.it) + '" alt="" loading="lazy" width="64" height="64"><span>' + esc(x.it.n) + '</span><small class="num">' + money(x.it.p1) + '</small></button>';
+          '<img src="' + img(x.it) + '" alt="" loading="lazy" width="64" height="64" onerror="this.style.visibility=\'hidden\'"><span>' + esc(x.it.n) + '</span><small class="num">' + money(x.it.p1) + '</small></button>';
       }).join('') + '</div>' : '';
       var qty = h
         ? '<span class="sty-need">' + T.need + ' <span class="num">' + c.stems + '</span> · ' +
@@ -92,7 +92,7 @@
       var acts = '<span class="sty-acts">' + (L.o.length > 1 ? '<button type="button" class="sty-chg" data-chg="' + c.k + '" data-label="' + T.change + ' (' + L.o.length + ')">' + T.change + ' (' + L.o.length + ')</button>' : '') +
         (h ? '<a class="sty-hl" href="' + pre + '/holland.html?id=' + encodeURIComponent(it.id) + '">' + T.see + '</a>' : '') + guide + '</span>';
       return '<li class="sty-row' + (h ? ' nl' : '') + '" id="row-' + c.k + '">' + num +
-        '<img class="sty-ph" src="' + img(it) + '" alt="" width="72" height="72" loading="lazy">' +
+        '<img class="sty-ph" src="' + img(it) + '" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
         '<div class="sty-main"><b>' + esc(c.name) + '</b><span class="sty-var">' + esc(it.n) + (it.l ? ' · ' + esc(EN ? it.l.replace('سم', 'cm') : it.l) : '') + '</span>' +
         qty + (L.cur.ok ? '' : '<span class="sty-diff">' + T.diff + '</span>') + acts + alts + '</div>' +
         (h ? '<span class="sty-sum"></span>' : '<b class="sty-sum num">' + money(L.sum) + '</b>') + '</li>';
