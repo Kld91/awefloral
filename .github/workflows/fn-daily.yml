@@ -34,7 +34,7 @@ jobs:
           if N.get('day') != today or len(N.get('items') or []) < 500:
               print('not ready', N.get('day'), len(N.get('items') or [])); sys.exit(0)
           B = json.load(open('holland.json', encoding='utf-8'))
-          B['items'] = N['items']; B['updated'] = N['updated']; B['source'] = 'floranow'
+          B['items'] = N['items']; B['updated'] = N['updated']; B['source'] = 'm'
           json.dump(B, open('holland.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
           open('/tmp/ok', 'w').write('1'); print('items', len(N['items']))
           PY
