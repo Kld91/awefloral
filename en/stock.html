@@ -1105,7 +1105,7 @@ function rowHTML(it){
     <div class="t">
       <span class="nm">${esc(it.ca || it.ga)}${it.c ? ' · ' + esc(colorName(it.c)) : ''}</span>
       <span class="en">${esc(it.n)}</span>
-      <span class="sp">${[it.l ? esc(it.l) : '', headSize(it) ? 'Head size ' + headSize(it).txt.replace(' About', '') : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>
+      <span class="sp">${[it.l ? esc(it.l) : '', it.dm ? 'Head size ' + it.dm + ' cm' : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : ''].filter(Boolean).join(' · ')}</span>
       <div class="tags"><span class="tag${it.x ? ' ex' : ''}">${esc(dayLabel(iso(deliverDate(it))))}</span>${it.dl ? '<span class="tag deal">Deal</span>' : ''}</div>
       <span class="pr num">${priceH(it.p1, it.w)} <small>${('per ' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small>${it.s > 1 ? `<small class="bq"> · ${it.s} ${uPlural(it, it.s)} for ${moneyH(shopP(it.p1) * it.s)}</small>` : ''}</span>
     </div>
