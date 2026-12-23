@@ -111,6 +111,7 @@ body.closed .bizc:not([hidden]){display:grid}
 .t .nm{font-weight:500;font-size:14.5px;line-height:1.35}
 .t .en{font-size:12px;color:var(--muted);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t .sp{font-size:12px;color:var(--muted)}
+.lens{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.lens .ln{font:inherit;font-size:12px;line-height:1.2;padding:5px 9px;border:1px solid var(--line);background:#fff;color:var(--ink,#111);border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.lens .ln small{color:var(--muted);font-size:11px}.lens .ln.on{border-color:var(--ink,#111);background:var(--ink,#111);color:#fff}.lens .ln.on small{color:#ddd}
 .t .pr{font-size:15px;font-weight:700}
 .t .pr small{font-size:12px;font-weight:500;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
@@ -1274,15 +1275,32 @@ function imgFb(el){ if(el.dataset.fb) return; el.dataset.fb = 1; const c = el.da
   else if(t) el.src = SM(t); else el.style.opacity = 0; }
 // the product sheet: the large photo, then the small one, then the same fallback as the list (some grower photos are missing)
 function pvFb(el){ if(!el.dataset.s2){ el.dataset.s2 = 1; const sm = el.dataset.sm; if(sm && el.src.indexOf(sm) < 0){ el.src = sm; return; } } imgFb(el); }
-function rowHTML(it){
+/* one card per variety: its stem lengths and lots are options inside the card (Khalid, 23 Dec 2026) */
+const CLEAN = [[/\s*\((?:classic|Classic|CLASSIC)\)/g, ''], [/\bAbs\b/g, ''], [/\bHydran\b/g, 'Hydrangea'], [/\bKleurbeh\.?/gi, 'Mixed colours'], [/\bTurqouise\b/g, 'Turquoise'], [/\b[Oo]ther\b/g, 'Mixed'], [/\s{2,}/g, ' ']];
+function cleanN(n){ let s = String(n || ''); CLEAN.forEach(([r, b]) => { s = s.replace(r, b); }); s = s.trim(); return s || String(n || ''); }
+const vKey = it => [typeKey(it), cleanN(it.n).toLowerCase(), it.c || '', it.o || ''].join('|');
+const lenN = it => parseInt(it.l, 10) || 0;
+const PICK = {}; let LASTG = new Map();
+function groupRows(a){
+  const m = new Map();
+  a.forEach(it => { const k = vKey(it); let g = m.get(k); if(!g){ g = []; m.set(k, g); } g.push(it); });
+  LASTG = new Map();
+  return [...m.entries()].map(([k, v]) => { const first = v[0], vs = v.slice().sort((x, y) => lenN(x) - lenN(y) || x.p1 - y.p1); LASTG.set(k, vs); return { k, vs, rep: vs.find(x => x.id === PICK[k]) || first }; });
+}
+function lensHTML(it, vs){
+  if(!vs || vs.length < 2) return '';
+  const cnt = {}; vs.forEach(v => { cnt[v.l] = (cnt[v.l] || 0) + 1; });
+  return `<div class="lens" role="group" aria-label="الطول">${vs.map(v => `<button type="button" class="ln${v.id === it.id ? ' on' : ''}" data-pick="${v.id}" aria-pressed="${v.id === it.id}">${esc(v.l || 'طول واحد')}${cnt[v.l] > 1 ? ' · ' + esc(nlTag(v).replace('يوصلك ', '')) : ''}<small class="num">${fmtN(v.p1)}</small></button>`).join('')}</div>`;
+}
+function rowHTML(it, vs){
   const img = it.i ? `<img data-src="${esc(SM(it.i))}" alt="" decoding="async" data-t="${esc(it.ca||it.ga||'')}" data-c="${esc(it.c||'')}" onerror="imgFb(this)">` : `<span class="ph" style="${it.c ? dotStyle(it.c) + ';opacity:.45' : ''}"></span>`;
   return `<div class="row" data-id="${it.id}" role="button" tabindex="0" aria-label="${esc((it.ca||it.ga) + ' ' + it.n)}">
     ${img}
     <div class="t">
       <span class="nm">${esc(itName(it))}</span>
-      <span class="en">${esc(it.n)}</span>
-      <span class="sp">${[it.l ? esc(it.l) : '', it.dm ? 'حجم الرأس ' + it.dm + ' سم' : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : '', it.pi ? 'صورة توضيحية' : ''].filter(Boolean).join(' · ')}</span>${it.gr ? `<span class="gr">${esc(it.gr)}</span>` : ''}
-      <div class="tags"><span class="tag${it.x ? ' ex' : ''}">${esc(nlTag(it))}</span>${it.dl ? '<span class="tag deal">عرض</span>' : ''}</div>
+      <span class="en">${esc(cleanN(it.n))}</span>
+      <span class="sp">${[it.l && !(vs && vs.length > 1) ? esc(it.l) : '', it.dm ? 'حجم الرأس ' + it.dm + ' سم' : '', it.o ? esc(origin(it.o)) : '', it.q && it.q !== 'A1' ? esc(GRADE[it.q] || it.q) : '', it.pi ? 'صورة توضيحية' : ''].filter(Boolean).join(' · ')}</span>${it.gr ? `<span class="gr">${esc(it.gr)}</span>` : ''}
+      ${lensHTML(it, vs)}<div class="tags"><span class="tag${it.x ? ' ex' : ''}">${esc(nlTag(it))}</span>${it.dl ? '<span class="tag deal">عرض</span>' : ''}</div>
       ${minQ(it) > 1 ? `<span class="pr num bqt"><b>${minQ(it) > it.s ? 'أقل طلب ' : ''}${minQ(it)} ${uPlural(it, minQ(it))} · ${moneyH(packP(it))}</b> <small>${priceH(it.p1)} ${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small></span>` : `<span class="pr num">${priceH(it.p1)} <small>${('لل' + uName(it)).replace(/^per (\w+?)s$/, 'per $1')}</small></span>`}
     </div>
     <button class="add addq" type="button" data-quick="${it.id}" aria-label="أضف ${minQ(it)} ${uPlural(it, minQ(it))}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><small><span class="num">${minQ(it)}</span> ${uName(it)}</small></button>
@@ -1300,10 +1318,11 @@ function render(){
     const a = filtered();
     $('#listTitle').textContent = state.type || glabel || 'كل الأصناف';
     $('#tback').hidden = !state.type && !state.all;
-    $('#count').textContent = a.length ? nItems(a.length) : '';
+    const G = groupRows(a);
+    $('#count').textContent = a.length ? nItems(G.length) + (a.length > G.length ? ` · ${a.length.toLocaleString('en')} خيار` : '') : '';
     const bh = $('#budLeft'); if(bh){ const inCart = lines().length; bh.hidden = !state.bud; if(state.bud) bh.textContent = inCart ? `يتبقى من ميزانيتك ${fmtN(budLeft())} ر.س بعد السلة، ونعرض اللي يدخل فيها` : `نعرض الأصناف اللي أقل طلب لها ضمن ${fmtN(state.bud)} ر.س`; }
-    $('#list').innerHTML = a.length ? a.slice(0, state.shown).map(rowHTML).join('') : '<p class="empty">ما فيه أصناف بهالتصفية. جرّب تشيل بعض الفلاتر.</p>';
-    $('#more').hidden = a.length <= state.shown;
+    $('#list').innerHTML = a.length ? G.slice(0, state.shown).map(g => rowHTML(g.rep, g.vs)).join('') : '<p class="empty">ما فيه أصناف بهالتصفية. جرّب تشيل بعض الفلاتر.</p>';
+    $('#more').hidden = G.length <= state.shown;
     renderTypeRail();
     if(DATA.more) xPaint();
   }
@@ -2100,6 +2119,8 @@ $('#cLines').addEventListener('click', e => { const o = e.target.closest('[data-
 document.addEventListener('click', e => {
   const pn = e.target.closest('[data-paynow]'); if(pn){ payAgain(pn); return; }
   if(e.target.closest('[data-payretry]')){ closeSheet($('#paySheet')); renderCart(); openSheet($('#cSheet')); return; }
+  const pk = e.target.closest('[data-pick]');
+  if(pk){ e.stopPropagation(); const it = byId(pk.dataset.pick), row = pk.closest('.row'); if(it && row){ const k = vKey(it); PICK[k] = it.id; row.outerHTML = rowHTML(it, LASTG.get(k)); } return; }
   const q = e.target.closest('[data-quick]');
   if(q){ e.stopPropagation(); const it = byId(q.dataset.quick), mq = minQ(it); addCart(it.id, mq); toast(`أضفنا ${mq} ${uPlural(it, mq)}`); return; }   // the least the item can be ordered in
   const row = e.target.closest('.row[data-id]'); if(row){ openProduct(row.dataset.id); return; }
