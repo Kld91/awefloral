@@ -525,7 +525,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <ol class="steps">
         <li><div><b>اختر أصنافك</b><span>تُباع بالربطة الكاملة كما تُشحن من هولندا، والسعر المعروض للساق الواحدة.</span></div></li>
         <li><div><b>احجز أو ادفع</b><span>احجز بدون دفع ونرسل لك رابط الدفع بعد التأكيد، أو ادفع الحين بمدى أو Apple Pay أو بطاقة أو تمارا. نطلب من هولندا بعد الدفع، وبعدها الطلب ما يتلغى.</span></div></li>
-        <li><div><b>تاريخ التوصيل مكتوب على كل صنف</b><span>نطلبه لك من هولندا بعد ما تدفع، ونوصله مجاناً داخل الرياض. بدون حد أدنى للطلب.</span></div></li>
+        <li><div><b>تاريخ التوصيل مكتوب على كل صنف</b><span>نطلبه لك من هولندا بعد ما تدفع، ونوصله داخل الرياض: مجاناً فوق 250 ر.س، وغيرها 15 ر.س. بدون حد أدنى للطلب.</span></div></li>
       </ol>
     </section>
     <section><style>.tlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}.tlinks a{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:#fff}.tlinks a:hover{border-color:var(--ink)}.tlinks-h{font-size:15px;margin:0 0 10px}</style>
@@ -931,7 +931,7 @@ const GUIDE = {
     care:['كيس لكل لتر ماء تقريباً، وغيّره مع كل تغيير للماء.'] }
 };
 const FAQ = [
-  ['متى يوصل الطلب؟', 'كل صنف مكتوب عليه تاريخ وصوله لك. نطلبه من هولندا بعد الدفع، ونوصله مجاناً داخل الرياض في هذا التاريخ.'],
+  ['متى يوصل الطلب؟', 'كل صنف مكتوب عليه تاريخ وصوله لك. نطلبه من هولندا بعد الدفع، ونوصله داخل الرياض في هذا التاريخ: مجاناً فوق 250 ر.س، وغيرها 15 ر.س.'],
   ['ليش الكمية بالربطة؟', 'كل صنف ينباع بالكمية اللي يطلبها المورد في هولندا، وهي مكتوبة على الصنف. وما فيه حد أدنى لمجموع الطلب.'],
   ['السعر يشمل إيش؟', 'سعر الغصن شامل الشحن من هولندا والتخليص والضريبة. أسعار هولندا تتغير كل يوم، والسعر اللي تدفعه هو المكتوب لحظة الدفع.'],
   ['لو ما توفر الصنف؟', 'السعر يثبت لك لحظة الدفع. وإذا ما توفر صنف من طلبك في هولندا، نرجع لك قيمته كاملة أو نعطيك بديل توافق عليه.'],
@@ -1156,7 +1156,7 @@ async function load(){
 let MORE = null;   // null: not loaded · a promise while loading · true once merged
 const xLeft = () => DATA.more ? Math.max(0, (DATA.more.n || 0)) : 0;
 function xPaint(){
-  const b = $('#xBtn'), h = $('#xHint'), on = !!DATA.more && MORE !== true, n = xLeft().toLocaleString('en');
+  const b = $('#xBtn'), h = $('#xHint'), on = !!DATA.more && MORE !== true && xLeft() > 0, n = xLeft().toLocaleString('en');
   if(b){ b.hidden = !on; if(on && MORE === null){ b.disabled = false; b.textContent = `+${n} صنف إضافي من مزارع هولندا · اعرضها كلها`; } }
   if(h){ h.hidden = !on || browsing(); if(on && MORE === null){ h.disabled = false; h.textContent = `ما لقيت اللي تبيه؟ اعرض +${n} صنف إضافي`; } }
 }

@@ -85,10 +85,10 @@ def _trust(about, badges, more, href):
     return ('<div class="rb-trust" style="margin:6px 0 10px"><p style="margin:0 0 8px;color:#4A4F57;line-height:1.75">%s <a href="%s" style="color:inherit">%s</a></p>' % (about, href, more)
             + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' + ''.join(_BADGE % b for b in badges) + '</div></div>')
 TRUST_AR = _trust('روع النباتات شركة سعودية في الرياض، نستورد الورد بأنفسنا ونبيعه بالجملة للمحلات والفنادق ومنظمي المناسبات. نورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.',
-    [('سجل تجاري ورقم ضريبي', 'شركة روع النباتات للتجارة · س.ت 7030369826'), ('حجز مسبق', 'الحجز يُقفل الأحد 5 العصر، والتوصيل الأربعاء إذا اكتملت الشحنة'),
+    [('سجل تجاري', 'شركة روع النباتات للتجارة · س.ت 1010820691 · الرقم الموحد 7030369826'), ('توصيل بتاريخ محدد', 'كل صنف مكتوب عليه تاريخ وصوله، ونوصله داخل الرياض'),
      ('ضمان الكمية', 'إذا نقص صنف نرجع قيمته كاملة أو بديل توافق عليه'), ('دفع آمن', 'مدى والبطاقات عبر Tap، أو تمارا')], 'من نحن ←', '/about.html')
 TRUST_EN = _trust('Rawnbatat is a Saudi company in Riyadh. We import our own flowers and sell them wholesale to florists, hotels and event planners. We supply the branches of a major supermarket chain in Riyadh, and have a central warehouse and cold room in Riyadh.',
-    [('Registered company', 'Raw Alnabatat Trading Co. · CR 7030369826'), ('Pre-order', 'Booking closes Sunday 5 pm; delivered Wednesday if the shipment fills'),
+    [('Registered company', 'Raw Alnabatat Trading Co. · CR 1010820691 · Unified no. 7030369826'), ('Dated delivery', 'Each item shows its delivery date; delivered inside Riyadh'),
      ('Quantity guarantee', 'A missing variety is refunded in full, or a substitute you approve'), ('Secure payment', 'mada and cards via Tap, or Tamara')], 'About us →', '/en/about.html')
 FAQ_AR = ("  ['مين روع النباتات؟', 'شركة روع النباتات للتجارة في الرياض (سجل تجاري 7030369826، رقم ضريبي 311382735100003). نستورد الورد بأنفسنا، ونورّد لفروع سلسلة سوبرماركت كبرى في الرياض، ولدينا مستودع مركزي وغرفة تبريد في الرياض.'],\n"
           "  ['فيه حساب للمحلات والمنشآت؟', 'نعم. سجّل من صفحة «حساب المحل»، ونتواصل معك ونشرح لك كل المزايا.'],\n")
