@@ -170,8 +170,8 @@ def rebrand(h, rel):
     h = h.replace('aria-label="حسابي وطلباتي"', 'aria-label="طلباتي بالجملة"').replace('aria-label="My account and orders"', 'aria-label="My wholesale orders"')
     # the import pages: the basket minimum, shown before choosing
     # Riyadh same-day stock is off for now: no link promising tomorrow's delivery
-    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '<a href="stock.html">اكسبرس الرياض: من مخزوننا، يوصلك بكرة أو مستعجل خلال ساعات ←</a>')
-    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '<a href="stock.html">Riyadh Express: from our stock, next day or urgent within hours →</a>')
+    h = h.replace('<a href="bunches.html">تبي ورد يوصل بكرة؟ شوف الجملة المتوفرة في الرياض ←</a>', '')   # Express is off (23 Dec 2026)
+    h = h.replace('<a href="bunches.html">Need flowers tomorrow? See wholesale stock in Riyadh →</a>', '')
     # who we are, in one line under the home page title
     if base == 'holland.html':
         who = TRUST_EN if en else TRUST_AR
