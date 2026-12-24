@@ -1,12 +1,33 @@
 {
- "day": "2026-12-13",
- "items": 12607,
- "same": 10150,
- "held": 2136,
- "up": 89,
- "down": 109,
- "not_in_florazul": 123,
+ "day": "2026-12-24",
+ "items": 16980,
+ "not_in_florazul": 7134,
+ "same": 2930,
+ "down": 3138,
+ "held": 2351,
+ "up": 1427,
  "held_low": [
+  [
+   -0.666,
+   "b55e4333",
+   "Grevillea Dyed Xmas Mix",
+   48.65,
+   16.25
+  ],
+  [
+   -0.651,
+   "f1317540",
+   "Cymbidium La Vie Stella",
+   221.15,
+   77.1
+  ],
+  [
+   -0.648,
+   "92b4047a",
+   "Germini Mix Dream Red White Half doos",
+   13.2,
+   4.65
+  ],
   [
    -0.63,
    "d1a17fb0",
@@ -15,90 +36,90 @@
    81.25
   ],
   [
-   -0.613,
-   "c17eddd1",
-   "Cymbidium Barolo",
-   249.65,
-   96.65
+   -0.621,
+   "1257d74c",
+   "Magnolia Dyed Luxury Platium",
+   85.7,
+   32.5
   ],
   [
-   -0.601,
-   "6624c5a3",
-   "Eryngium Mag Blue Lagoon",
-   16.05,
-   6.4
+   -0.595,
+   "ea0e8d25",
+   "Germini Mix Dream Christmas Half doos",
+   11.1,
+   4.5
   ],
   [
-   -0.51,
-   "4a7851f3",
-   "Leucadendron Sal Blush Spray",
-   20.0,
-   9.8
+   -0.568,
+   "4d9c2360",
+   "Germini Mix Dream Indian Summer Half doos",
+   9.5,
+   4.1
   ],
   [
-   -0.406,
-   "94c2b2f8",
-   "Leucadendron Sal Blush Spray",
-   16.5,
-   9.8
+   -0.561,
+   "7574a404",
+   "Germini Rhapsody Half doos",
+   9.35,
+   4.1
   ],
   [
-   -0.397,
-   "87482468",
-   "Nutan Succession",
-   39.65,
-   23.9
+   -0.552,
+   "536ac334",
+   "Germini Franky Half doos",
+   7.7,
+   3.45
   ],
   [
-   -0.394,
-   "2498d690",
-   "Eryngium Magical Blue Lagoon",
-   11.8,
-   7.15
-  ],
-  [
-   -0.369,
-   "4d70c507",
-   "Limonium Saf Classic Blue",
-   7.45,
-   4.7
-  ],
-  [
-   -0.356,
-   "c8518f79",
-   "Limonium Piuma Dark Blue",
-   7.3,
-   4.7
-  ],
-  [
-   -0.345,
-   "d9305745",
-   "Hypericum Smiley Romance",
-   7.1,
-   4.65
+   -0.551,
+   "98971ae5",
+   "Germini Black Tie Doos",
+   12.25,
+   5.5
   ]
  ],
  "held_high": [
   [
-   11.59,
-   "59df643d",
-   "Dried Cortaderia Lao Grass Bleached L Pink P Stem",
-   15.6,
-   196.4
+   7.714,
+   "681e8681",
+   "Preserved Umbrella Fern Bleached Bunch",
+   12.4,
+   108.05
   ],
   [
-   11.59,
-   "eb47ffaf",
-   "Dried Cortaderia Lao Grass Bleached Milka P Stem",
-   15.6,
-   196.4
+   8.292,
+   "e57bdc29",
+   "Dried Typha Small Bleached B/25",
+   22.8,
+   211.85
   ],
   [
-   11.59,
-   "edcdd817",
-   "Dried Cortaderia Lao Grass Bleached Yellow P Stem",
-   15.6,
-   196.4
+   8.356,
+   "bfbd7ff7",
+   "Dried Rice Grass Bleached Bunch",
+   6.75,
+   63.15
+  ],
+  [
+   9.52,
+   "a24a76ef",
+   "BETULA MET Leaf",
+   27.0,
+   284.05
+  ],
+  [
+   10.738,
+   "a1f8729c",
+   "Hedera Rank Green",
+   6.1,
+   71.6
+  ],
+  [
+   11.258,
+   "50fe2d28",
+   "Salal Tip Golden Eagle",
+   67.2,
+   823.75
   ],
   [
    12.643,
@@ -108,46 +129,25 @@
    135.75
   ],
   [
-   12.931,
-   "d80c5403",
-   "Heliconia Wagneriana 'red Jewel'",
-   31.25,
-   435.35
-  ],
-  [
-   13.868,
+   13.95,
    "1adb888d",
    "Chrysanth Spray Mosaic Red",
    10.95,
-   162.8
+   163.7
   ],
   [
-   13.868,
+   13.95,
    "9cdb2b26",
    "Chrysanth Spray Mosaic Fuchsia",
    10.95,
-   162.8
+   163.7
   ],
   [
-   13.868,
+   13.95,
    "dbe61d37",
    "Chrysanth Spray Mosaic Blue",
    10.95,
-   162.8
-  ],
-  [
-   14.513,
-   "9e53ff6d",
-   "Heliconia Stricta Tropical",
-   20.65,
-   320.35
-  ],
-  [
-   18.649,
-   "e2a0d873",
-   "Pinus Strobus",
-   19.4,
-   381.2
+   163.7
   ]
  ]
 }
