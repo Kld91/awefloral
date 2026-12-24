@@ -22,9 +22,10 @@ export default {
       // the home page is the imports; Riyadh stock is back as «Express» (stock.html, our own stock, 2 Dec 2026); bunches and wholesale/ stay off
       // the home page is Express (our Riyadh stock, stock.html); the imports live on /holland.html (Khalid, 2 Dec 2026)
       // Express is off (Khalid, 23 Dec 2026): the home page goes to the imports
-      if (p === '/' || p === '/index.html' || p === '/stock.html') return Response.redirect('https://www.rawnbatat.com/holland.html' + u.search, 302);
-      if (p === '/en/' || p === '/en/index.html' || p === '/en/stock.html') return Response.redirect('https://www.rawnbatat.com/en/holland.html' + u.search, 302);
-      if (/^\/(en\/)?(bunches\.html|wholesale\/.*)$/.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/'), 302);
+      // the same pages without .html (/stock, /en/stock, /bunches) were still served and sellable: they go the same way
+      if (/^\/(index|stock)(\.html)?$/.test(p) || p === '/') return Response.redirect('https://www.rawnbatat.com/holland.html' + u.search, 302);
+      if (/^\/en\/(index|stock)(\.html)?$/.test(p) || p === '/en/') return Response.redirect('https://www.rawnbatat.com/en/holland.html' + u.search, 302);
+      if (/^\/(en\/)?(bunches(\.html)?|wholesale(\/.*)?)$/.test(p)) return Response.redirect('https://www.rawnbatat.com' + (p.startsWith('/en/') ? '/en/' : '/'), 302);
       if (p === '/en') return Response.redirect('https://www.rawnbatat.com/en/', 301);
       if (p === '/sitemap.xml' || p === '/robots.txt') return (await get('/rb' + p)) || notFound(env, u, req);
       const f = p.endsWith('/') ? p + 'index.html' : /\.[a-z0-9]{1,8}$/i.test(p) ? p : p + '.html';
