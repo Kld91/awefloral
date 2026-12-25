@@ -1,11 +1,11 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "items": 15756,
- "not_in_florazul": 5910,
- "same": 7485,
- "down": 3,
- "held": 2352,
- "up": 6,
+ "not_in_florazul": 6487,
+ "same": 4249,
+ "held": 2185,
+ "up": 1545,
+ "down": 1290,
  "held_low": [
   [
    -0.666,
@@ -15,27 +15,6 @@
    16.25
   ],
   [
-   -0.651,
-   "f1317540",
-   "Cymbidium La Vie Stella",
-   221.15,
-   77.1
-  ],
-  [
-   -0.648,
-   "92b4047a",
-   "Germini Mix Dream Red White Half doos",
-   13.2,
-   4.65
-  ],
-  [
-   -0.63,
-   "d1a17fb0",
-   "Cymbidium White Crystal",
-   219.65,
-   81.25
-  ],
-  [
    -0.621,
    "1257d74c",
    "Magnolia Dyed Luxury Platium",
@@ -43,38 +22,59 @@
    32.5
   ],
   [
-   -0.595,
-   "ea0e8d25",
-   "Germini Mix Dream Christmas Half doos",
-   11.1,
-   4.5
+   -0.571,
+   "634b0c0a",
+   "Germini Black Tie Doos",
+   12.25,
+   5.25
   ],
   [
-   -0.568,
-   "4d9c2360",
-   "Germini Mix Dream Indian Summer Half doos",
-   9.5,
-   4.1
-  ],
-  [
-   -0.561,
-   "7574a404",
-   "Germini Rhapsody Half doos",
-   9.35,
-   4.1
-  ],
-  [
-   -0.552,
-   "536ac334",
-   "Germini Franky Half doos",
-   7.7,
-   3.45
-  ],
-  [
-   -0.551,
+   -0.571,
    "98971ae5",
    "Germini Black Tie Doos",
    12.25,
+   5.25
+  ],
+  [
+   -0.562,
+   "5db1ea39",
+   "Anigozanthos Orange Velvet",
+   19.05,
+   8.35
+  ],
+  [
+   -0.549,
+   "8b4adc83",
+   "Eryngium Magical Blue Lagoon",
+   18.2,
+   8.2
+  ],
+  [
+   -0.53,
+   "c8fd21ec",
+   "Hypericum Sweet Romance",
+   9.9,
+   4.65
+  ],
+  [
+   -0.52,
+   "a0245c87",
+   "Germini Suri Doos",
+   10.2,
+   4.9
+  ],
+  [
+   -0.514,
+   "8da3ba35",
+   "Grevillea Dyed Autumno de Luxe",
+   38.0,
+   18.45
+  ],
+  [
+   -0.513,
+   "cc534071",
+   "Germini Pomponi Floyd Doos",
+   11.3,
    5.5
   ]
  ],
@@ -108,11 +108,11 @@
    284.05
   ],
   [
-   10.738,
+   10.721,
    "a1f8729c",
    "Hedera Rank Green",
    6.1,
-   71.6
+   71.5
   ],
   [
    11.258,
@@ -129,25 +129,25 @@
    135.75
   ],
   [
-   13.95,
+   14.068,
    "1adb888d",
    "Chrysanth Spray Mosaic Red",
    10.95,
-   163.7
+   165
   ],
   [
-   13.95,
+   14.068,
    "9cdb2b26",
    "Chrysanth Spray Mosaic Fuchsia",
    10.95,
-   163.7
+   165
   ],
   [
-   13.95,
+   14.068,
    "dbe61d37",
    "Chrysanth Spray Mosaic Blue",
    10.95,
-   163.7
+   165
   ]
  ]
 }
