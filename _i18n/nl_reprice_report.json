@@ -1,10 +1,11 @@
 {
- "day": "2026-12-25",
- "items": 9272,
- "same": 7080,
- "held": 2190,
- "up": 1,
- "down": 1,
+ "day": "2026-12-26",
+ "items": 14592,
+ "not_in_florazul": 5710,
+ "same": 6639,
+ "held": 2063,
+ "up": 101,
+ "down": 79,
  "held_low": [
   [
    -0.666,
@@ -28,13 +29,6 @@
    5.25
   ],
   [
-   -0.571,
-   "98971ae5",
-   "Germini Black Tie Doos",
-   12.25,
-   5.25
-  ],
-  [
    -0.562,
    "5db1ea39",
    "Anigozanthos Orange Velvet",
@@ -49,11 +43,18 @@
    8.2
   ],
   [
-   -0.53,
-   "c8fd21ec",
-   "Hypericum Sweet Romance",
-   9.9,
-   4.65
+   -0.542,
+   "54d0db56",
+   "Calla Capt Ventura",
+   34.85,
+   15.95
+  ],
+  [
+   -0.523,
+   "c0328614",
+   "Calla Capt Ventura",
+   39.7,
+   18.95
   ],
   [
    -0.52,
@@ -64,17 +65,17 @@
   ],
   [
    -0.514,
+   "11db373f",
+   "Calla Capt Ventura",
+   32.85,
+   15.95
+  ],
+  [
+   -0.514,
    "8da3ba35",
    "Grevillea Dyed Autumno de Luxe",
    38.0,
    18.45
-  ],
-  [
-   -0.513,
-   "cc534071",
-   "Germini Pomponi Floyd Doos",
-   11.3,
-   5.5
   ]
  ],
  "held_high": [
