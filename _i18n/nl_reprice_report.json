@@ -1,10 +1,11 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "items": 14226,
- "not_in_florazul": 5344,
- "same": 6818,
- "held": 2063,
- "up": 1,
+ "not_in_florazul": 5570,
+ "same": 6587,
+ "held": 2019,
+ "up": 22,
+ "down": 28,
  "held_low": [
   [
    -0.666,
@@ -49,11 +50,11 @@
    15.95
   ],
   [
-   -0.523,
-   "c0328614",
+   -0.542,
+   "ad47055e",
    "Calla Capt Ventura",
-   39.7,
-   18.95
+   34.85,
+   15.95
   ],
   [
    -0.52,
@@ -64,17 +65,17 @@
   ],
   [
    -0.514,
-   "11db373f",
-   "Calla Capt Ventura",
-   32.85,
-   15.95
-  ],
-  [
-   -0.514,
    "8da3ba35",
    "Grevillea Dyed Autumno de Luxe",
    38.0,
    18.45
+  ],
+  [
+   -0.514,
+   "c04ea845",
+   "Calla Capt Ventura",
+   32.85,
+   15.95
   ]
  ],
  "held_high": [
