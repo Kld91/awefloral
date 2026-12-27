@@ -1,11 +1,11 @@
 {
  "day": "2026-12-27",
- "items": 14226,
- "not_in_florazul": 5570,
- "same": 6587,
+ "items": 14289,
+ "not_in_florazul": 5633,
+ "same": 6635,
  "held": 2019,
- "up": 22,
- "down": 28,
+ "up": 1,
+ "down": 1,
  "held_low": [
   [
    -0.666,
