@@ -1,25 +1,18 @@
 {
- "day": "2026-12-27",
- "items": 14289,
- "not_in_florazul": 5633,
- "same": 6635,
- "held": 2019,
- "up": 1,
- "down": 1,
+ "day": "2026-12-28",
+ "items": 13667,
+ "not_in_florazul": 5225,
+ "same": 6365,
+ "held": 1944,
+ "up": 99,
+ "down": 34,
  "held_low": [
   [
-   -0.666,
-   "b55e4333",
-   "Grevillea Dyed Xmas Mix",
-   48.65,
-   16.25
-  ],
-  [
-   -0.621,
-   "1257d74c",
-   "Magnolia Dyed Luxury Platium",
-   85.7,
-   32.5
+   -0.605,
+   "096121ed",
+   "Asparagus Setaceus",
+   12.65,
+   5
   ],
   [
    -0.571,
@@ -29,32 +22,11 @@
    5.25
   ],
   [
-   -0.562,
-   "5db1ea39",
-   "Anigozanthos Orange Velvet",
-   19.05,
-   8.35
-  ],
-  [
    -0.549,
    "8b4adc83",
    "Eryngium Magical Blue Lagoon",
    18.2,
    8.2
-  ],
-  [
-   -0.542,
-   "54d0db56",
-   "Calla Capt Ventura",
-   34.85,
-   15.95
-  ],
-  [
-   -0.542,
-   "ad47055e",
-   "Calla Capt Ventura",
-   34.85,
-   15.95
   ],
   [
    -0.52,
@@ -65,17 +37,45 @@
   ],
   [
    -0.514,
-   "8da3ba35",
-   "Grevillea Dyed Autumno de Luxe",
-   38.0,
-   18.45
-  ],
-  [
-   -0.514,
-   "c04ea845",
+   "11db373f",
    "Calla Capt Ventura",
    32.85,
    15.95
+  ],
+  [
+   -0.513,
+   "cc534071",
+   "Germini Pomponi Floyd Doos",
+   11.3,
+   5.5
+  ],
+  [
+   -0.497,
+   "c95d2707",
+   "Germini Curry Doos",
+   9.85,
+   4.95
+  ],
+  [
+   -0.497,
+   "d3b80b98",
+   "Germini Phoenix Doos",
+   9.85,
+   4.95
+  ],
+  [
+   -0.495,
+   "4061a5fc",
+   "Germini Black Tie Diamond",
+   13.85,
+   7
+  ],
+  [
+   -0.473,
+   "94d273ea",
+   "Germini Black Tie Water/Hoes x60",
+   14.7,
+   7.75
   ]
  ],
  "held_high": [
