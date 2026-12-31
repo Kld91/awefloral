@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سجّل كمورّد · روع النباتات</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E3550">
+<link rel="preload" href="/assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<style>
+:root{--ground:#ECECEC;--paper:#FFF;--ink:#111;--muted:#646966;--line:#E3E3E3;--soft:#F4F4F2;--accent:#2E3550;--accent-soft:#ECEEF4;--ok:#1F7A4D;--ok-soft:#E7F4EC;--err:#B42318;--err-soft:#FEF3F2;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.6 var(--f);overflow-x:clip}
+button{font:inherit;cursor:pointer}
+header{background:var(--accent);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:19px}
+.lang{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 14px;font-weight:600;font-size:13px;min-height:34px}
+.hero{background:var(--accent);color:#fff;padding:10px 18px 50px;text-align:center}
+.hero h1{font-size:25px;margin:4px 0 6px;font-weight:700;line-height:1.3}
+.hero p{color:#D5D8E6;margin:0 auto;max-width:480px;font-size:14.5px}
+main{max-width:640px;margin:-34px auto 0;padding:0 14px 120px}
+main.flat{margin-top:14px}
+.steps{display:flex;background:var(--paper);border-radius:14px;padding:14px 8px;margin-bottom:12px}
+.steps div{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-align:center}
+.steps div::before{content:attr(data-n);width:30px;height:30px;border-radius:50%;background:var(--soft);border:1.5px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;position:relative;z-index:1}
+.steps div::after{content:"";position:absolute;top:15px;inset-inline-start:50%;width:100%;height:2px;background:var(--line)}
+.steps div:last-child::after{display:none}
+.steps div.on{color:var(--accent);font-weight:600}.steps div.on::before{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps div.done{color:var(--ok)}.steps div.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}.steps div.done::after{background:var(--ok)}
+.card{background:var(--paper);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card h2 small{font-weight:400;color:var(--muted);font-size:12.5px;margin-inline-start:auto}
+.sub{margin:0 0 6px;color:var(--muted);font-size:13px}
+.f{margin-top:10px}
+label.l{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+label.l i{color:#C2410C;font-style:normal}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);background:#fff}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23646966' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:12px 8px;background-repeat:no-repeat;background-position:left 14px center;padding-left:36px;padding-right:12px}
+[dir=ltr] select{background-position:right 14px center;padding-right:36px;padding-left:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.bad input,.bad select,.bad textarea,.bad .drop,.bad .pics{border-color:var(--err);background:var(--err-soft)}
+.em{color:var(--err);font-size:12.5px;margin-top:4px;display:none}.bad .em{display:block}
+.prod{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#FCFCFB}
+.ph{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.ph button{border:0;background:none;color:var(--err);font-size:13px;min-height:36px;padding:0 6px}
+.pics{display:flex;gap:8px;border-radius:12px;padding:2px}
+.pic{position:relative;width:86px;height:86px;flex:none;border:1.5px dashed #BFC3CC;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);font-size:11px;background:var(--paper);overflow:hidden;text-align:center;line-height:1.3;padding:4px}
+.pic.main{border-color:var(--accent);background:var(--accent-soft)}
+.pic svg{width:24px;height:24px;stroke:var(--accent);margin-bottom:3px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.pic .x{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:24px;padding:0;z-index:2}
+.pic .spin,.drop .spin{width:22px;height:22px;border:2.5px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.add{width:100%;margin-top:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600;padding:12px;border-radius:12px;min-height:48px}
+.drop{position:relative;display:flex;align-items:center;gap:10px;border:1.5px dashed #BFC3CC;border-radius:10px;padding:12px;color:var(--muted);font-size:13.5px;background:var(--paper);min-height:52px}
+.drop b{color:var(--accent);font-size:19px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.drop.has{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.drop .x{margin-inline-start:auto;position:relative;z-index:2;border:0;background:none;color:var(--err);font-size:13px;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 14px;min-height:40px;font-size:13.5px;cursor:pointer;user-select:none}
+.chips input{display:none}.chips label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.hp{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.rv h3{font-size:14.5px;margin:0;display:flex;justify-content:space-between;align-items:center}
+.rv h3 button{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;min-height:36px}
+.rv dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:14px}
+.rv dt{color:var(--muted)}.rv dd{margin:0;overflow-wrap:anywhere}
+.rp{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.rp:first-of-type{border-top:0}
+.rp img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft)}
+.fin{text-align:center;padding:30px 16px}
+.fin .ic{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.ref{display:inline-block;font:600 21px/1 ui-monospace,Menlo,monospace;background:var(--soft);padding:11px 18px;border-radius:10px;margin:10px 0;letter-spacing:1px;direction:ltr}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#1F7A4D;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px;min-height:48px}
+.alert{background:var(--err-soft);color:var(--err);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;display:none}
+.alert.on{display:block}
+.saved{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 0;min-height:18px}
+.bar{position:fixed;bottom:0;inset-inline:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:5}
+.bar button{flex:1;max-width:300px;font-weight:600;padding:13px;border-radius:12px;border:0;min-height:50px}
+.pri{background:var(--accent);color:#fff}.pri:disabled{opacity:.6}.sec{background:var(--soft);color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 20px}
+.secure{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b data-t="brand">روع النباتات</b><button class="lang" id="lang" type="button" aria-label="Language">English</button></header>
+<div class="hero" id="hero">
+  <h1 data-t="title">انضم لمورّدي روع النباتات</h1>
+  <p data-t="intro">نستورد الورد المقطوف والنباتات بالجملة. سجّل شركتك ومنتجاتك، ويتواصل معك فريق المشتريات مباشرة.</p>
+</div>
+<main id="main">
+  <div class="steps" id="steps"><div data-n="1" data-t="s1">الشركة</div><div data-n="2" data-t="s2">المنتجات</div><div data-n="3" data-t="s3">الشحن والمستندات</div><div data-n="4" data-t="s4">المراجعة</div></div>
+  <div class="alert" id="alert" role="alert"></div>
+
+  <form id="form" novalidate autocomplete="on">
+  <section data-s="1">
+    <div class="card"><h2><span data-t="h1">بيانات الشركة</span> <small data-t="st1">الخطوة 1 من 4</small></h2><p class="sub" data-t="sub1">بيانات المنشأة والشخص المسؤول عن التواصل.</p>
+      <div class="f" data-req="name"><label class="l" for="co_name"><span data-t="coName">اسم الشركة</span> <i>*</i></label><input id="co_name" autocomplete="organization" data-ph="coNamePh" placeholder="الاسم التجاري كما في السجل"><div class="em" data-t="eReq">هذه الخانة مطلوبة</div></div>
+      <div class="row">
+        <div class="f" data-req="country"><label class="l" for="co_country"><span data-t="country">الدولة</span> <i>*</i></label><select id="co_country"></select><div class="em" data-t="eSel">اختر من القائمة</div></div>
+        <div class="f" data-req="cr"><label class="l" for="co_cr"><span data-t="cr">رقم السجل التجاري</span> <i>*</i></label><input id="co_cr" dir="ltr"><div class="em" data-t="eReq">هذه الخانة مطلوبة</div></div>
+      </div>
+      <div class="f" data-req="contact"><label class="l" for="co_contact"><span data-t="contact">اسم المسؤول</span> <i>*</i></label><input id="co_contact" autocomplete="name"><div class="em" data-t="eReq">هذه الخانة مطلوبة</div></div>
+      <div class="row">
+        <div class="f" data-req="phone"><label class="l" for="co_phone"><span data-t="phone">جوال / واتساب</span> <i>*</i></label><input id="co_phone" type="tel" dir="ltr" autocomplete="tel" data-ph="phonePh" placeholder="مع رمز الدولة"><div class="em" data-t="ePhone">اكتب الرقم مع رمز الدولة</div></div>
+        <div class="f" data-req="email"><label class="l" for="co_email" data-t="email">البريد الإلكتروني</label><input id="co_email" type="email" dir="ltr" autocomplete="email"><div class="em" data-t="eEmail">البريد غير صحيح</div></div>
+      </div>
+      <div class="f"><label class="l" for="co_web" data-t="web">الموقع الإلكتروني (اختياري)</label><input id="co_web" type="url" dir="ltr" autocomplete="url"></div>
+      <div class="hp" aria-hidden="true"><label>Company code<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+    </div>
+  </section>
+
+  <section data-s="2" hidden>
+    <div class="card"><h2><span data-t="h2">منتجاتك</span> <small data-t="st2">الخطوة 2 من 4</small></h2><p class="sub" data-t="sub2">أضف كل صنف تقدر توفّره مع صور حقيقية وسعره.</p>
+      <div id="prods"></div>
+      <button class="add" id="addP" type="button" data-t="addP">+ أضف منتج</button>
+      <p class="hint" data-t="picHint">صورة حقيقية واحدة على الأقل لكل منتج (حتى 3 صور). الصور تنضغط تلقائياً قبل الرفع.</p>
+    </div>
+  </section>
+
+  <section data-s="3" hidden>
+    <div class="card"><h2><span data-t="h3">الشحن والدفع</span> <small data-t="st3">الخطوة 3 من 4</small></h2><p class="sub" data-t="sub3">شروط التوريد والشحن.</p>
+      <div class="row">
+        <div class="f" data-req="lead"><label class="l" for="sh_lead"><span data-t="lead">مدة الشحن</span> <i>*</i></label><select id="sh_lead"></select><div class="em" data-t="eSel">اختر من القائمة</div></div>
+        <div class="f" data-req="method"><label class="l" for="sh_method"><span data-t="method">طريقة الشحن</span> <i>*</i></label><select id="sh_method"></select><div class="em" data-t="eSel">اختر من القائمة</div></div>
+      </div>
+      <div class="row">
+        <div class="f" data-req="incoterm"><label class="l" for="sh_inc" data-t="incoterm">أساس السعر</label><select id="sh_inc"></select></div>
+        <div class="f" data-req="phyto"><label class="l" for="sh_phyto"><span data-t="phyto">شهادة صحة نباتية</span> <i>*</i></label><select id="sh_phyto"></select><div class="em" data-t="eSel">اختر من القائمة</div></div>
+      </div>
+      <div class="f" data-req="days"><label class="l"><span data-t="days">أيام الشحن المتاحة</span></label><div class="chips" id="sh_days"></div></div>
+      <div class="row3">
+        <div class="f"><label class="l" for="sh_min" data-t="minOrder">أقل قيمة للطلب (للشحنة)</label><input id="sh_min" inputmode="decimal" dir="ltr"></div>
+        <div class="f"><label class="l" for="sh_minCur" data-t="cur">العملة</label><select id="sh_minCur"></select></div>
+      </div>
+      <div class="f" data-req="pay"><label class="l" for="sh_pay"><span data-t="pay">شروط الدفع</span> <i>*</i></label><select id="sh_pay"></select><div class="em" data-t="eSel">اختر من القائمة</div></div>
+    </div>
+    <div class="card"><h2 data-t="h3b">المستندات</h2><p class="sub" data-t="sub3b">تُستخدم فقط لمراجعة طلبك ولا تُشارك مع أي طرف.</p>
+      <div class="f" data-req="doc_cr"><label class="l"><span data-t="docCr">السجل التجاري</span> <i>*</i></label><div class="drop" id="doc_cr"></div><div class="em" data-t="eDoc">ارفع السجل التجاري</div></div>
+      <div class="f"><label class="l" data-t="docPrices">قائمة الأسعار (اختياري)</label><div class="drop" id="doc_prices"></div></div>
+      <div class="f"><label class="l" for="notes" data-t="notes">ملاحظات</label><textarea id="notes" data-ph="notesPh" placeholder="المواسم، الأصناف الخاصة، أي تفاصيل إضافية"></textarea></div>
+    </div>
+  </section>
+
+  <section data-s="4" hidden>
+    <div class="card rv" id="review"></div>
+    <div class="card"><div class="f" data-req="agree"><label class="chk"><input type="checkbox" id="agree"><span data-t="agree">أقر بأن البيانات والصور صحيحة وتخص منتجاتنا.</span></label><div class="em" data-t="eAgree">لازم توافق على الإقرار</div></div></div>
+  </section>
+
+  <section data-s="5" hidden>
+    <div class="card fin"><div class="ic">✓</div>
+      <h2 style="justify-content:center;margin:0" data-t="doneT">وصلنا طلب التسجيل</h2>
+      <div class="ref" id="ref">SUP-0000</div>
+      <p class="hint" style="font-size:14px" data-t="doneP">احتفظ بالرقم المرجعي. يراجع فريق المشتريات طلبك ويتواصل معك على الواتساب.</p>
+      <a class="wa" id="waBtn" href="https://wa.me/966539804321" target="_blank" rel="noopener" data-t="waBtn">أرسل الرقم المرجعي على واتساب</a>
+    </div>
+  </section>
+  </form>
+  <p class="saved" id="saved"></p>
+  <p class="secure" id="secure" data-t="secure">🔒 بياناتك محفوظة وتُستخدم لأغراض الشراء فقط</p>
+  <footer data-t="foot">روع النباتات للتجارة</footer>
+</main>
+<div class="bar" id="bar"><button class="sec" id="back" type="button" hidden data-t="back">رجوع</button><button class="pri" id="next" type="button" data-t="next">التالي</button></div>
+
+<script>
+{
+const API = "https://awe-dashboard.le77en.workers.dev", WA = "966539804321", KEY = "sup_draft_v1";
+const I = {
+ ar:{brand:"روع النباتات",title:"انضم لمورّدي روع النباتات",intro:"نستورد الورد المقطوف والنباتات بالجملة. سجّل شركتك ومنتجاتك، ويتواصل معك فريق المشتريات مباشرة.",s1:"الشركة",s2:"المنتجات",s3:"الشحن والمستندات",s4:"المراجعة",
+  h1:"بيانات الشركة",st1:"الخطوة 1 من 4",sub1:"بيانات المنشأة والشخص المسؤول عن التواصل.",coName:"اسم الشركة",coNamePh:"الاسم التجاري كما في السجل",country:"الدولة",cr:"رقم السجل التجاري",contact:"اسم المسؤول",phone:"جوال / واتساب",phonePh:"مع رمز الدولة",email:"البريد الإلكتروني",web:"الموقع الإلكتروني (اختياري)",
+  h2:"منتجاتك",st2:"الخطوة 2 من 4",sub2:"أضف كل صنف تقدر توفّره مع صور حقيقية وسعره.",addP:"+ أضف منتج",picHint:"صورة حقيقية واحدة على الأقل لكل منتج (حتى 3 صور). الصور تنضغط تلقائياً قبل الرفع.",
+  prod:"منتج",del:"حذف",type:"الصنف",other:"اسم الصنف",color:"اللون",colorPh:"مثال: أحمر",len:"طول الساق (سم)",unit:"الوحدة",stem:"ساق",bunch:"ربطة",stems:"عدد السيقان في الربطة",price:"السعر للوحدة",cur:"العملة",moq:"أقل كمية للطلب",pics:"الصور",mainPic:"الصورة الرئيسية",pic:"صورة",
+  h3:"الشحن والدفع",st3:"الخطوة 3 من 4",sub3:"شروط التوريد والشحن.",lead:"مدة الشحن",method:"طريقة الشحن",incoterm:"أساس السعر",phyto:"شهادة صحة نباتية",days:"أيام الشحن المتاحة",minOrder:"أقل قيمة للطلب (للشحنة)",pay:"شروط الدفع",
+  h3b:"المستندات",sub3b:"تُستخدم فقط لمراجعة طلبك ولا تُشارك مع أي طرف.",docCr:"السجل التجاري",docPrices:"قائمة الأسعار (اختياري)",upDoc:"ارفع ملف PDF أو صورة",upPrices:"ارفع ملف PDF أو Excel أو صورة",notes:"ملاحظات",notesPh:"المواسم، الأصناف الخاصة، أي تفاصيل إضافية",remove:"إزالة",uploaded:"تم الرفع",
+  st4:"الخطوة 4 من 4",h4:"راجع بياناتك قبل الإرسال",edit:"تعديل",agree:"أقر بأن البيانات والصور صحيحة وتخص منتجاتنا.",
+  doneT:"وصلنا طلب التسجيل",doneP:"احتفظ بالرقم المرجعي. يراجع فريق المشتريات طلبك ويتواصل معك على الواتساب.",waBtn:"أرسل الرقم المرجعي على واتساب",waTxt:"السلام عليكم، سجّلت كمورّد لدى روع النباتات. رقمي المرجعي: ",
+  secure:"🔒 بياناتك محفوظة وتُستخدم لأغراض الشراء فقط",foot:"روع النباتات للتجارة",back:"رجوع",next:"التالي",review:"مراجعة الطلب",send:"إرسال الطلب",sending:"جاري الإرسال…",
+  eReq:"هذه الخانة مطلوبة",eSel:"اختر من القائمة",ePhone:"اكتب الرقم مع رمز الدولة",eEmail:"البريد غير صحيح",eDoc:"ارفع السجل التجاري",eAgree:"لازم توافق على الإقرار",ePic:"أضف صورة واحدة على الأقل",eNum:"اكتب رقم أكبر من صفر",
+  eFix:"فيه خانات ناقصة، صحّحها قبل المتابعة.",eUp:"انتظر لين يخلص رفع الملفات.",eBig:"الملف أكبر من 1.4 ميجا. ارفع نسخة أصغر.",eType:"نوع الملف غير مدعوم.",eNet:"ما قدرنا نرسل الطلب. تأكد من الاتصال وحاول مرة ثانية.",eBusy:"محاولات كثيرة. حاول بعد شوي.",
+  savedAt:"تم حفظ المسودة تلقائياً",restored:"رجّعنا لك المسودة المحفوظة.",choose:"اختر",top:"الأكثر توريداً للورد",all:"كل الدول",none:"بدون",
+  rCo:"الشركة",rCountry:"الدولة",rCr:"السجل",rContact:"المسؤول",rPhone:"الجوال",rEmail:"البريد",rProds:"المنتجات",rShip:"الشحن والدفع",rDocs:"المستندات",rMin:"أقل قيمة",rDays:"أيام الشحن",rNotes:"ملاحظات",yes:"نعم",no:"لا",
+  T:{rose:"جوري",spray:"بيبي روز",carn:"قرنفل",chrys:"كريزانتيمم",lily:"ليليوم",gerb:"جربيرا",hydr:"هدرنجا",gyps:"جبسوفيلا",alst:"الستروميريا",lisi:"ليزيانثوس",tulip:"توليب",sun:"دوار الشمس",calla:"كالا",anth:"أنثوريوم",orch:"أوركيد",green:"أوكالبتوس وخضرة",pot:"نباتات أصص",other:"أخرى"},
+  L:{d12:"1–2 يوم",d34:"3–4 أيام",d57:"5–7 أيام",w1:"أكثر من أسبوع"},M:{air:"جوي مبرّد",land:"بري مبرّد",sea:"بحري مبرّد"},P:{yes:"نعم، نصدرها مع كل شحنة",no:"لا"},
+  Y:{pre:"دفع مقدم 100%",part:"جزء مقدم والباقي عند الاستلام",cod:"عند الاستلام",n30:"آجل 30 يوم",n60:"آجل 60 يوم"},
+  D:{sat:"السبت",sun:"الأحد",mon:"الاثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة"}},
+ en:{brand:"Rawnbatat",title:"Become a Rawnbatat supplier",intro:"We import cut flowers and plants wholesale. Register your company and products, and our purchasing team will contact you directly.",s1:"Company",s2:"Products",s3:"Shipping & documents",s4:"Review",
+  h1:"Company details",st1:"Step 1 of 4",sub1:"Your company and the contact person.",coName:"Company name",coNamePh:"Legal name as registered",country:"Country",cr:"Registration number",contact:"Contact person",phone:"Mobile / WhatsApp",phonePh:"With country code",email:"Email",web:"Website (optional)",
+  h2:"Your products",st2:"Step 2 of 4",sub2:"Add every variety you can supply, with real photos and prices.",addP:"+ Add product",picHint:"At least one real photo per product (up to 3). Photos are compressed automatically before upload.",
+  prod:"Product",del:"Remove",type:"Variety",other:"Variety name",color:"Colour",colorPh:"e.g. Red",len:"Stem length (cm)",unit:"Unit",stem:"Stem",bunch:"Bunch",stems:"Stems per bunch",price:"Unit price",cur:"Currency",moq:"Minimum order qty",pics:"Photos",mainPic:"Main photo",pic:"Photo",
+  h3:"Shipping & payment",st3:"Step 3 of 4",sub3:"Supply and shipping terms.",lead:"Shipping time",method:"Shipping method",incoterm:"Price basis",phyto:"Phytosanitary certificate",days:"Available shipping days",minOrder:"Minimum order value (per shipment)",pay:"Payment terms",
+  h3b:"Documents",sub3b:"Used only to review your application and never shared.",docCr:"Company registration",docPrices:"Price list (optional)",upDoc:"Upload PDF or image",upPrices:"Upload PDF, Excel or image",notes:"Notes",notesPh:"Seasons, special varieties, any other details",remove:"Remove",uploaded:"Uploaded",
+  st4:"Step 4 of 4",h4:"Review before submitting",edit:"Edit",agree:"I confirm the information and photos are accurate and show our own products.",
+  doneT:"Application received",doneP:"Keep your reference number. Our purchasing team will review your application and contact you on WhatsApp.",waBtn:"Send your reference on WhatsApp",waTxt:"Hello, I registered as a supplier with Rawnbatat. My reference: ",
+  secure:"🔒 Your data is kept private and used for purchasing only",foot:"Rawnbatat Trading",back:"Back",next:"Next",review:"Review",send:"Submit application",sending:"Sending…",
+  eReq:"This field is required",eSel:"Please choose an option",ePhone:"Enter the number with country code",eEmail:"Invalid email",eDoc:"Upload your company registration",eAgree:"Please confirm the statement",ePic:"Add at least one photo",eNum:"Enter a number above zero",
+  eFix:"Some fields are missing. Please fix them to continue.",eUp:"Please wait for uploads to finish.",eBig:"File is larger than 1.4 MB. Please upload a smaller copy.",eType:"File type not supported.",eNet:"We couldn't send your application. Check your connection and try again.",eBusy:"Too many attempts. Please try again later.",
+  savedAt:"Draft saved automatically",restored:"We restored your saved draft.",choose:"Choose",top:"Main flower origins",all:"All countries",none:"None",
+  rCo:"Company",rCountry:"Country",rCr:"Registration",rContact:"Contact",rPhone:"Mobile",rEmail:"Email",rProds:"Products",rShip:"Shipping & payment",rDocs:"Documents",rMin:"Min. order",rDays:"Shipping days",rNotes:"Notes",yes:"Yes",no:"No",
+  T:{rose:"Rose",spray:"Spray rose",carn:"Carnation",chrys:"Chrysanthemum",lily:"Lilium",gerb:"Gerbera",hydr:"Hydrangea",gyps:"Gypsophila",alst:"Alstroemeria",lisi:"Lisianthus",tulip:"Tulip",sun:"Sunflower",calla:"Calla",anth:"Anthurium",orch:"Orchid",green:"Eucalyptus & greens",pot:"Potted plants",other:"Other"},
+  L:{d12:"1–2 days",d34:"3–4 days",d57:"5–7 days",w1:"Over a week"},M:{air:"Air, refrigerated",land:"Road, refrigerated",sea:"Sea, refrigerated"},P:{yes:"Yes, issued with every shipment",no:"No"},
+  Y:{pre:"100% prepayment",part:"Part prepaid, balance on delivery",cod:"On delivery",n30:"Net 30 days",n60:"Net 60 days"},
+  D:{sat:"Sat",sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri"}}
+};
+const CC = "AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW".split(" ");
+const TOP = ["KE","ET","NL","CO","EC","EG","ZA","IN","CN","TR"], CUR = ["USD","EUR","SAR","AED","EGP","KES","ETB"], INC = ["","FOB","CIF","CFR","CPT","DAP","EXW"];
+const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => [...(r || document).querySelectorAll(q)];
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let lang = "ar", step = 1, busy = 0, S = blank();
+function blank() { return { co: { name: "", country: "", cr: "", contact: "", phone: "", email: "", web: "" }, products: [newProd()], ship: { lead: "", method: "", incoterm: "", phyto: "", days: [], minOrder: "", minCur: "USD", pay: "" }, docs: { cr: null, prices: null }, notes: "", t0: Date.now() }; }
+function newProd() { return { type: "", other: "", color: "", len: "", unit: "stem", stems: "", price: "", cur: "USD", moq: "", imgs: [] }; }
+const t = (k) => I[lang][k] ?? k;
+try { const q = new URLSearchParams(location.search).get("lang"); lang = q === "en" || q === "ar" ? q : (localStorage.getItem("sup_lang") || ((navigator.language || "").startsWith("ar") ? "ar" : (navigator.language ? "en" : "ar"))); } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.co && Array.isArray(d.products)) { S = Object.assign(blank(), d); S.products = d.products.length ? d.products.map((p) => Object.assign(newProd(), p, { imgs: (p.imgs || []).filter((x) => x && x.id) })) : [newProd()]; ["cr", "prices"].forEach((k) => { if (!(S.docs[k] && S.docs[k].id)) S.docs[k] = null; }); S.restored = 1; } } catch (e) {}
+
+let saveT = 0;
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); $("#saved").textContent = t("savedAt"); } catch (e) {} }, 400); }
+
+function opts(sel, list, val, ph) { sel.innerHTML = (ph ? `<option value="">${esc(t("choose"))}</option>` : "") + list.map(([v, l]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}>${esc(l)}</option>`).join(""); }
+function countries() {
+  const sel = $("#co_country"); let dn = null;
+  try { dn = new Intl.DisplayNames([lang], { type: "region" }); } catch (e) {}
+  const nm = (c) => (dn && dn.of(c)) || c, o = (c) => `<option value="${c}"${S.co.country === c ? " selected" : ""}>${esc(nm(c))}</option>`;
+  const rest = CC.filter((c) => !TOP.includes(c)).sort((a, b) => nm(a).localeCompare(nm(b), lang));
+  sel.innerHTML = `<option value="">${esc(t("choose"))}</option><optgroup label="${esc(t("top"))}">${TOP.map(o).join("")}</optgroup><optgroup label="${esc(t("all"))}">${rest.map(o).join("")}</optgroup>`;
+}
+const cam = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function prodHTML(p, i) {
+  const T = I[lang].T, n = S.products.length;
+  const pics = [0, 1, 2].map((k) => { const im = p.imgs[k];
+    if (im && im.up) return `<div class="pic${k ? "" : " main"}"><div class="spin"></div></div>`;
+    if (im) return `<div class="pic${k ? "" : " main"}">${im.th ? `<img src="${esc(im.th)}" alt="">` : "✓"}<button type="button" class="x" data-rm="${i}:${k}" aria-label="${esc(t("remove"))}">×</button></div>`;
+    if (k > p.imgs.length) return "";
+    return `<div class="pic${k ? "" : " main"}">${cam}${esc(k ? t("pic") + " " + (k + 1) : t("mainPic"))}<input type="file" accept="image/*" data-pic="${i}" aria-label="${esc(t("pics"))}"></div>`; }).join("");
+  return `<div class="prod" data-i="${i}"><div class="ph"><span>${esc(t("prod"))} ${i + 1}</span>${n > 1 ? `<button type="button" data-del="${i}">${esc(t("del"))}</button>` : ""}</div>
+  <div class="row"><div class="f" data-pf="type"><label class="l"><span>${esc(t("type"))}</span> <i>*</i></label><select data-k="type">${`<option value="">${esc(t("choose"))}</option>` + Object.entries(T).map(([v, l]) => `<option value="${v}"${p.type === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><div class="em">${esc(t("eSel"))}</div></div>
+   <div class="f" data-pf="color"><label class="l"><span>${esc(t("color"))}</span> <i>*</i></label><input data-k="color" value="${esc(p.color)}" placeholder="${esc(t("colorPh"))}"><div class="em">${esc(t("eReq"))}</div></div></div>
+  ${p.type === "other" ? `<div class="f" data-pf="other"><label class="l"><span>${esc(t("other"))}</span> <i>*</i></label><input data-k="other" value="${esc(p.other)}"><div class="em">${esc(t("eReq"))}</div></div>` : ""}
+  <div class="row"><div class="f"><label class="l">${esc(t("len"))}</label><input data-k="len" inputmode="numeric" dir="ltr" value="${esc(p.len)}" placeholder="60"></div>
+   <div class="f"><label class="l">${esc(t("unit"))}</label><select data-k="unit"><option value="stem"${p.unit === "stem" ? " selected" : ""}>${esc(t("stem"))}</option><option value="bunch"${p.unit === "bunch" ? " selected" : ""}>${esc(t("bunch"))}</option></select></div></div>
+  ${p.unit === "bunch" ? `<div class="f" data-pf="stems"><label class="l"><span>${esc(t("stems"))}</span> <i>*</i></label><input data-k="stems" inputmode="numeric" dir="ltr" value="${esc(p.stems)}" placeholder="10"><div class="em">${esc(t("eNum"))}</div></div>` : ""}
+  <div class="row3"><div class="f" data-pf="price"><label class="l"><span>${esc(t("price"))}</span> <i>*</i></label><input data-k="price" inputmode="decimal" dir="ltr" value="${esc(p.price)}"><div class="em">${esc(t("eNum"))}</div></div>
+   <div class="f"><label class="l">${esc(t("cur"))}</label><select data-k="cur">${CUR.map((c) => `<option${p.cur === c ? " selected" : ""}>${c}</option>`).join("")}</select></div></div>
+  <div class="f" data-pf="moq"><label class="l"><span>${esc(t("moq"))}</span> <i>*</i></label><input data-k="moq" inputmode="numeric" dir="ltr" value="${esc(p.moq)}"><div class="em">${esc(t("eNum"))}</div></div>
+  <div class="f" data-pf="imgs"><label class="l"><span>${esc(t("pics"))}</span> <i>*</i></label><div class="pics">${pics}</div><div class="em">${esc(t("ePic"))}</div></div></div>`;
+}
+function drawProds() { $("#prods").innerHTML = S.products.map(prodHTML).join(""); }
+function drop(id, k, txt, acc) {
+  const el = $("#" + id), d = S.docs[k];
+  el.classList.toggle("has", !!(d && d.id));
+  el.innerHTML = d && d.up ? `<div class="spin"></div>` : d && d.id ? `<b>✓</b><span>${esc(t("uploaded"))}: ${esc(d.name)}</span><button type="button" class="x" data-rmdoc="${k}">${esc(t("remove"))}</button>` : `<b>⇪</b><span>${esc(t(txt))}</span><input type="file" accept="${acc}" data-doc="${k}">`;
+}
+function drawDocs() { drop("doc_cr", "cr", "upDoc", "application/pdf,image/*"); drop("doc_prices", "prices", "upPrices", "application/pdf,image/*,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); }
+function drawShip() {
+  const sh = S.ship, o = (m) => Object.entries(I[lang][m]);
+  opts($("#sh_lead"), o("L"), sh.lead, 1); opts($("#sh_method"), o("M"), sh.method, 1); opts($("#sh_phyto"), o("P"), sh.phyto, 1); opts($("#sh_pay"), o("Y"), sh.pay, 1);
+  opts($("#sh_inc"), INC.map((v) => [v, v || t("none")]), sh.incoterm, 0); opts($("#sh_minCur"), CUR.map((c) => [c, c]), sh.minCur, 0);
+  $("#sh_min").value = sh.minOrder;
+  $("#sh_days").innerHTML = Object.entries(I[lang].D).map(([v, l]) => `<label><input type="checkbox" value="${v}"${sh.days.includes(v) ? " checked" : ""}>${esc(l)}</label>`).join("");
+}
+function fillCo() { for (const k of ["name", "cr", "contact", "phone", "email", "web"]) $("#co_" + k).value = S.co[k] || ""; $("#notes").value = S.notes || ""; }
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = lang === "ar" ? "سجّل كمورّد · روع النباتات" : "Supplier registration · Rawnbatat";
+  $$("[data-t]").forEach((e) => { const v = I[lang][e.dataset.t]; if (typeof v === "string") e.textContent = v; });
+  $$("[data-ph]").forEach((e) => (e.placeholder = t(e.dataset.ph)));
+  $("#lang").textContent = lang === "ar" ? "English" : "العربية";
+  countries(); drawProds(); drawShip(); drawDocs(); if (step === 4) review(); setBtns();
+}
+function setBtns() { $("#next").textContent = step === 3 ? t("review") : step === 4 ? t("send") : t("next"); }
+
+function go(k) {
+  step = k;
+  $$("section[data-s]").forEach((x) => (x.hidden = +x.dataset.s !== k));
+  $$("#steps div").forEach((d, i) => (d.className = i + 1 < k ? "done" : i + 1 === k ? "on" : ""));
+  $("#hero").hidden = k > 1; $("#main").classList.toggle("flat", k > 1);
+  $("#steps").hidden = $("#bar").hidden = k === 5; $("#back").hidden = k === 1; $("#secure").hidden = k === 5;
+  $("#alert").classList.remove("on"); if (k === 4) review(); setBtns(); scrollTo(0, 0);
+}
+function mark(el, bad) { if (el) el.classList.toggle("bad", !!bad); return !bad; }
+function validate(k) {
+  let ok = true; const c = S.co, sh = S.ship, req = (n) => $(`[data-req="${n}"]`);
+  if (k === 1) {
+    ok = mark(req("name"), !c.name.trim()) & mark(req("country"), !c.country) & mark(req("cr"), !c.cr.trim()) & mark(req("contact"), !c.contact.trim())
+      & mark(req("phone"), c.phone.replace(/\D/g, "").length < 8) & mark(req("email"), c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email));
+  }
+  if (k === 2) {
+    if (S.products.some((p) => p.imgs.some((x) => x.up))) return alertMsg(t("eUp")), false;
+    S.products.forEach((p, i) => { const box = $(`.prod[data-i="${i}"]`), f = (n) => $(`[data-pf="${n}"]`, box);
+      ok = (mark(f("type"), !p.type) & mark(f("other"), p.type === "other" && !p.other.trim()) & mark(f("color"), !p.color.trim()) & mark(f("stems"), p.unit === "bunch" && !(+p.stems > 0))
+        & mark(f("price"), !(+p.price > 0)) & mark(f("moq"), !(+p.moq > 0)) & mark(f("imgs"), !p.imgs.some((x) => x.id))) && ok; });
+  }
+  if (k === 3) {
+    if ((S.docs.cr && S.docs.cr.up) || (S.docs.prices && S.docs.prices.up)) return alertMsg(t("eUp")), false;
+    ok = mark(req("lead"), !sh.lead) & mark(req("method"), !sh.method) & mark(req("phyto"), !sh.phyto) & mark(req("pay"), !sh.pay) & mark(req("doc_cr"), !(S.docs.cr && S.docs.cr.id));
+  }
+  if (k === 4) ok = mark(req("agree"), !$("#agree").checked);
+  if (!ok) { alertMsg(t("eFix")); const b = $("section:not([hidden]) .bad"); b && b.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  return !!ok;
+}
+function alertMsg(m) { const a = $("#alert"); a.textContent = m; a.classList.add("on"); a.scrollIntoView({ block: "center" }); }
+
+function review() {
+  const c = S.co, sh = S.ship, L = I[lang]; let cn = c.country;
+  try { cn = new Intl.DisplayNames([lang], { type: "region" }).of(c.country) || c.country; } catch (e) {}
+  const row = (a, b, ltr) => b ? `<dt>${esc(a)}</dt><dd><bdi${ltr ? ' dir="ltr"' : ""}>${esc(b)}</bdi></dd>` : "";
+  const sec = (title, n, body) => `<div style="margin-bottom:14px"><h3>${esc(title)}<button type="button" data-go="${n}">${esc(t("edit"))}</button></h3>${body}</div>`;
+  const prods = S.products.map((p) => `<div class="rp"><img src="${esc((p.imgs[0] || {}).th || "")}" alt=""><div><b>${esc(p.type === "other" ? p.other : L.T[p.type] || "")}</b> · ${esc(p.color)}${p.len ? " · " + esc(p.len) + " cm" : ""}<br>${esc(p.price)} ${esc(p.cur)} / ${esc(t(p.unit))}${p.unit === "bunch" ? ` (${esc(p.stems)} ${esc(t("stem"))})` : ""} · ${esc(t("moq"))}: ${esc(p.moq)}</div></div>`).join("");
+  $("#review").innerHTML = `<h2>${esc(t("h4"))} <small>${esc(t("st4"))}</small></h2>` +
+    sec(t("rCo"), 1, `<dl>${row(t("rCo"), c.name)}${row(t("rCountry"), cn)}${row(t("rCr"), c.cr, 1)}${row(t("rContact"), c.contact)}${row(t("rPhone"), c.phone, 1)}${row(t("rEmail"), c.email, 1)}</dl>`) +
+    sec(`${t("rProds")} (${S.products.length})`, 2, prods) +
+    sec(t("rShip"), 3, `<dl>${row(t("lead"), L.L[sh.lead])}${row(t("method"), L.M[sh.method])}${row(t("incoterm"), sh.incoterm)}${row(t("phyto"), sh.phyto ? (sh.phyto === "yes" ? t("yes") : t("no")) : "")}${row(t("rDays"), sh.days.map((d) => L.D[d]).join("، "))}${row(t("rMin"), sh.minOrder ? sh.minOrder + " " + sh.minCur : "")}${row(t("pay"), L.Y[sh.pay])}${row(t("rDocs"), [S.docs.cr && S.docs.cr.name, S.docs.prices && S.docs.prices.name].filter(Boolean).join("، "))}${row(t("rNotes"), S.notes)}</dl>`);
+}
+
+async function shrink(file) {
+  if (!/^image\//.test(file.type) || file.type === "image/gif") return file;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    let w = img.naturalWidth, h = img.naturalHeight, max = 1600, q = 0.82, out = null;
+    for (let a = 0; a < 5; a++) {
+      const s = Math.min(1, max / Math.max(w, h)), cv = document.createElement("canvas");
+      cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+      const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      out = await new Promise((r) => cv.toBlob(r, "image/jpeg", q));
+      if (out && out.size < 13e5) break; max *= 0.8; q -= 0.08;
+    }
+    return out || file;
+  } catch (e) { return file; } finally { URL.revokeObjectURL(url); }
+}
+function thumb(blob) { return new Promise((res) => { const u = URL.createObjectURL(blob), i = new Image(); i.onload = () => { const s = Math.min(1, 200 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = i.naturalWidth * s; c.height = i.naturalHeight * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); try { res(c.toDataURL("image/jpeg", 0.7)); } catch (e) { res(""); } }; i.onerror = () => { URL.revokeObjectURL(u); res(""); }; i.src = u; }); }
+async function upload(blob) {
+  if (blob.size > 145e4) throw new Error("big");
+  const r = await fetch(API + "/sup/upload", { method: "POST", body: blob, headers: { "content-type": blob.type || "application/octet-stream" } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) throw new Error(j.error === "size" ? "big" : j.error === "type" ? "type" : j.error === "busy" ? "busy" : "net");
+  return j.id;
+}
+const errTxt = (e) => t({ big: "eBig", type: "eType", busy: "eBusy" }[e.message] || "eNet");
+
+const form = $("#form");
+form.addEventListener("submit", (e) => e.preventDefault());
+form.addEventListener("input", (e) => {
+  const el = e.target, id = el.id;
+  if (id && id.startsWith("co_") && id !== "co_country") S.co[id.slice(3)] = el.value;
+  else if (id === "notes") S.notes = el.value;
+  else if (id === "sh_min") S.ship.minOrder = el.value;
+  else if (el.dataset.k && el.tagName === "INPUT") { const i = +el.closest(".prod").dataset.i; S.products[i][el.dataset.k] = el.value; }
+  const f = el.closest(".bad"); f && f.classList.remove("bad");
+  save();
+});
+form.addEventListener("change", async (e) => {
+  const el = e.target;
+  if (el.id === "co_country") S.co.country = el.value;
+  else if (el.id === "sh_lead") S.ship.lead = el.value; else if (el.id === "sh_method") S.ship.method = el.value; else if (el.id === "sh_phyto") S.ship.phyto = el.value;
+  else if (el.id === "sh_pay") S.ship.pay = el.value; else if (el.id === "sh_inc") S.ship.incoterm = el.value; else if (el.id === "sh_minCur") S.ship.minCur = el.value;
+  else if (el.closest("#sh_days")) S.ship.days = $$("#sh_days input:checked").map((x) => x.value);
+  else if (el.dataset.k && el.tagName === "SELECT") { const i = +el.closest(".prod").dataset.i; S.products[i][el.dataset.k] = el.value; if (el.dataset.k === "type" || el.dataset.k === "unit") drawProds(); }
+  else if (el.dataset.pic != null && el.files[0]) {
+    const i = +el.dataset.pic, p = S.products[i], file = el.files[0], slot = { up: 1 };
+    p.imgs.push(slot); drawProds();
+    try { const b = await shrink(file); slot.th = await thumb(b); slot.id = await upload(b); delete slot.up; }
+    catch (er) { p.imgs.splice(p.imgs.indexOf(slot), 1); alertMsg(errTxt(er)); }
+    drawProds(); save(); return;
+  }
+  else if (el.dataset.doc && el.files[0]) {
+    const k = el.dataset.doc, file = el.files[0], d = { up: 1, name: file.name.slice(0, 60) };
+    S.docs[k] = d; drawDocs();
+    try { const b = /^image\//.test(file.type) ? await shrink(file) : file; d.id = await upload(b); delete d.up; }
+    catch (er) { S.docs[k] = null; alertMsg(errTxt(er)); }
+    drawDocs(); save(); return;
+  }
+  const f = el.closest(".bad"); f && f.classList.remove("bad");
+  save();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.del != null) { S.products.splice(+b.dataset.del, 1); drawProds(); save(); }
+  else if (b.dataset.rm) { const [i, k] = b.dataset.rm.split(":").map(Number); S.products[i].imgs.splice(k, 1); drawProds(); save(); }
+  else if (b.dataset.rmdoc) { S.docs[b.dataset.rmdoc] = null; drawDocs(); save(); }
+  else if (b.dataset.go) go(+b.dataset.go);
+});
+$("#addP").onclick = () => { S.products.push(newProd()); drawProds(); save(); const l = $$(".prod").pop(); l && l.scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("#back").onclick = () => go(step - 1);
+$("#lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("sup_lang", lang); } catch (e) {} applyLang(); };
+$("#next").onclick = async () => {
+  if (!validate(step)) return;
+  if (step < 4) return go(step + 1);
+  if (busy) return; busy = 1;
+  const btn = $("#next"); btn.disabled = true; btn.textContent = t("sending");
+  const body = { co: S.co, products: S.products.map((p) => Object.assign({}, p, { imgs: p.imgs.map((x) => x.id).filter(Boolean) })), ship: S.ship,
+    docs: { cr: S.docs.cr && S.docs.cr.id, prices: S.docs.prices && S.docs.prices.id }, notes: S.notes, lang, hp: $("#hp").value, t0: S.t0 };
+  try {
+    const r = await fetch(API + "/sup/apply", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ref) throw new Error(j.error === "busy" ? "busy" : "net");
+    $("#ref").textContent = j.ref;
+    $("#waBtn").href = `https://wa.me/${WA}?text=${encodeURIComponent(t("waTxt") + j.ref)}`;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $("#saved").textContent = ""; go(5);
+  } catch (er) { alertMsg(errTxt(er)); }
+  busy = 0; btn.disabled = false; setBtns();
+};
+fillCo(); applyLang(); go(1);
+if (S.restored) $("#saved").textContent = t("restored");
+}
+</script>
+</body>
+</html>
