@@ -112,7 +112,7 @@
     var st = d.mine ? d.mine.stars : 0; rvPhoto = d.mine && d.mine.ph || '';
     out.innerHTML = '<div class="wh"><h1>' + (d.rname ? L('هلا ', 'Hi ') + e(d.rname) + L('، ', ', ') : '') + L('إن شاء الله عجبك الورد؟ 🌷', 'We hope you loved the flowers 🌷') + '</h1><p class="sub">' + L('يهمنا رأيك، ياخذ دقيقة.', 'Your opinion matters, it takes a minute.') + '</p>'
       + '<div class="card"><b>' + L('تقييمك', 'Your rating') + '</b><div class="stars" id="stars">' + [1,2,3,4,5].map(function(n){ return '<button type="button" data-s="' + n + '" aria-label="' + n + L(' من 5', ' of 5') + '">★</button>'; }).join('') + '</div>'
-      + '<label for="rvText">' + L('وش عجبك أو وش نحسّن؟ (اختياري)', 'What did you like, or what can we improve? (optional)') + '</label><textarea id="rvText" rows="4" maxlength="600">' + e(d.mine ? d.mine.text : '') + '</textarea>'
+      + '<label for="rvText">' + L('وش عجبك أو وش نحسّن؟ (مطلوب إذا التقييم أقل من 4 نجوم)', 'What did you like, or what can we improve? (required below 4 stars)') + '</label><textarea id="rvText" rows="4" maxlength="600">' + e(d.mine ? d.mine.text : '') + '</textarea>'
       + '<b>' + L('صورة الورد (اختياري)', 'Photo of the flowers (optional)') + '</b><div class="rvph"><div id="rvPrev">' + (rvPhoto ? prevHTML('/m/card/img?id=' + encodeURIComponent(rvPhoto)) : '') + '</div><label class="btn" for="rvFile">' + L('📷 أضف صورة', '📷 Add a photo') + '</label><input type="file" id="rvFile" accept="image/*" hidden></div><p class="rvmsg" id="rvMsg"></p>'
       + '<label class="chk"><input type="checkbox" id="rvName" checked><span>' + L('اعرض اسمي الأول مع التقييم', 'Show my first name with the review') + '</span></label></div>'
       + (d.gift_on && !(d.mine && d.mine.gift) ? '<p class="perk">🎁 ' + L('بعد التقييم يوصلك كود خصم 5% على طلبك الجاي، و10% إذا أضفت صورة الورد.', 'After your review you get a 5% discount code for your next order, or 10% if you add a photo of the flowers.') + '</p>' : '')
@@ -127,6 +127,7 @@
         .then(function(){ send.disabled = false; inp.value = ''; }); });
     document.getElementById('rvSend').addEventListener('click', function(){
       var er = document.getElementById('err'), b = this; if(!st){ er.textContent = L('اختر عدد النجوم.', 'Choose the number of stars.'); er.hidden = false; return; }
+      if(st < 4 && document.getElementById('rvText').value.trim().length < 3){ er.textContent = L('تقييمك أقل من 4 نجوم، اكتب لنا السبب عشان نقدر نصلحه.', 'Your rating is below 4 stars. Please tell us the reason so we can fix it.'); er.hidden = false; document.getElementById('rvText').focus(); return; }
       b.disabled = true; b.textContent = L('نرسل…', 'Sending…'); er.hidden = true;
       fetch(API + '/review', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o: O, s: S, stars: st, text: document.getElementById('rvText').value, show_name: document.getElementById('rvName').checked, photo: rvPhoto }) })
         .then(function(r){ return r.json(); }).then(function(j){
@@ -155,7 +156,7 @@
       + '<div class="card"><b>📍 ' + L('الموقع', 'Location') + '</b><p class="hint" style="margin:0;font-size:13.5px;color:var(--muted)">' + L('إذا أنت في المكان الحين، افتح الخريطة واضغط «موقعي الحالي».', 'If you are there now, open the map and tap “My current location”.') + '</p>'
       + '<button type="button" class="btn" id="mpBtn"></button><div id="mpOut"></div>'
       + '<label for="note">' + L('رقم البيت أو الدور أو أي علامة تسهّل الوصول (اختياري)', 'House number, floor or any landmark that helps (optional)') + '</label><input id="note" maxlength="150" autocomplete="off"></div>'
-      + '<div class="card"><b>🗓 ' + L('متى يناسبك نوصلها؟', 'When should we deliver?') + '</b>'
+      + '<div class="card"><b>🗓 ' + L('متى يناسبك نوصلها؟', 'When should we deliver?') + '</b>' + (d.exp_open && canMove ? '<p class="hint" style="margin:0;font-size:13.5px;color:var(--muted)">' + L('نقدر نوصلها لك خلال ساعة تقريباً، أو اختر يوم ووقت يناسبونك.', 'We can deliver it within about an hour, or choose a day and time that suit you.') + '</p>' : '')
       + (canMove ? '<label for="wDay">' + L('اليوم', 'Day') + '</label><select id="wDay"></select><label for="wSlot">' + L('الوقت', 'Time') + '</label><select id="wSlot"></select>' : d.tlock ? '' : '<p class="sub" style="margin:0">' + L('بنتواصل معك ونتفق على الوقت.', 'We will contact you to agree on a time.') + '</p>') + '</div>'
       + '<p class="err" id="err" hidden></p><button type="button" class="btn primary" id="send" style="margin-top:16px">' + L('أرسل', 'Send') + '</button>'
       + '<p class="legal">' + L('نستخدم الموقع لتوصيل هالطلب بس.', 'We use your location only to deliver this order.') + '</p></div>';
@@ -163,7 +164,7 @@
     var keepOk = d.keep_ok !== false && !!(d.date && d.slot) && d.date >= new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);   // the server says when the current time can't be kept
     if(canMove){
       var dSel = document.getElementById('wDay'), sSel = document.getElementById('wSlot');
-      dSel.innerHTML = '<option value="">' + (keepOk ? L('أبقِ موعدي: ', 'Keep my time: ') + e(day(d.date)) + slotX(d.slot) : L('اختر اليوم', 'Choose a day')) + '</option>' + d.days.map(function(x){ return '<option value="' + x.day + '">' + e(day(x.day)) + '</option>'; }).join('');
+      dSel.innerHTML = '<option value="">' + (d.exp_open && keepOk ? L('أقرب وقت · خلال ساعة تقريباً', 'As soon as possible · within about an hour') : keepOk ? L('أبقِ موعدي: ', 'Keep my time: ') + e(day(d.date)) + slotX(d.slot) : L('اختر اليوم', 'Choose a day')) + '</option>' + d.days.map(function(x){ return '<option value="' + x.day + '">' + e(day(x.day)) + '</option>'; }).join('');
       var paint = function(){ var x = d.days.filter(function(y){ return y.day === dSel.value; })[0], keep = sSel.value;
         sSel.disabled = !x; sSel.innerHTML = '<option value="">' + L('اختر الوقت', 'Choose a time') + '</option>' + (x ? x.ok.map(function(i){ return '<option value="' + i + '">' + e(short(d.slots[i])) + '</option>'; }).join('') : '');
         if(x && keep !== '' && x.ok.indexOf(+keep) >= 0) sSel.value = keep; };

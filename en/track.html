@@ -181,7 +181,7 @@ function rvForm(m){
     <div class="rvstars" role="radiogroup" aria-label="Rating">${[5, 4, 3, 2, 1].map(n => `<button type="button" data-rvs="${n}" role="radio" aria-checked="${rvStars === n}" aria-label="${n} out of 5" class="${n <= rvStars ? 'on' : ''}">★</button>`).join('')}</div>
     <p class="rvlabel" id="rvWord">${rvStars ? RV_WORD[rvStars] : 'Choose the stars'}</p>
     <div class="rvtags" aria-label="What did you like?">${RV_TAGS.map(([k, l]) => `<button type="button" data-rvt="${k}" aria-pressed="${on.includes(k)}">${l}</button>`).join('')}</div>
-    <textarea id="rvText" dir="auto" maxlength="600" placeholder="Write your review (optional)">${m ? esc(m.text) : ''}</textarea>
+    <textarea id="rvText" dir="auto" maxlength="600" placeholder="Write your review (required below 4 stars)">${m ? esc(m.text) : ''}</textarea>
     <div class="rvph"><input type="file" id="rvFile" accept="image/*" hidden><button class="btn" type="button" id="rvPick">📷 Add a photo of your order (optional)</button><div id="rvPrev">${ph ? rvPrevHTML(rvImg(ph)) : ''}</div></div>
     <label class="rvname"><input type="checkbox" id="rvName" checked> Show my first name with the review</label>
     <button class="btn primary" type="button" id="rvSend" style="width:100%">Send review</button>
@@ -230,6 +230,7 @@ document.addEventListener('click', async e => {
   if(e.target.closest('#rvEdit')){ rvEdit = true; RVBOX.innerHTML = rvForm(RVBOX._mine); return; }
   const send = e.target.closest('#rvSend'); if(!send) return;
   if(!rvStars){ $('#rvMsg').textContent = 'Choose the stars first.'; return; }
+  if(rvStars < 4 && $('#rvText').value.trim().length < 3){ $('#rvMsg').textContent = 'Your rating is below 4 stars. Please tell us the reason so we can fix it.'; $('#rvText').focus(); return; }   // below 4 stars needs a reason (Khalid, 1 Jan 2027)
   if(rvBusy) return;
   send.disabled = true; $('#rvMsg').textContent = 'Sending your review…';
   const body = { t: tok, stars: rvStars, text: $('#rvText').value, tags: [...document.querySelectorAll('[data-rvt][aria-pressed="true"]')].map(b => b.dataset.rvt), show_name: $('#rvName').checked };

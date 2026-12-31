@@ -181,7 +181,7 @@ function rvForm(m){
     <div class="rvstars" role="radiogroup" aria-label="التقييم">${[5, 4, 3, 2, 1].map(n => `<button type="button" data-rvs="${n}" role="radio" aria-checked="${rvStars === n}" aria-label="${n} من 5" class="${n <= rvStars ? 'on' : ''}">★</button>`).join('')}</div>
     <p class="rvlabel" id="rvWord">${rvStars ? RV_WORD[rvStars] : 'اختر عدد النجوم'}</p>
     <div class="rvtags" aria-label="وش عجبك؟">${RV_TAGS.map(([k, l]) => `<button type="button" data-rvt="${k}" aria-pressed="${on.includes(k)}">${l}</button>`).join('')}</div>
-    <textarea id="rvText" dir="auto" maxlength="600" placeholder="اكتب رأيك (اختياري)">${m ? esc(m.text) : ''}</textarea>
+    <textarea id="rvText" dir="auto" maxlength="600" placeholder="اكتب رأيك (مطلوب إذا التقييم أقل من 4 نجوم)">${m ? esc(m.text) : ''}</textarea>
     <div class="rvph"><input type="file" id="rvFile" accept="image/*" hidden><button class="btn" type="button" id="rvPick">📷 أضف صورة لطلبك (اختياري)</button><div id="rvPrev">${ph ? rvPrevHTML(rvImg(ph)) : ''}</div></div>
     <label class="rvname"><input type="checkbox" id="rvName" checked> اعرض اسمي الأول مع التقييم</label>
     <button class="btn primary" type="button" id="rvSend" style="width:100%">أرسل التقييم</button>
@@ -230,6 +230,7 @@ document.addEventListener('click', async e => {
   if(e.target.closest('#rvEdit')){ rvEdit = true; RVBOX.innerHTML = rvForm(RVBOX._mine); return; }
   const send = e.target.closest('#rvSend'); if(!send) return;
   if(!rvStars){ $('#rvMsg').textContent = 'اختر عدد النجوم أول.'; return; }
+  if(rvStars < 4 && $('#rvText').value.trim().length < 3){ $('#rvMsg').textContent = 'تقييمك أقل من 4 نجوم، اكتب لنا السبب عشان نقدر نصلحه.'; $('#rvText').focus(); return; }   // below 4 stars needs a reason (Khalid, 1 Jan 2027)
   if(rvBusy) return;
   send.disabled = true; $('#rvMsg').textContent = 'نرسل تقييمك…';
   const body = { t: tok, stars: rvStars, text: $('#rvText').value, tags: [...document.querySelectorAll('[data-rvt][aria-pressed="true"]')].map(b => b.dataset.rvt), show_name: $('#rvName').checked };
