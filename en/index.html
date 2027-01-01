@@ -2433,6 +2433,8 @@ function who(){ return $('#whoGift').checked ? 'gift' : 'self'; }   // a declara
 const addrKnown = () => $('#addrKnown').checked;
 const phoneOk = p => /^(?:00966|966|0)?5\d{8}$/.test((typeof toLatin === 'function' ? toLatin(String(p)) : String(p)).replace(/\D/g, ''));
 const intlOk = p => { const s = (typeof toLatin === 'function' ? toLatin(String(p)) : String(p)).trim(), d = s.replace(/\D/g, '').replace(/^00/, ''); return /^(\+|00)[1-9]/.test(s) && !/^966/.test(d) && d.length >= 9 && d.length <= 15; };   // a buyer abroad (the recipient stays Saudi)
+// a number typed abroad without + (212…, 44…) or with 00 gets its + so it is accepted
+['fPhone','fRPhone'].forEach(id => { const el = document.getElementById(id); if(!el) return; el.addEventListener('change', () => { const v = (typeof toLatin === 'function' ? toLatin(el.value) : el.value).trim(), d = v.replace(/[\s().-]/g, ''); if(/^00[1-9]\d{7,13}$/.test(d)) el.value = '+' + d.slice(2); else if(/^[1-9]\d{9,14}$/.test(d) && !/^(966|5)/.test(d)) el.value = '+' + d; }); });
 
 // after a failed payment the same order (same total) can be paid from its link, so the WhatsApp message carries it
 function pendSame(){
