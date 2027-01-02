@@ -247,6 +247,8 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => { if(e.target.closest('#rvBox')) rvEdit = true; });   // keep what they typed when the page refreshes itself
 let CUR = null;   // the order on screen
+const CARD_DES = [['عيد ميلاد','bday','Birthday'],['حب','love','Love'],['مولودة','babygirl','Baby girl'],['مولود','babyboy','Baby boy'],['تخرج','grad','Graduation'],['زواج','wedding','Wedding'],['ملكة وخطوبة','engage','Engagement'],['سلامتك','getwell','Get well'],['لشخص غالي','dear','Someone dear'],['شكر','thanks','Thank you'],['اعتذار','sorry','Sorry'],['بيت جديد','home','New home'],['وظيفة وترقية','job','New job'],['افتتاح','opening','Opening']];   // the 14 gift card designs: [name kept on the order, image key, English label]
+let CDES = null;   // the design picked while editing the card
 let REDIT = false, EDIT = false, EQ = {}, CEDIT = false, CDRAFT = null, CX = false, DAYOPEN = false, DDR = {};   // DDR: daily subscription card drafts by day   // CEDIT: editing the gift card's message
 // the server prices the edited order before saving (discount, express fee, stock): PREV is its answer for the current EQ
 let PREV = null, PREV_T = 0;
@@ -402,15 +404,17 @@ function render(j){
       <p style="margin:0 0 10px"><strong>${esc(j.rcp.name || '—')}</strong> · <span dir="ltr" class="num">${esc(j.rcp.phone || '—')}</span></p>
       ${j.rcp.edit ? '<button class="btn" type="button" id="rcpEdit">✏️ Edit recipient name or mobile</button>' : '<p class="sub" style="margin:0">We’ve started preparing your order. For any change, message us on WhatsApp.</p>'}`}</div>` : ''}
     ${j.card && !off && !delivered && !EDIT ? `<div class="card" id="cardBox" style="margin-top:12px"><h2>Gift card</h2>${CEDIT ? `
+      <p class="sub" style="margin:0 0 6px">Card design</p>
+      <div id="cardDes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">${[['كرت سادة','','Plain']].concat(CARD_DES).map(x => { const on = (CDES != null ? CDES : (j.card.occ || '')) === x[0]; return `<button type="button" class="cdes" data-occ="${esc(x[0])}" aria-pressed="${on}" style="padding:4px;border:2px solid ${on ? '#24304a' : '#e5e5e5'};border-radius:10px;background:#fff;font:inherit;font-size:11px;cursor:pointer">${x[1] ? `<img src="/img/c/${x[1]}-400.webp" alt="" loading="lazy" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block">` : '<span style="display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:6px;background:#f6f5f2">—</span>'}<span style="display:block;margin-top:3px">${esc(x[2] || x[0])}</span></button>`; }).join('')}</div>
       <label class="sub" for="cardTxt" style="display:block;margin-bottom:6px">Card message</label>
       <textarea id="cardTxt" maxlength="200" rows="4" dir="auto" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9ded8;border-radius:12px;font:inherit">${esc(CDRAFT != null ? CDRAFT : (j.card.text || ''))}</textarea>
       <p class="sub" style="margin:4px 0 0"><span class="num" id="cardCnt">${(CDRAFT != null ? CDRAFT : (j.card.text || '')).length}</span>/200</p>
       <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="cardNone"> <span>No card</span></label>
       <div class="acts" style="margin-top:10px"><button class="btn primary" type="button" id="cardSave">Save the card</button><button class="btn" type="button" id="cardCancel">Cancel</button></div>
       <p class="sub" id="cardMsg" style="margin:6px 0 0"></p>` : `
-      <p class="sub" style="margin:0 0 6px">${esc(j.card.kind || 'No card')}</p>
+      ${(CARD_DES.find(x => x[0] === j.card.occ) || [])[1] ? `<img src="/img/c/${CARD_DES.find(x => x[0] === j.card.occ)[1]}-400.webp" alt="" style="width:72px;border-radius:8px;display:block;margin-bottom:6px">` : ''}<p class="sub" style="margin:0 0 6px">${esc(j.card.kind || 'No card')}</p>
       ${j.card.text ? `<p dir="auto" style="white-space:pre-wrap;margin:0 0 10px;padding:10px 12px;background:#f6f5f2;border-radius:12px">«${esc(j.card.text)}»</p>` : '<p class="sub" style="margin:0 0 10px">No message.</p>'}
-      ${j.card.edit ? '<button class="btn" type="button" id="cardEdit">✍️ Edit the card message</button>' : j.card.own ? '<p class="sub" style="margin:0">Your message is inside the card design you uploaded.</p>' : '<p class="sub" style="margin:0">We’ve started preparing your order, so the card can’t be changed now.</p>'}`}</div>` : ''}
+      ${j.card.edit ? '<button class="btn" type="button" id="cardEdit">✍️ Choose the card design and write your message</button>' : j.card.own ? '<p class="sub" style="margin:0">Your message is inside the card design you uploaded.</p>' : '<p class="sub" style="margin:0">We’ve started preparing your order, so the card can’t be changed now.</p>'}`}</div>` : ''}
     ${j.edited && !off ? '<p class="sub" style="margin-top:12px">We updated your order with you; these are the new details and amount.</p>' : ''}
     ${(j.can_pay || j.can_tamara) && !paid && !delivered && !j.cpn && !EDIT ? `<div class="card" id="cpnBox" style="margin-top:12px">
       <label class="sub" for="cpnIn" style="display:block;margin-bottom:6px">Have a discount code?</label>
@@ -572,7 +576,8 @@ else {
   if(e.target.closest('#rcpCancel')){ REDIT = false; if(CUR) render(CUR); return; }
   if(e.target.closest('#rcpSave')){ rcpSave(e.target.closest('#rcpSave')); return; }
   if(e.target.closest('#cardEdit')){ CEDIT = true; if(CUR) render(CUR); const t = $('#cardTxt'); if(t) t.focus(); return; }
-  if(e.target.closest('#cardCancel')){ CEDIT = false; CDRAFT = null; if(CUR) render(CUR); return; }
+  if(e.target.closest('.cdes')){ CDES = e.target.closest('.cdes').dataset.occ; if(CUR) render(CUR); return; }
+  if(e.target.closest('#cardCancel')){ CEDIT = false; CDRAFT = null; CDES = null; if(CUR) render(CUR); return; }
   if(e.target.closest('#cardSave')){ cardSave(e.target.closest('#cardSave')); return; }
   if(e.target.closest('#editOrder')){ EDIT = true; EQ = {}; if(CUR) render(CUR); return; }
   if(e.target.closest('#dayOpen')){ DAYOPEN = true; if(CUR) render(CUR); const n = $('#ndBox'); if(n) n.scrollIntoView({ block: 'center' }); return; }
@@ -612,9 +617,9 @@ async function cardSave(btn){
   const msg = $('#cardMsg'), none = $('#cardNone') && $('#cardNone').checked, text = ($('#cardTxt') || {}).value || '';
   btn.disabled = true; if(msg){ msg.style.color = ''; msg.textContent = 'Saving…'; }
   try {
-    const r = await tfetch(API + '/track/card', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ t: tok, text, none }) }, 10000);
+    const r = await tfetch(API + '/track/card', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(Object.assign({ t: tok, text, none }, CDES != null ? { occ: CDES } : {})) }, 10000);
     const j = await r.json().catch(() => ({}));
-    if(j.ok){ CEDIT = false; CDRAFT = null; load(); return; }
+    if(j.ok){ CEDIT = false; CDRAFT = null; CDES = null; load(); return; }
     if(msg){ msg.style.color = '#C0392B'; msg.textContent = j.error === 'locked' ? 'We’ve started preparing your order, so the card can’t be changed now.' : 'We couldn’t save, please try again.'; }
   } catch(e){ if(msg){ msg.style.color = '#C0392B'; msg.textContent = 'Check your internet connection and try again.'; } }
   btn.disabled = false;
